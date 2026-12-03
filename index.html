@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1626">
+
+
+<title>SPORTS INJURY &amp; REHAB PRO</title>
+<style>:root{--bg:#0b1626;--card:#13243b;--card2:#193153;--line:#24415f;--tx:#eaf2fb;--mut:#9db3cb;--blue:#2e9bff;--green:#2fd08a;--gold:#e3b341;--red:#ff5b5b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.7;font-size:16px}
+a{color:var(--blue);text-decoration:none}
+#top{position:sticky;top:0;z-index:20;background:linear-gradient(#0b1626,#0e1c31);padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;color:var(--tx)}
+.brand b{display:block;font-size:14px;letter-spacing:.5px;direction:ltr;text-align:right}
+.brand small{display:block;font-size:9px;color:var(--gold);direction:ltr;text-align:right;letter-spacing:.3px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;font-size:26px;font-weight:700;color:#06121f}
+#sf{margin-top:8px}
+#q{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px}
+main{padding:12px 12px 120px;max-width:820px;margin:0 auto}
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:#0a1322;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#nav a{flex:1;text-align:center;padding:12px 2px;color:var(--mut);font-size:13px}
+#nav a.on{color:var(--green);font-weight:700;border-top:3px solid var(--green);margin-top:-1px}
+#sos{position:fixed;left:12px;bottom:68px;z-index:25;background:var(--red);color:#fff;padding:9px 14px;border-radius:24px;font-weight:700;font-size:13px;box-shadow:0 4px 14px #0008}
+h1{font-size:22px;margin:8px 0}h2{font-size:18px;margin:18px 0 6px;color:var(--gold)}h3{font-size:16px;margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card.link{display:block;color:var(--tx)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 10px;color:var(--tx);text-align:center;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+.tile b{font-size:15px}.tile small{color:var(--mut);direction:ltr;font-size:11px}
+.en{direction:ltr;unicode-bidi:embed;color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:#0e2a47;color:var(--blue);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px}
+.pill.g{color:var(--green)}.pill.y{color:var(--gold)}.pill.r{color:var(--red)}
+.warn{background:#2a2212;border:1px solid #6b5a1e;color:#f5dd9a;border-radius:12px;padding:10px;font-size:13px;margin:10px 0}
+.alert{background:#2d1417;border:1px solid #7a2c33;color:#ffc8c8;border-radius:12px;padding:10px;font-size:14px;margin:10px 0}
+.btn{display:inline-block;background:var(--blue);color:#04101c;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;margin:4px 2px;cursor:pointer}
+.btn.s{background:var(--card2);color:var(--tx);border:1px solid var(--line)}.btn.g{background:var(--green)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar{height:8px;background:#0a1a2e;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}th{color:var(--gold);width:32%}
+.thumb{width:100%;max-width:340px;border-radius:12px;background:#fff;display:block;margin:6px auto}
+.cap{font-size:11px;color:var(--mut)}
+ul{padding-right:20px;margin:4px 0}li{margin:2px 0}
+select,textarea{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;font-family:inherit}
+.opt{display:block;width:100%;text-align:right;padding:10px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:15px;font-family:inherit}
+.opt.ok{background:#12452f;border-color:var(--green)}.opt.bad{background:#4a1a1f;border-color:var(--red)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.chips .pill{white-space:nowrap;cursor:pointer}.chips .on{background:var(--blue);color:#04101c}
+.body svg{width:100%;max-width:300px;display:block;margin:0 auto}
+.zone{fill:#1c4a7a;stroke:#5fb0ff;stroke-width:1.5;cursor:pointer}.zone:hover,.zone.on{fill:var(--green)}
+.seg{display:flex;gap:6px}.seg label{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:8px;font-size:12px;cursor:pointer;background:var(--card2)}
+.seg input{display:none}.seg input:checked+span{color:var(--green);font-weight:700}
+footer.disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<header id="top">
+  <a href="#/home" class="brand"><span class="logo">+</span><span><b>SPORTS INJURY &amp; REHAB PRO</b><small>UNDERSTAND THE BODY. REHABILITATE WITH SCIENCE. RETURN STRONGER.</small></span></a>
+  <form id="sf" role="search"><input id="q" type="search" placeholder="ابحث: عضلة، إصابة، تمرين، مصطلح..." autocomplete="off"></form>
+</header>
+<main id="app"></main>
+<nav id="nav">
+  <a href="#/home" data-r="home">الرئيسية</a>
+  <a href="#/academy" data-r="academy">الأكاديمية</a>
+  <a href="#/anatomy" data-r="anatomy">التشريح</a>
+  <a href="#/injuries" data-r="injuries">الإصابات</a>
+  <a href="#/more" data-r="more">المزيد</a>
+</nav>
+<a id="sos" href="#/lesson/l_fa1">إسعاف طارئ</a>
+<script>window.MUSCLES=[{"id": "psoas", "en": "Psoas Major", "ar": "الصلبية الكبرى (القطنية الكبرى)", "pron": "سواس ميجور", "region": "lower", "sub": "pelvis", "fn": "تثني الورك وتشارك في تثبيت العمود القطني.", "inj": ["groin"], "latin": "musculus psoas major", "origin": "Transverse processes of T12–L4 and the lateral aspects of the discs between them", "insertion": "In the lesser trochanter of the femur", "nerve": "Lumbar plexus via anterior branches of L1–L3 nerves", "artery": "lumbar branch of iliolumbar artery", "action": "Flexion in the hip joint", "antag": "Gluteus maximus", "img": {"src": "img/m_1.webp", "lic": "CC BY-SA 2.1 jp", "by": "Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Psoas_major_muscle11.png"}, "wp": "https://en.wikipedia.org/wiki/Psoas_major_muscle"}, {"id": "iliacus", "en": "Iliacus", "ar": "العضلة الحرقفية", "pron": "إيليكس", "region": "lower", "sub": "pelvis", "fn": "تثني الورك مع الصلبية الكبرى (معًا: Iliopsoas).", "inj": ["groin"], "latin": "musculus iliacus", "origin": "Upper two-thirds of the iliac fossa", "insertion": "Base of the lesser trochanter of femur", "nerve": "Femoral nerve", "artery": "Medial femoral circumflex artery, iliac branch of iliolumbar artery", "action": "Flexes and", "antag": "Gluteus maximus", "img": {"src": "img/m_2.webp", "lic": "CC BY-SA 2.1 jp", "by": "Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Iliacus_muscle06.png"}, "wp": "https://en.wikipedia.org/wiki/Iliacus_muscle"}, {"id": "glutmax", "en": "Gluteus Maximus", "ar": "الألوية الكبرى", "pron": "جلوتيس ماكسيموس", "region": "lower", "sub": "glutes", "fn": "تبسط الورك وتدوّره للخارج، وهي من أهم عضلات الدفع والجري.", "inj": ["lbp", "hamstring"], "latin": "musculus glutaeus maximus", "origin": "Gluteal surface of ilium, lumbar fascia, sacrum, sacrotuberous ligament", "insertion": "Gluteal tuberosity of the femur and iliotibial tract", "nerve": "Inferior gluteal nerve (L5, S1 and S2 nerve roots)", "artery": "Superior and inferior gluteal arteries", "action": "External rotation and extension of the hip joint, supports the extended knee through the iliotibial tract, chief antigravity muscle in sitting and abduction of the hip", "antag": "Iliacus, psoas major and psoas minor", "img": {"src": "img/m_3.webp", "lic": "CC BY-SA 2.1 jp", "by": "BodyParts3D/Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Gluteus_maximus_3D.gif"}, "wp": "https://en.wikipedia.org/wiki/Gluteus_maximus"}, {"id": "glutmed", "en": "Gluteus Medius", "ar": "الألوية الوسطى", "pron": "جلوتيس ميديس", "region": "lower", "sub": "glutes", "fn": "تبعد الورك وتثبّت الحوض عند الوقوف على ساق واحدة.", "inj": ["acl", "patellar", "lbp"], "latin": "musculus glutaeus medius", "origin": "Gluteal surface of ilium, under gluteus maximus, Aponeurosis glutea", "insertion": "Greater trochanter of the femur", "nerve": "Superior gluteal nerve (L4, L5, S1 nerve roots)", "artery": "Superior gluteal artery", "action": "Abduction of the hip; preventing adduction of the hip. Medial/internal rotation and flexion of the hip (anterior fibers). Extension and lateral/external rotation of the hip (posterior fibers)", "antag": "Adductors", "img": {"src": "img/m_4.webp", "lic": "CC BY-SA 2.1 jp", "by": "Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Gluteus_medius_muscle08.png"}, "wp": "https://en.wikipedia.org/wiki/Gluteus_medius"}, {"id": "glutmin", "en": "Gluteus Minimus", "ar": "الألوية الصغرى", "pron": "جلوتيس مينيموس", "region": "lower", "sub": "glutes", "fn": "تعمل مع الوسطى في تبعيد الورك وتثبيت الحوض.", "inj": ["lbp"], "latin": "musculus glutaeus minimus", "origin": "From area in between the anterior gluteal line and inferior gluteal line of gluteal surface ilium, under gluteus medius.", "insertion": "Greater trochanter of the femur", "nerve": "Superior gluteal nerve (L4, L5, S1 nerve roots)", "artery": "Superior gluteal artery", "action": "Works in concert with gluteus medius: abduction of the hip; preventing adduction of the hip. Medial rotation of thigh.", "antag": "Lateral rotator group", "img": {"src": "img/m_5.webp", "lic": "CC BY-SA 2.1 jp", "by": "Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Gluteus_minimus_muscle07.png"}, "wp": "https://en.wikipedia.org/wiki/Gluteus_minimus"}, {"id": "tfl", "en": "Tensor Fasciae Latae", "ar": "الموترة للفافة العريضة", "pron": "تنسور فاشيا لاتي", "region": "lower", "sub": "glutes", "fn": "تثني الورك وتبعده وتشد الشريط الحرقفي الظنبوبي.", "inj": [], "latin": "musculus tensor fasciae latae", "origin": "Iliac crest", "insertion": "Iliotibial tract (via greater trochanter)", "nerve": "Superior gluteal nerve (L4, L5, S1)", "artery": "Primarily lateral circumflex femoral artery, superior gluteal artery", "action": "Hip - flexion, medial rotation, abduction, knee - lateral rotation, torso - stabilization", "antag": "", "img": {"src": "img/m_6.webp", "lic": "CC BY-SA 3.0", "by": "Jmarchn", "page": "https://commons.wikimedia.org/wiki/File:Gray430_with_TensorFasciaLata-en.svg"}, "wp": "https://en.wikipedia.org/wiki/Tensor_fasciae_latae_muscle"}, {"id": "piriformis", "en": "Piriformis", "ar": "العضلة الكمثرية", "pron": "بيريفورميس", "region": "lower", "sub": "glutes", "fn": "تدوّر الورك للخارج وتثبّته.", "inj": ["lbp"], "latin": "musculus piriformis", "origin": "Sacrum", "insertion": "Greater trochanter", "nerve": "Nerve to the piriformis (L5, S1, and S2)", "artery": "Inferior gluteal, lateral sacral and superior gluteal artery", "action": "External rotator of the thigh", "antag": "", "img": {"src": "img/m_7.webp", "lic": "Public domain", "by": "Johannes Sobotta", "page": "https://commons.wikimedia.org/wiki/File:Piriformis.jpg"}, "wp": "https://en.wikipedia.org/wiki/Piriformis_muscle"}, {"id": "rectfem", "en": "Rectus Femoris", "ar": "المستقيمة الفخذية", "pron": "ركتس فيمورس", "region": "lower", "sub": "thighfront", "fn": "تبسط الركبة وتثني الورك (تعبر مفصلين).", "inj": ["quad", "patellar"], "latin": "musculus rectus femoris", "origin": "Anterior inferior iliac spine and the exterior surface of the bony ridge which forms the groove on the iliac portion of the acetabulum", "insertion": "Inserts into the patellar tendon as one of the four quadriceps muscles", "nerve": "Femoral nerve", "artery": "Descending branch of the lateral femoral circumflex artery", "action": "Knee extension; hip flexion", "antag": "Hamstring", "img": null, "wp": "https://en.wikipedia.org/wiki/Rectus_femoris_muscle"}, {"id": "vastlat", "en": "Vastus Lateralis", "ar": "المتسعة الوحشية", "pron": "فاستس لاتيراليس", "region": "lower", "sub": "thighfront", "fn": "تبسط الركبة.", "inj": ["quad", "patellar"], "latin": "musculus vastus lateralis or musculus vastus externus", "origin": "Greater trochanter, intertrochanteric line, and linea aspera of the femur", "insertion": "Patella by the quadriceps tendon and tibial tuberosity by the patellar ligament", "nerve": "Femoral nerve", "artery": "Lateral circumflex femoral artery", "action": "Extends and stabilizes knee", "antag": "Hamstring", "img": {"src": "img/m_8.webp", "lic": "Public domain", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Illu_lower_extremity_muscles.jpg"}, "wp": "https://en.wikipedia.org/wiki/Vastus_lateralis_muscle"}, {"id": "vastmed", "en": "Vastus Medialis", "ar": "المتسعة الإنسية", "pron": "فاستس ميديالس", "region": "lower", "sub": "thighfront", "fn": "تبسط الركبة وتساهم في ثبات الرضفة.", "inj": ["patellar", "acl"], "latin": "musculus vastus medialis or musculus vastus internus", "origin": "Medial side of femur", "insertion": "Quadriceps tendon", "nerve": "Femoral nerve", "artery": "Femoral artery", "action": "Extends knee", "antag": "", "img": {"src": "img/m_8.webp", "lic": "Public domain", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Illu_lower_extremity_muscles.jpg"}, "wp": "https://en.wikipedia.org/wiki/Vastus_medialis"}, {"id": "vastint", "en": "Vastus Intermedius", "ar": "المتسعة المتوسطة", "pron": "فاستس إنترميديوس", "region": "lower", "sub": "thighfront", "fn": "تبسط الركبة.", "inj": ["quad"], "latin": "musculus vastus intermedius", "origin": "Anterolateral femur", "insertion": "Quadriceps tendon", "nerve": "Femoral nerve", "artery": "Femoral artery", "action": "Extension of knee joint", "antag": "", "img": {"src": "img/m_8.webp", "lic": "Public domain", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Illu_lower_extremity_muscles.jpg"}, "wp": "https://en.wikipedia.org/wiki/Vastus_intermedius_muscle"}, {"id": "sartorius", "en": "Sartorius", "ar": "الخياطية", "pron": "سارتوريس", "region": "lower", "sub": "thighfront", "fn": "تثني الورك وتبعده وتدوّره للخارج، وتثني الركبة.", "inj": [], "latin": "musculus sartorius", "origin": "Anterior superior iliac spine of the pelvic bone", "insertion": "Anteromedial surface of the proximal tibia in the pes anserinus", "nerve": "Femoral nerve (sometimes from the intermediate cutaneous nerve of thigh)", "artery": "Femoral artery", "action": "Flexion, abduction, and lateral rotation of the hip, flexion of the knee", "antag": "", "img": {"src": "img/m_9.webp", "lic": "Public domain", "by": "modified by Uwe Gille", "page": "https://commons.wikimedia.org/wiki/File:Sartorius.png"}, "wp": "https://en.wikipedia.org/wiki/Sartorius_muscle"}, {"id": "bicepsfem", "en": "Biceps Femoris", "ar": "ذات الرأسين الفخذية", "pron": "بايسبس فيمورس", "region": "lower", "sub": "thighback", "fn": "تثني الركبة وتبسط الورك، وهي الأكثر إصابة بين العضلات الخلفية.", "inj": ["hamstring", "acl"], "latin": "musculus biceps femoris", "origin": "Tuberosity of the ischium, linea aspera, femur", "insertion": "The head of the fibula which articulates with the back of the lateral tibial condyle", "nerve": "Long head: tibial nerveshort head: common fibular nerve", "artery": "Deep femoral artery, perforating arteries; long head of biceps femoris: perforating branches from profunda femoris artery", "action": "Flexes knee joint, laterally rotates knee joint (when knee is flexed), extends hip joint (long head only)", "antag": "Quadriceps muscle", "img": null, "wp": "https://en.wikipedia.org/wiki/Biceps_femoris_muscle"}, {"id": "semiten", "en": "Semitendinosus", "ar": "نصف الوتري", "pron": "سيمي تندينوسس", "region": "lower", "sub": "thighback", "fn": "تثني الركبة وتبسط الورك.", "inj": ["hamstring", "acl"], "latin": "musculus semitendinosus", "origin": "Lower quadrangular part of tuberosity of the ischium", "insertion": "Pes anserinus (tibia)", "nerve": "Sciatic (tibial, L5, S1, S2)", "artery": "Inferior gluteal artery, perforating arteries", "action": "Flexion of knee, extension of the hip joint", "antag": "Quadriceps muscle", "img": {"src": "img/m_10.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray432_color.png"}, "wp": "https://en.wikipedia.org/wiki/Semitendinosus_muscle"}, {"id": "semimem", "en": "Semimembranosus", "ar": "نصف الغشائي", "pron": "سيمي ممبرانوسس", "region": "lower", "sub": "thighback", "fn": "تثني الركبة وتبسط الورك.", "inj": ["hamstring", "acl"], "latin": "musculus semimembranosus", "origin": "Ischial tuberosity", "insertion": "Medial condyle of tibia", "nerve": "Tibial part of sciatic nerve (L5, S1 and S2)", "artery": "Profunda femoris and gluteal arteries", "action": "Extension of hip and flexion of knee", "antag": "Quadriceps muscle and tensor fasciae latae", "img": null, "wp": "https://en.wikipedia.org/wiki/Semimembranosus_muscle"}, {"id": "addlong", "en": "Adductor Longus", "ar": "المقربة الطويلة", "pron": "أدكتور لونجس", "region": "lower", "sub": "adductors", "fn": "تقرّب الفخذ، وهي من أكثر العضلات ارتباطًا بألم الأربية في كرة القدم.", "inj": ["groin"], "latin": "musculus adductor longus", "origin": "Pubic body just below the pubic crest", "insertion": "Middle third of linea aspera", "nerve": "Anterior branch of obturator nerve", "artery": "Deep femoral artery", "action": "Adduction of hip, flexion of hip joint", "antag": "", "img": {"src": "img/m_11.webp", "lic": "CC BY-SA 3.0", "by": "Beth ohara", "page": "https://commons.wikimedia.org/wiki/File:Anterior_Hip_Muscles_2.PNG"}, "wp": "https://en.wikipedia.org/wiki/Adductor_longus_muscle"}, {"id": "addmag", "en": "Adductor Magnus", "ar": "المقربة الكبرى", "pron": "أدكتور ماجنس", "region": "lower", "sub": "adductors", "fn": "تقرّب الفخذ ولجزئها الخلفي دور في بسط الورك.", "inj": ["groin"], "latin": "musculus adductor magnus", "origin": "Pubis, tuberosity of the ischium", "insertion": "Linea aspera and adductor tubercle of femur", "nerve": "Posterior branch of obturator nerve (adductor) and sciatic nerve (hamstring)", "artery": "Deep femoral artery", "action": "Adduction of hip (both portions) flexion of hip (adductor portion) extension of hip (hamstring portion)", "antag": "", "img": {"src": "img/m_11.webp", "lic": "CC BY-SA 3.0", "by": "Beth ohara", "page": "https://commons.wikimedia.org/wiki/File:Anterior_Hip_Muscles_2.PNG"}, "wp": "https://en.wikipedia.org/wiki/Adductor_magnus_muscle"}, {"id": "addbrev", "en": "Adductor Brevis", "ar": "المقربة القصيرة", "pron": "أدكتور بريفيس", "region": "lower", "sub": "adductors", "fn": "تقرّب الفخذ.", "inj": ["groin"], "latin": "musculus adductor brevis", "origin": "Anterior surface of the inferior ramus and body of the pubis", "insertion": "The lesser trochanter and linea aspera of the femur", "nerve": "Obturator nerve", "artery": "Deep femoral artery", "action": "Adduction of hip", "antag": "", "img": {"src": "img/m_11.webp", "lic": "CC BY-SA 3.0", "by": "Beth ohara", "page": "https://commons.wikimedia.org/wiki/File:Anterior_Hip_Muscles_2.PNG"}, "wp": "https://en.wikipedia.org/wiki/Adductor_brevis_muscle"}, {"id": "gracilis", "en": "Gracilis", "ar": "الرشيقة", "pron": "جراسيليس", "region": "lower", "sub": "adductors", "fn": "تقرّب الفخذ وتثني الركبة.", "inj": ["groin"], "latin": "musculus gracilis", "origin": "Ischiopubic ramus", "insertion": "Tibia (pes anserinus)", "nerve": "Anterior branch of obturator nerve", "artery": "Medial circumflex femoral artery", "action": "Flexes, medially rotates, and adducts the hip", "antag": "", "img": {"src": "img/m_11.webp", "lic": "CC BY-SA 3.0", "by": "Beth ohara", "page": "https://commons.wikimedia.org/wiki/File:Anterior_Hip_Muscles_2.PNG"}, "wp": "https://en.wikipedia.org/wiki/Gracilis_muscle"}, {"id": "pectineus", "en": "Pectineus", "ar": "العانية (المشطية)", "pron": "بيكتينيوس", "region": "lower", "sub": "adductors", "fn": "تقرّب الفخذ وتثني الورك.", "inj": ["groin"], "latin": "musculus pectineus", "origin": "Pectineal line of the pubic bone", "insertion": "Pectineal line of the femur", "nerve": "Femoral nerve, sometimes obturator nerve", "artery": "Obturator artery", "action": "Thigh - flexion, adduction, '''external rotation'''", "antag": "", "img": {"src": "img/m_11.webp", "lic": "CC BY-SA 3.0", "by": "Beth ohara", "page": "https://commons.wikimedia.org/wiki/File:Anterior_Hip_Muscles_2.PNG"}, "wp": "https://en.wikipedia.org/wiki/Pectineus_muscle"}, {"id": "gastroc", "en": "Gastrocnemius", "ar": "التوأمية (عضلة بطن الساق)", "pron": "جاستروكنيميوس", "region": "lower", "sub": "calf", "fn": "تثني القدم أخمصيًا وتثني الركبة.", "inj": ["calf", "achilles"], "latin": "", "origin": "Proximal to articular surfaces of lateral condyle of femur and medial condyle of femur", "insertion": "Tendo calcaneus (Achilles tendon) into mid-posterior calcaneus", "nerve": "Tibial nerve from the sciatic, specifically, nerve roots S1–S2", "artery": "Sural arteries", "action": "Plantar flexes foot, flexes knee", "antag": "Tibialis anterior muscle", "img": {"src": "img/m_12.webp", "lic": "CC BY 3.0", "by": "Dr. Sanjoy Sanyal", "page": "https://commons.wikimedia.org/wiki/File:Gastrocnemius_muscle_by_Sanjoy_Sanyal_2018-06-02.webm"}, "wp": "https://en.wikipedia.org/wiki/Gastrocnemius_muscle"}, {"id": "soleus", "en": "Soleus", "ar": "النعلية", "pron": "سوليوس", "region": "lower", "sub": "calf", "fn": "تثني القدم أخمصيًا وهي مهمة للوقوف والتحمل.", "inj": ["calf", "achilles"], "latin": "musculus soleus", "origin": "Fibula, medial border of tibia (soleal line)", "insertion": "Tendo calcaneus", "nerve": "Tibial nerve, specifically, nerve roots L5–S2", "artery": "Popliteal artery, posterior tibial artery, peroneal artery", "action": "Plantar flexion", "antag": "Tibialis anterior", "img": {"src": "img/m_13.webp", "lic": "Public domain", "by": "Johannes Sobotta", "page": "https://commons.wikimedia.org/wiki/File:SoleusAndArch.jpg"}, "wp": "https://en.wikipedia.org/wiki/Soleus_muscle"}, {"id": "tibant", "en": "Tibialis Anterior", "ar": "الظنبوبية الأمامية", "pron": "تيبيالس أنتيريور", "region": "lower", "sub": "shin", "fn": "ترفع القدم (Dorsiflexion) وتقلبها للداخل.", "inj": ["ankle"], "latin": "musculus tibialis anterior", "origin": "From the upper 1/2 or 2/3 of the lateral surface of the tibia and the adjacent interosseous membrane", "insertion": "Medial cuneiform and the base of first metatarsal bone of the foot", "nerve": "Deep fibular (peroneal) nerve ('''L5''')", "artery": "Anterior tibial artery", "action": "Dorsiflexion and inversion of the foot", "antag": "Fibularis longus, gastrocnemius, soleus, plantaris, tibialis posterior", "img": {"src": "img/m_14.webp", "lic": "CC BY-SA 3.0", "by": "Bildberabetning: sv:Användare:Chrizz. Original uploader was Chrizz at sv.wikiped", "page": "https://commons.wikimedia.org/wiki/File:Tibialis.png"}, "wp": "https://en.wikipedia.org/wiki/Tibialis_anterior_muscle"}, {"id": "tibpost", "en": "Tibialis Posterior", "ar": "الظنبوبية الخلفية", "pron": "تيبيالس بوستيريور", "region": "lower", "sub": "shin", "fn": "تثبّت قوس القدم وتقلب القدم للداخل.", "inj": ["ankle"], "latin": "musculus tibialis posterior", "origin": "Tibia and fibula", "insertion": "Navicular and medial cuneiform bone", "nerve": "Tibial nerve", "artery": "Posterior tibial artery", "action": "Inversion of the foot and plantar flexion of the foot at the ankle", "antag": "Fibularis brevis and longus, antagonist to the inversion", "img": {"src": "img/m_15.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray442.png"}, "wp": "https://en.wikipedia.org/wiki/Tibialis_posterior_muscle"}, {"id": "fiblong", "en": "Fibularis (Peroneus) Longus", "ar": "الشظوية الطويلة", "pron": "فيبيولاريس لونجس", "region": "lower", "sub": "shin", "fn": "تقلب القدم للخارج وتحمي الكاحل من الالتواء الجانبي.", "inj": ["ankle"], "latin": "musculus fibularis longus", "origin": "Proximal part of lateral surface of shaft of fibula{{Cite web", "insertion": "First metatarsal, medial cuneiform", "nerve": "Superficial fibular nerve", "artery": "Fibular (peroneal) artery", "action": "Plantarflexion, eversion, support arches", "antag": "Tibialis anterior muscle", "img": {"src": "img/m_16.webp", "lic": "CC BY-SA 2.1 jp", "by": "Polygon data were generated by Database Center for Life Science (DBCLS)[2]", "page": "https://commons.wikimedia.org/wiki/File:Inferior_view_fibularis_longus_muscle_-_animation.gif"}, "wp": "https://en.wikipedia.org/wiki/Fibularis_longus"}, {"id": "fibbrev", "en": "Fibularis (Peroneus) Brevis", "ar": "الشظوية القصيرة", "pron": "فيبيولاريس بريفيس", "region": "lower", "sub": "shin", "fn": "تقلب القدم للخارج.", "inj": ["ankle"], "latin": "musculus fibularis brevis", "origin": "Lower two-thirds of lateral fibula", "insertion": "Fifth metatarsal", "nerve": "Superficial fibular nerve", "artery": "Fibular (peroneal) artery", "action": "Plantarflexion, eversion", "antag": "", "img": {"src": "img/m_17.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray441.png"}, "wp": "https://en.wikipedia.org/wiki/Fibularis_brevis"}, {"id": "popliteus", "en": "Popliteus", "ar": "المأبضية", "pron": "بوبليتيوس", "region": "lower", "sub": "shin", "fn": "تفك قفل الركبة عند بدء الثني.", "inj": ["acl"], "latin": "musculus popliteus, ''poplit''=ham (pit) of the knee", "origin": "Lateral femoral epicondyle", "insertion": "Posterior surface of the tibia proximal to the soleus line", "nerve": "Tibial nerve", "artery": "Popliteal artery", "action": "Medially rotates tibia on the femur if the femur is fixed (sitting down) or laterally rotates femur on the tibia if tibia is fixed (standing up), unlocks the knee to allow flexion (bending), helps to prevent the forward dislocation of the femur while crouching", "antag": "", "img": {"src": "img/m_18.webp", "lic": "CC BY-SA 2.1 jp", "by": "Polygon data were generated by Database Center for Life Science (DBCLS)[2]", "page": "https://commons.wikimedia.org/wiki/File:Posterior_compartment_of_leg_-_popliteus_muscle.png"}, "wp": "https://en.wikipedia.org/wiki/Popliteus_muscle"}, {"id": "edl", "en": "Extensor Digitorum Longus", "ar": "باسطة الأصابع الطويلة", "pron": "إكستنسور ديجيتورم لونجس", "region": "lower", "sub": "shin", "fn": "تبسط أصابع القدم وتساعد في رفع القدم.", "inj": [], "latin": "musculus extensor digitorum longus", "origin": "Anterior lateral condyle of tibia, anterior shaft of fibula and superior of interosseous membrane", "insertion": "Dorsal surface; middle and distal phalanges of lateral four digits", "nerve": "Deep fibular nerve", "artery": "Anterior tibial artery", "action": "Extension of toes and dorsiflexion of ankle", "antag": "Flexor digitorum longus, flexor digitorum brevis", "img": {"src": "img/m_19.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray1241.png"}, "wp": "https://en.wikipedia.org/wiki/Extensor_digitorum_longus_muscle"}, {"id": "deltoid", "en": "Deltoid", "ar": "الدالية", "pron": "ديلتويد", "region": "upper", "sub": "shoulder", "fn": "ترفع الذراع في اتجاهات متعددة.", "inj": ["rotator"], "latin": "musculus deltoideus", "origin": "The anterior border and upper surface of the lateral third of the clavicle, acromion, spine of the scapula", "insertion": "Deltoid tuberosity of humerus", "nerve": "Axillary nerve", "artery": "Thoracoacromial artery, anterior and posterior humeral circumflex artery", "action": "Shoulder abduction, flexion and extension", "antag": "Latissimus dorsi", "img": {"src": "img/m_20.webp", "lic": "CC BY-SA 3.0", "by": "Original:  sv:Användare:Chrizz", "page": "https://commons.wikimedia.org/wiki/File:Deltoideus.png"}, "wp": "https://en.wikipedia.org/wiki/Deltoid_muscle"}, {"id": "supra", "en": "Supraspinatus", "ar": "فوق الشوكية", "pron": "سوبراسباينيتس", "region": "upper", "sub": "shoulder", "fn": "تبدأ رفع الذراع وتثبّت رأس العضد (من الكفة المدورة).", "inj": ["rotator"], "latin": "musculus supraspinatus", "origin": "Supraspinous fossa of scapula", "insertion": "Superior facet of greater tubercle of humerus", "nerve": "Suprascapular nerve", "artery": "Suprascapular artery", "action": "Abduction of arm and stabilizes humerus", "antag": "", "img": {"src": "img/m_21.webp", "lic": "CC BY-SA 2.1 jp", "by": "Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Supraspinatus_muscle_back4.png"}, "wp": "https://en.wikipedia.org/wiki/Supraspinatus_muscle"}, {"id": "infra", "en": "Infraspinatus", "ar": "تحت الشوكية", "pron": "إنفراسباينيتس", "region": "upper", "sub": "shoulder", "fn": "تدوّر الذراع للخارج وتثبّت الكتف.", "inj": ["rotator"], "latin": "musculus infraspinatus", "origin": "Infraspinous fossa of the scapula", "insertion": "Middle facet of greater tubercle of the humerus", "nerve": "Suprascapular nerve", "artery": "Suprascapular and circumflex scapular arteries", "action": "External rotation of arm and stabilization of glenohumeral joint", "antag": "", "img": {"src": "img/m_22.webp", "lic": "Public domain", "by": "Mikael Häggström.\nWhen using this image in external works, it may be cited as:\n\n", "page": "https://commons.wikimedia.org/wiki/File:Infraspinatus.PNG"}, "wp": "https://en.wikipedia.org/wiki/Infraspinatus_muscle"}, {"id": "teresmin", "en": "Teres Minor", "ar": "المدورة الصغرى", "pron": "تيريس مينور", "region": "upper", "sub": "shoulder", "fn": "تدوّر الذراع للخارج وتثبّت الكتف.", "inj": ["rotator"], "latin": "musculus teres minor", "origin": "Lateral border of the scapula", "insertion": "Inferior facet of greater tubercle of the humerus", "nerve": "Axillary nerve (C5-C6)", "artery": "Posterior circumflex humeral artery and the circumflex scapular artery", "action": "Laterally rotates the arm, stabilizes humerus", "antag": "", "img": {"src": "img/m_23.webp", "lic": "CC BY-SA 2.1 jp", "by": "Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Teres_minor_muscle_back3.png"}, "wp": "https://en.wikipedia.org/wiki/Teres_minor_muscle"}, {"id": "subscap", "en": "Subscapularis", "ar": "تحت الكتف", "pron": "سابسكابيولاريس", "region": "upper", "sub": "shoulder", "fn": "تدوّر الذراع للداخل وتثبّت الكتف.", "inj": ["rotator"], "latin": "musculus subscapularis", "origin": "Subscapular fossa", "insertion": "Lesser tubercle of humerus", "nerve": "Upper subscapular nerve, lower subscapular nerve (C5, C6)", "artery": "Subscapular artery", "action": "Internally rotates and adducts humerus; stabilizes shoulder", "antag": "", "img": {"src": "img/m_24.webp", "lic": "CC BY-SA 2.1 jp", "by": "Anatomography", "page": "https://commons.wikimedia.org/wiki/File:Subscapularis_muscle_frontal.png"}, "wp": "https://en.wikipedia.org/wiki/Subscapularis_muscle"}, {"id": "biceps", "en": "Biceps Brachii", "ar": "ذات الرأسين العضدية", "pron": "بايسبس براكياي", "region": "upper", "sub": "arm", "fn": "تثني المرفق وتقلب الساعد للأعلى.", "inj": [], "latin": "musculus biceps brachii", "origin": "'''Short head:''' coracoid process of the scapula.'''Long head:''' supraglenoid tubercle", "insertion": "Radial tuberosity and bicipital aponeurosis into deep fascia on medial part of forearm", "nerve": "Musculocutaneous nerve (C5–C7)", "artery": "Brachial artery", "action": "* Flexes elbow * flexes and abducts shoulder * supinates radioulnar joint in the forearm", "antag": "Triceps brachii muscle", "img": {"src": "img/m_25.webp", "lic": "CC BY-SA 4.0", "by": "CFCF", "page": "https://commons.wikimedia.org/wiki/File:1120_Muscles_that_Move_the_Forearm_Humerus_Flex_Sin.png"}, "wp": "https://en.wikipedia.org/wiki/Biceps"}, {"id": "triceps", "en": "Triceps Brachii", "ar": "ذات الثلاث رؤوس العضدية", "pron": "ترايسبس براكياي", "region": "upper", "sub": "arm", "fn": "تبسط المرفق.", "inj": [], "latin": "musculus triceps brachii", "origin": "'''Long head:''' infraglenoid tubercle of scapula '''Lateral head:''' above the radial groove'''Medial head:''' below the radial groove", "insertion": "Olecranon process of ulna", "nerve": "Radial nerve", "artery": "Deep brachial artery, posterior circumflex humeral artery (long head only)", "action": "Extends forearm, long head extends, adducts arm, extends shoulder", "antag": "Biceps brachii muscle", "img": {"src": "img/m_26.webp", "lic": "CC BY-SA 3.0", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Triceps_brachii.png"}, "wp": "https://en.wikipedia.org/wiki/Triceps"}, {"id": "brachialis", "en": "Brachialis", "ar": "العضدية", "pron": "براكياليس", "region": "upper", "sub": "arm", "fn": "تثني المرفق.", "inj": [], "latin": "musculus brachialis", "origin": "Anterior surface of the humerus, particularly the distal half of this bone", "insertion": "Coronoid process and the tuberosity of the ulna", "nerve": "Musculocutaneous nerve (C5-C7) and radial nerve (C5, C6)", "artery": "Radial recurrent artery, brachial artery", "action": "Flexion at elbow joint", "antag": "", "img": {"src": "img/m_27.webp", "lic": "Public domain", "by": "Adrien Charpy", "page": "https://commons.wikimedia.org/wiki/File:MusclesAntérieuresDuBras.jpg"}, "wp": "https://en.wikipedia.org/wiki/Brachialis_muscle"}, {"id": "brachiorad", "en": "Brachioradialis", "ar": "العضدية الكعبرية", "pron": "براكيوراديالس", "region": "upper", "sub": "forearm", "fn": "تثني المرفق وخاصة عند وضع الساعد بين الكب والبطح.", "inj": [], "latin": "musculus brachioradialis", "origin": "Lateral supracondylar ridge of the humerus and the orbicular ligament of the radius", "insertion": "Distal radius (radial styloid process)", "nerve": "Radial nerve (C5–C8 & T1)", "artery": "Radial recurrent artery", "action": "Flexion of elbow, supination and pronation of the radioulnar joint to 90°", "antag": "", "img": {"src": "img/m_28.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray417_color.PNG"}, "wp": "https://en.wikipedia.org/wiki/Brachioradialis"}, {"id": "pronteres", "en": "Pronator Teres", "ar": "الكابّة المدورة", "pron": "برونيتور تيريس", "region": "upper", "sub": "forearm", "fn": "تكبّ الساعد (تدير الكف للأسفل) وتثني المرفق.", "inj": [], "latin": "musculus pronator teres", "origin": "''Humeral head'': medial supracondylar ridge of humerus slightly above the medial epicondyle of humerus (common flexor tendon) ''Ulnar head'': coronoid process of ulna", "insertion": "Middle of the lateral surface of the body of the radius", "nerve": "Median nerve", "artery": "Ulnar artery and radial artery", "action": "Pronation of forearm, flexes elbow", "antag": "Supinator muscle", "img": null, "wp": "https://en.wikipedia.org/wiki/Pronator_teres_muscle"}, {"id": "fcr", "en": "Flexor Carpi Radialis", "ar": "قابضة الرسغ الكعبرية", "pron": "فلكسور كاربي راديالس", "region": "upper", "sub": "forearm", "fn": "تثني الرسغ وتحرّفه للجهة الكعبرية.", "inj": [], "latin": "musculus flexor carpi radialis", "origin": "Medial epicondyle of humerus (common flexor tendon)", "insertion": "Bases of second and third metacarpal bones", "nerve": "Median nerve", "artery": "Ulnar artery", "action": "Flexion and abduction at wrist", "antag": "Extensor carpi ulnaris muscle", "img": {"src": "img/m_29.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray1231.png"}, "wp": "https://en.wikipedia.org/wiki/Flexor_carpi_radialis_muscle"}, {"id": "ecrl", "en": "Extensor Carpi Radialis Longus", "ar": "باسطة الرسغ الكعبرية الطويلة", "pron": "إكستنسور كاربي راديالس لونجس", "region": "upper", "sub": "forearm", "fn": "تبسط الرسغ وتحرّفه للجهة الكعبرية.", "inj": [], "latin": "musculus extensor carpi radialis longus", "origin": "Lateral supracondylar ridge", "insertion": "2nd metacarpal", "nerve": "Radial nerve", "artery": "Radial artery", "action": "Extensor at the wrist joint, abducts the hand at the wrist", "antag": "Flexor carpi ulnaris muscle", "img": {"src": "img/m_30.webp", "lic": "CC BY-SA 3.0", "by": "DoPhotoShop", "page": "https://commons.wikimedia.org/wiki/File:Carpal-Tunnel.svg"}, "wp": "https://en.wikipedia.org/wiki/Extensor_carpi_radialis_longus_muscle"}, {"id": "pecmaj", "en": "Pectoralis Major", "ar": "الصدرية الكبرى", "pron": "بكتوراليس ميجور", "region": "trunk", "sub": "chest", "fn": "تقرّب الذراع وتدوّرها للداخل وتثنيها.", "inj": [], "latin": "musculus pectoralis major", "origin": "'''Clavicular head''': anterior surface of the medial half of the clavicle. '''Sternocostal head''': anterior surface of the sternum, the superior six costal cartilages, and the aponeurosis of the external oblique muscle", "insertion": "Lateral lip of the bicipital groove of the humerus(anteromedial proximal humerus)", "nerve": "Lateral pectoral nerve and medial pectoral nerve'''Clavicular head''': C5 and C6'''Sternocostal head''': C7, C8 and T1", "artery": "Pectoral branch of the thoracoacromial trunk", "action": "'''Clavicular head''': flexes the humerus '''Sternocostal head''': horizontal and vertical adduction, extension, and internal rotation of the humerus Depression and abduction of the scapula.", "antag": "Deltoid muscle, trapezius", "img": {"src": "img/m_31.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray410.png"}, "wp": "https://en.wikipedia.org/wiki/Pectoralis_major"}, {"id": "lats", "en": "Latissimus Dorsi", "ar": "العريضة الظهرية", "pron": "لاتيسيموس دورساي", "region": "trunk", "sub": "back", "fn": "تبسط الذراع وتقرّبها وتدوّرها للداخل.", "inj": [], "latin": "musculus latissimus dorsi", "origin": "Spinous processes of vertebrae T7-S5, thoracolumbar fascia, iliac crest, inferior 4 ribs and inferior angle of scapula", "insertion": "Floor of intertubercular groove of the humerus", "nerve": "Thoracodorsal nerve (C6, C7, C8)", "artery": "Thoracodorsal branch of the subscapular artery", "action": "Adducts, extends and internally rotates the arm when the insertion is moved towards the origin. When observing the muscle action of the origin towards the insertion, the lats are a very powerful rotator of the trunk.", "antag": "Deltoid and trapezius muscle", "img": {"src": "img/m_32.webp", "lic": "Public domain", "by": "Leo Testut", "page": "https://commons.wikimedia.org/wiki/File:Latissimus.jpg"}, "wp": "https://en.wikipedia.org/wiki/Latissimus_dorsi_muscle"}, {"id": "trap", "en": "Trapezius", "ar": "شبه المنحرفة", "pron": "تربيزيوس", "region": "trunk", "sub": "back", "fn": "تتحكم في حركة اللوح والرقبة والكتف.", "inj": ["rotator"], "latin": "musculus trapezius", "origin": "Medial one-third of superior nuchal line, external occipital protuberance, spinous processes of vertebrae C7-T12, Nuchal ligament", "insertion": "Posterior border of the lateral one-third of the clavicle, acromion process, and spine of scapula", "nerve": "Accessory nerve (motor) cervical spinal nerves C3 and C4 (motor and sensation)", "artery": "Superficial branch of transverse cervical artery or superficial cervical artery", "action": "Rotation, retraction, elevation, and depression of scapula", "antag": "Serratus anterior muscle, latissimus dorsi, pectoralis major", "img": {"src": "img/m_33.webp", "lic": "CC BY-SA 3.0", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Trapezius.png"}, "wp": "https://en.wikipedia.org/wiki/Trapezius"}, {"id": "rhomboid", "en": "Rhomboid Major", "ar": "المعينية الكبرى", "pron": "رومبويد ميجور", "region": "trunk", "sub": "back", "fn": "تسحب اللوح للداخل وتثبّته.", "inj": [], "latin": "musculus rhomboideus major", "origin": "Spinous processes of the T2 to T5 vertebrae", "insertion": "Medial border of the scapula, inferior to the insertion of rhomboid minor muscle", "nerve": "Dorsal scapular nerve (C5)", "artery": "Dorsal scapular artery", "action": "Retracts the scapula and rotates it to depress the glenoid cavity. It also fixes the scapula to the thoracic wall.", "antag": "Serratus anterior muscle", "img": {"src": "img/m_34.webp", "lic": "Public domain", "by": "modified by Uwe Gille", "page": "https://commons.wikimedia.org/wiki/File:Rhomboideus_major.png"}, "wp": "https://en.wikipedia.org/wiki/Rhomboid_major_muscle"}, {"id": "serratus", "en": "Serratus Anterior", "ar": "المسننة الأمامية", "pron": "سيراتس أنتيريور", "region": "trunk", "sub": "chest", "fn": "تثبّت اللوح على القفص الصدري وتدفعه للأمام.", "inj": ["rotator"], "latin": "musculus serratus anterior,serratus lateralis", "origin": "Fleshy slips from the outer surface of upper from 1st to 9 ribs", "insertion": "Costal aspect of medial margin of the scapula", "nerve": "Long thoracic nerve (from roots of brachial plexus C5-C7)", "artery": "Lateral thoracic artery, superior thoracic artery (upper part), thoracodorsal artery (lower part)", "action": "Protracts and stabilizes scapula, assists in upward rotation, assists in inspiration (when shoulder girdle is fixed)", "antag": "Rhomboid major, rhomboid minor, trapezius", "img": {"src": "img/m_35.webp", "lic": "Public domain", "by": "Leo Testut", "page": "https://commons.wikimedia.org/wiki/File:SerratusMagnus.jpg"}, "wp": "https://en.wikipedia.org/wiki/Serratus_anterior_muscle"}, {"id": "erector", "en": "Erector Spinae", "ar": "الناصبة للعمود الفقري", "pron": "إريكتور سباينيي", "region": "trunk", "sub": "back", "fn": "تبسط العمود الفقري وتحافظ على وضع الجذع.", "inj": ["lbp"], "latin": "musculus erector spinae", "origin": "Spinous processes of T9-T12 thoracic vertebrae, medial slope of the dorsal segment of iliac crest", "insertion": "Spinous processes of T1 and T2 thoracic vertebrae and the cervical vertebrae", "nerve": "Posterior branch of spinal nerve", "artery": "Lateral sacral artery", "action": "Extends the vertebral column", "antag": "Rectus abdominis muscle", "img": {"src": "img/m_36.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray389_-_Erector_spinae.png"}, "wp": "https://en.wikipedia.org/wiki/Erector_spinae_muscles"}, {"id": "multifidus", "en": "Multifidus", "ar": "المتعددة الشقوق", "pron": "ملتيفيدس", "region": "trunk", "sub": "back", "fn": "تثبّت فقرات العمود الفقري عند الحركة.", "inj": ["lbp"], "latin": "musculus multifidus spinae", "origin": "Sacrum, erector spinae aponeurosis, PSIS, and iliac crest", "insertion": "Spinous process", "nerve": "Posterior branches", "artery": "", "action": "Provides proprioceptive feedback and input due to high muscle spindle density; Bilateral backward extension, unilateral ipsilateral side-bending and contralateral rotation.", "antag": "", "img": {"src": "img/m_37.webp", "lic": "Public domain", "by": "Uwe Gille", "page": "https://commons.wikimedia.org/wiki/File:Multifidi.png"}, "wp": "https://en.wikipedia.org/wiki/Multifidus_muscle"}, {"id": "ql", "en": "Quadratus Lumborum", "ar": "المربعة القطنية", "pron": "كوادراتس لمبورم", "region": "trunk", "sub": "back", "fn": "تثني الجذع جانبيًا وتثبّت الحوض والفقرات القطنية.", "inj": ["lbp"], "latin": "musculus quadratus lumborum", "origin": "Posterior border of iliac crest", "insertion": "Inferior border of 12th rib and L1-L4", "nerve": "The twelfth thoracic and first through fourth ventral rami of lumbar nerves (T12, L1-L4)", "artery": "Lumbar arteries, lumbar branch of iliolumbar artery", "action": "Alone (unilateral), lateral flexion of vertebral column; Together (bilateral), depression of thoracic rib cage", "antag": "", "img": {"src": "img/m_38.webp", "lic": "Public domain", "by": "modified by Uwe Gille", "page": "https://commons.wikimedia.org/wiki/File:Quadratuslumborum.png"}, "wp": "https://en.wikipedia.org/wiki/Quadratus_lumborum_muscle"}, {"id": "rectabd", "en": "Rectus Abdominis", "ar": "المستقيمة البطنية", "pron": "ركتس أبدومنس", "region": "trunk", "sub": "abdomen", "fn": "تثني الجذع وتثبّت الحوض.", "inj": ["groin", "lbp"], "latin": "musculus rectus abdominis", "origin": "Crest of pubic", "insertion": "Costal cartilages of ribs 5-7 xiphoid process of sternum", "nerve": "Segmentally by thoraco-abdominal nerves (T7 to T11) and subcostal (T12)", "artery": "Inferior epigastric artery", "action": "Flexion of the lumbar spine", "antag": "Erector spinae", "img": {"src": "img/m_39.webp", "lic": "CC BY-SA 3.0", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Rectus_abdominis.png"}, "wp": "https://en.wikipedia.org/wiki/Rectus_abdominis_muscle"}, {"id": "extobl", "en": "External Oblique", "ar": "المائلة الظاهرة", "pron": "إكسترنال أوبليك", "region": "trunk", "sub": "abdomen", "fn": "تدوّر الجذع وتثنيه جانبيًا.", "inj": ["lbp"], "latin": "musculus obliquus externus abdominis", "origin": "Ribs 5-12", "insertion": "Xiphoid process,outer lip of the iliac crest, pubic crest, pubic tubercle, linea alba, inguinal ligament, anterior superior iliac spine (ASIS)", "nerve": "Thoraco-abdominal nerves (T7-11) and subcostal nerve (T12)", "artery": "", "action": "Flexion of the torso and contralateral rotation of torso", "antag": "", "img": {"src": "img/m_40.webp", "lic": "Public domain", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Illu_trunk_muscles.jpg"}, "wp": "https://en.wikipedia.org/wiki/Abdominal_external_oblique_muscle"}, {"id": "intobl", "en": "Internal Oblique", "ar": "المائلة الباطنة", "pron": "إنترنال أوبليك", "region": "trunk", "sub": "abdomen", "fn": "تدوّر الجذع وتثنيه جانبيًا وتثبّته.", "inj": ["lbp"], "latin": "musculus obliquus internus abdominis", "origin": "Inguinal ligament, iliac crest and the lumbodorsal fascia", "insertion": "Linea alba, pectineal line of pubis (via conjoint tendon) and ribs 10-12.", "nerve": "Thoracoabdominal nn. (T7-T11), subcostal n. (T12), iliohypogastric n. (L1) and ilioinguinal n. (L1)", "artery": "Subcostal arteries", "action": "Bilateral: Compresses abdomen Unilateral: Ipsilateral trunk rotation", "antag": "", "img": {"src": "img/m_41.webp", "lic": "Public domain", "by": "Henry Vandyke Carter", "page": "https://commons.wikimedia.org/wiki/File:Gray395.png"}, "wp": "https://en.wikipedia.org/wiki/Abdominal_internal_oblique_muscle"}, {"id": "tva", "en": "Transversus Abdominis", "ar": "المستعرضة البطنية", "pron": "ترانسفيرسس أبدومنس", "region": "trunk", "sub": "abdomen", "fn": "عضلة عميقة تشد جدار البطن وتشارك في ثبات الجذع.", "inj": ["lbp"], "latin": "musculus transversus abdominis", "origin": "Iliac crest, inguinal ligament, thoracolumbar fascia, and costal cartilages 7-12", "insertion": "Xiphoid process, linea alba, pubic crest and pecten pubis via conjoint tendon", "nerve": "Thoracoabdominal nn. (T6-T11), Subcostal n. (T12), iliohypogastric nerve (L1), and ilioinguinal nerve (L1)", "artery": "Subcostal arteries", "action": "Compresses abdominal contents (bilateral), rotates trunk ipsilaterally (unilateral)", "antag": "", "img": {"src": "img/m_40.webp", "lic": "Public domain", "by": "", "page": "https://commons.wikimedia.org/wiki/File:Illu_trunk_muscles.jpg"}, "wp": "https://en.wikipedia.org/wiki/Transverse_abdominal_muscle"}];</script>
+<script>// Every reference here was checked to exist via Crossref (DOI metadata) on 2026-12-03.
+// "type" describes the kind of evidence, "limit" the limit of what can be concluded from it.
+window.REFS={
+soligard08:{t:"Comprehensive warm-up programme to prevent injuries in young female footballers: cluster randomised controlled trial",a:"Soligard T, et al.",y:2008,j:"BMJ",doi:"10.1136/bmj.a2469",type:"تجربة عشوائية عنقودية",limit:"لاعبات ناشئات إناث؛ لا يُعمَّم تلقائيًا على كل الأعمار والجنسين والمستويات."},
+bizzini13:{t:"Implementation of the FIFA 11+ football warm up program: how to approach and convince the football associations to invest in prevention",a:"Bizzini M, Junge A, Dvorak J.",y:2013,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2012-092124",type:"مقال تطبيقي/تنفيذي",limit:"يشرح التطبيق والنشر ولا يُثبت وحده فاعلية البرنامج."},
+grindem16:{t:"Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction: the Delaware-Oslo ACL cohort study",a:"Grindem H, et al.",y:2016,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2016-096031",type:"دراسة أترابية (Cohort)",limit:"دراسة رصدية؛ تُظهر ارتباطًا ولا تعني ضمان نتيجة لفرد بعينه."},
+ardern16:{t:"2016 Consensus statement on return to sport from the First World Congress in Sports Physical Therapy, Bern",a:"Ardern CL, et al.",y:2016,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2016-096278",type:"بيان إجماع خبراء",limit:"إجماع خبراء مبني على الأدلة المتاحة، ولا يحدد معيارًا رقميًا واحدًا لكل لاعب."},
+vuurberg18:{t:"Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline",a:"Vuurberg G, et al.",y:2018,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2017-098106",type:"إرشادات سريرية مبنية على الأدلة",limit:"إرشادات عامة؛ القرار الفردي للمختص."},
+weir15:{t:"Terminology and definitions on groin pain in athletes: building agreement using a short Delphi method (Doha agreement)",a:"Weir A, et al.",y:2015,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2015-094807",type:"إجماع (طريقة دلفي)",limit:"يضع مصطلحات وتصنيفًا، ولا يحدد علاجًا."},
+mccrory17:{t:"Consensus statement on concussion in sport: the 5th international conference on concussion in sport, Berlin, October 2016",a:"McCrory P, et al.",y:2017,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2017-097699",type:"بيان إجماع خبراء",limit:"تم تحديثه لاحقًا (انظر 2023)."},
+patricios23:{t:"Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport, Amsterdam, October 2022",a:"Patricios JS, et al.",y:2023,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2023-106898",type:"بيان إجماع خبراء",limit:"للتقييم والإدارة من قبل المختصين."},
+dubois19:{t:"Soft-tissue injuries simply need PEACE and LOVE",a:"Dubois B, Esculier JF.",y:2019,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2019-101253",type:"مقال رأي/إطار عمل",limit:"إطار إرشادي وليس تجربة سريرية."},
+cook08:{t:"Is tendon pathology a continuum? A pathology model to explain the clinical presentation of load-induced tendinopathy",a:"Cook JL, Purdam CR.",y:2008,j:"British Journal of Sports Medicine",doi:"10.1136/bjsm.2008.051193",type:"نموذج نظري مرجعي",limit:"نموذج تفسيري؛ ما زال محل نقاش علمي."},
+casa15:{t:"National Athletic Trainers' Association Position Statement: Exertional Heat Illnesses",a:"Casa DJ, et al.",y:2015,j:"Journal of Athletic Training",doi:"10.4085/1062-6050-50.9.07",type:"بيان موقف مهني",limit:"موجّه للمختصين المدربين على تطبيقه."},
+armstrong07:{t:"Exertional heat illness during training and competition (ACSM Position Stand)",a:"Armstrong LE, et al.",y:2007,j:"Medicine & Science in Sports & Exercise",doi:"10.1249/mss.0b013e31802fa199",type:"بيان موقف مهني",limit:"قد تكون هناك تحديثات أحدث."},
+vandyk19:{t:"Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries: a systematic review and meta-analysis of 8459 athletes",a:"van Dyk N, et al.",y:2019,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2018-100045",type:"مراجعة منهجية وتحليل تلوي",limit:"يعتمد على جودة الدراسات المشمولة والالتزام بالبرنامج."},
+zambaldi17:{t:"Return to play criteria after hamstring muscle injury in professional football: a Delphi consensus study",a:"Zambaldi M, et al.",y:2017,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2016-097131",type:"إجماع خبراء (دلفي)",limit:"آراء خبراء في كرة القدم الاحترافية؛ ليست معيارًا ملزمًا."},
+bergeron15:{t:"International Olympic Committee consensus statement on youth athletic development",a:"Bergeron MF, et al.",y:2015,j:"British Journal of Sports Medicine",doi:"10.1136/bjsports-2015-094962",type:"بيان إجماع IOC",limit:"مبادئ عامة للنمو الرياضي."},
+plisky21:{t:"Systematic review and meta-analysis of the Y-Balance Test Lower Quarter: reliability, discriminant validity, and predictive validity",a:"Plisky P, et al.",y:2021,j:"International Journal of Sports Physical Therapy",doi:"10.26603/001c.27634",type:"مراجعة منهجية وتحليل تلوي",limit:"لا يعني أن الاختبار وحده يتنبأ بإصابة فرد."},
+thomas16:{t:"Nutrition and Athletic Performance (Joint Position Statement of the Academy of Nutrition and Dietetics, Dietitians of Canada, and the American College of Sports Medicine)",a:"Academy of Nutrition and Dietetics / Dietitians of Canada / ACSM",y:2016,j:"Medicine & Science in Sports & Exercise",doi:"10.1249/MSS.0000000000000852",type:"بيان موقف مهني",limit:"مبادئ عامة؛ الخطة الفردية تحتاج اختصاصي تغذية."},
+jager17:{t:"International Society of Sports Nutrition Position Stand: protein and exercise",a:"Jäger R, et al.",y:2017,j:"Journal of the International Society of Sports Nutrition",doi:"10.1186/s12970-017-0177-8",type:"بيان موقف مهني",limit:"للأصحاء الممارسين للرياضة؛ لا يُطبَّق على الأمراض الكلوية دون إشراف طبي."},
+cao10:{t:"Clinical research evidence of cupping therapy in China: a systematic literature review",a:"Cao H, et al.",y:2010,j:"BMC Complementary and Alternative Medicine",doi:"10.1186/1472-6882-10-70",type:"مراجعة منهجية",limit:"أدلة محدودة الجودة؛ لا تثبت فاعلية الحجامة كعلاج لإصابات محددة."},
+poppendieck16:{t:"Massage and performance recovery: a meta-analytical review",a:"Poppendieck W, et al.",y:2016,j:"Sports Medicine",doi:"10.1007/s40279-015-0420-x",type:"تحليل تلوي",limit:"تأثير محدود على الأداء؛ يختلف باختلاف الدراسات."},
+dupuy18:{t:"An evidence-based approach for choosing post-exercise recovery techniques to reduce markers of muscle damage, soreness, fatigue, and inflammation: a systematic review with meta-analysis",a:"Dupuy O, et al.",y:2018,j:"Frontiers in Physiology",doi:"10.3389/fphys.2018.00403",type:"مراجعة منهجية وتحليل تلوي",limit:"المؤشرات المقاسة لا تساوي بالضرورة تحسن الأداء."},
+kleiner03:{t:"Prehospital care of the spine-injured athlete: monograph summary",a:"Kleiner DM, et al.",y:2003,j:"Clinical Journal of Sport Medicine",doi:"10.1097/00042752-200301000-00014",type:"ملخص وثيقة إجماع",limit:"قدم زمنيًا نسبيًا؛ راجع الإرشادات الحديثة لدى الجهة المختصة."},
+openstax:{t:"Anatomy and Physiology 2e",a:"OpenStax (Rice University)",y:2022,j:"كتاب مفتوح الترخيص",url:"https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",type:"كتاب جامعي مفتوح",limit:"مرجع أساسي عام؛ ليس مرجعًا في الإصابات الرياضية."},
+nhs_strains:{t:"Sprains and strains",a:"NHS (UK National Health Service)",y:null,j:"موقع صحي رسمي",url:"https://www.nhs.uk/conditions/sprains-and-strains/",type:"معلومات صحية للجمهور",limit:"معلومات عامة للمرضى وليست مرجعًا للمتخصصين."},
+nhs_head:{t:"Head injury and concussion",a:"NHS (UK National Health Service)",y:null,j:"موقع صحي رسمي",url:"https://www.nhs.uk/conditions/head-injury-and-concussion/",type:"معلومات صحية للجمهور",limit:"معلومات عامة؛ الطوارئ تحتاج تقييمًا مهنيًا."},
+wikipedia:{t:"Wikipedia, infobox of each muscle (origin, insertion, nerve, artery, action)",a:"Wikipedia contributors (CC BY-SA)",y:2026,j:"موسوعة مفتوحة",url:"https://en.wikipedia.org/",type:"مرجع ثانوي مفتوح",limit:"موسوعة يحررها الجمهور؛ بيانات العضلات تحتاج مطابقة مع كتاب تشريح قبل الاعتماد الأكاديمي."},
+};
+window.refLink=function(id){var r=REFS[id];if(!r)return "";return r.doi?("https://doi.org/"+r.doi):(r.url||"");};
+</script>
+<script>// Educational injury pages. Authored in Arabic by the app builder from the cited references and
+// general sports-medicine consensus. Status "review" = needs review by a licensed specialist.
+window.INJURIES=[
+{id:"hamstring",ar:"إصابة العضلات الخلفية للفخذ",en:"Hamstring Strain Injury",cat:"muscle",pron:"هامسترينج ستراين",region:"الفخذ الخلفي",muscles:["bicepsfem","semiten","semimem"],
+ def:"إصابة بالإجهاد أو التمزق في إحدى عضلات الفخذ الخلفية (ذات الرأسين الفخذية، نصف الوتري، نصف الغشائي)، تحدث غالبًا أثناء الجري السريع أو الامتداد الشديد. تتفاوت من شد بسيط إلى تمزق كبير.",
+ anat:"ثلاث عضلات تعبر مفصلي الورك والركبة: تبسط الورك وتثني الركبة. تنشأ من الحدبة الإسكية في الحوض وتنتهي حول الركبة. الإصابة تكثر قرب الوصلة العضلية الوترية.",
+ mech:["الجري بسرعة عالية (مرحلة التأرجح المتأخر وفرملة الساق قبل ملامسة الأرض).","الامتداد الشديد مع ثني الورك (مثل التسديد أو الانزلاق).","أحيانًا يحدث أثناء الركل أو التمدد البطيء الزائد."],
+ risk:["إصابة سابقة بالعضلات الخلفية (من أقوى العوامل المذكورة).","التقدم في العمر.","ضعف أو اختلال القوة والتحكم أو التعب.","زيادة مفاجئة في أحمال الجري عالي السرعة."],
+ signs:["ألم حاد مفاجئ في خلف الفخذ أثناء الجري، وقد يوقف اللاعب فورًا.","تيبّس وألم عند الثني أو الامتداد أو الضغط على المنطقة.","قد يظهر كدم (Bruising) بعد يوم إلى أيام.","ضعف في ثني الركبة، وفي الإصابات الكبيرة قد يُلاحَظ تجويف أو كتلة."],
+ exam:["أخذ التاريخ: آلية الإصابة، موضع الألم، إصابات سابقة.","الملاحظة والجس للموضع.","مدى الحركة والقوة (ثني الركبة وبسط الورك).","استبعاد مصدر الألم الآخر مثل الظهر أو العصب الوركي."],
+ special:["اختبارات تُجرى عند المختص: قوة ثني الركبة، امتداد الركبة النشط، ألم مع الجس. لا يوجد اختبار واحد يكفي للتشخيص."],
+ assess:["قد يطلب الطبيب تصويرًا (رنين أو موجات صوتية) حسب الحالة والاحتياج. التصوير لا يحل محل الفحص السريري."],
+ interv:["الحماية والراحة النسبية في المرحلة الأولى ثم الحركة المبكرة المتدرجة حسب الألم (إطار PEACE & LOVE).","تجنب مسكنات مضادة للالتهاب الشديدة في الأيام الأولى إن نُصح بذلك، والقرار للطبيب.","العلاج التأهيلي الموجّه بالحمل التدريجي."],
+ phases:[
+  ["1","حماية وتخفيف الأعراض","تقليل الألم وتجنب الامتداد الشديد والجري السريع."],
+  ["2","استعادة الحركة","حركة ثني وبسط بدون ألم حاد."],
+  ["3","تقوية","تدرج في تمارين القوة (متساوية القياس ثم متحدة المركز ثم لامركزية)."],
+  ["4","تحكم عصبي عضلي","تحكم الحوض والجذع والتوازن."],
+  ["5","وظيفي","جري تدريجي وتغيير اتجاه."],
+  ["6","خاص بالرياضة","جري بسرعة عالية وتسارع وتباطؤ ضمن تمارين كرة القدم."],
+  ["7","العودة للرياضة","عودة تدريجية للتدريب الكامل ثم المباريات حسب معايير الفريق الطبي."]],
+ ex:["bridge","sldeadlift","nordic","hipflexor","landing","cutting"],
+ prog:["تحمل التمارين دون ألم حاد أو تحسن وظيفي في اليوم التالي.","تحسن القوة والتماثل بين الجانبين حسب أسلوب القياس المتاح.","القدرة على الجري التدريجي دون أعراض."],
+ rts:["الإجماع الخبير للاعبي كرة القدم الاحترافيين ركّز على: غياب الألم، قوة وتماثل، وأداء الجري السريع (Zambaldi 2017). المعايير الدقيقة يحددها الفريق الطبي."],
+ prev:["تمرين Nordic Hamstring ضمن برامج الوقاية خفّض معدل الإصابات في تحليل تلوي (van Dyk 2019)، لكن يلزم التدرج لأنه تمرين شاق ويسبب ألمًا عضليًا.","إدارة الأحمال وزيادة الجري عالي السرعة تدريجيًا.","قوة الورك والجذع."],
+ refs:["vandyk19","zambaldi17","dubois19","nhs_strains"],
+ limits:"الأرقام المذكورة في الأدلة تخص مجموعات دراسة محددة ولا تضمن نتيجة لفرد بعينه."},
+
+{id:"acl",ar:"إصابة الرباط الصليبي الأمامي",en:"Anterior Cruciate Ligament (ACL) Injury",cat:"ligament",pron:"أنتيريور كروشييت ليجامنت",region:"الركبة",muscles:["bicepsfem","semiten","semimem","vastmed","glutmed"],
+ def:"تمزق جزئي أو كامل في الرباط الصليبي الأمامي، وهو أحد الأربطة الرئيسية التي تثبّت الركبة وتمنع انزلاق الظنبوب للأمام ودورانه الزائد.",
+ anat:"الرباط يمتد من عظم الفخذ إلى عظم الظنبوب داخل مفصل الركبة. العضلات الخلفية والرباعية والألوية تساهم في الثبات الديناميكي للركبة.",
+ mech:["الأكثر شيوعًا: إصابة دون تلامس مباشر (Non-contact) أثناء الهبوط أو تغيير الاتجاه المفاجئ أو التباطؤ.","أحيانًا بسبب تلامس مباشر مع لاعب آخر.","غالبًا ينتج عن مزيج من عوامل الحركة والموقف واللعب، وليس عاملًا واحدًا."],
+ risk:["إصابة سابقة في الركبة.","اختلافات في التحكم الحركي والهبوط (دليل غير حاسم لتنبؤ بفرد).","عوامل بيئية كالملعب والأحذية.","الجنس والعمر (تختلف نسب الإصابة بين الدراسات)."],
+ signs:["سماع أو الإحساس بفرقعة (Pop) وقت الإصابة، وألم فوري.","تورم سريع في الركبة خلال ساعات.","شعور بعدم ثبات (Giving way) وصعوبة تحميل الوزن أو تغيير الاتجاه.","قد يصاحبها إصابة غضروف هلالي أو أربطة أخرى."],
+ exam:["التاريخ المرضي وآلية الإصابة.","فحص التورم، مدى الحركة، وثبات الأربطة.","استبعاد إصابات مصاحبة (الغضروف الهلالي، الرباط الجانبي)."],
+ special:["اختبارات ثبات الركبة السريرية مثل Lachman وPivot shift يُجريها المختص (معلومات تعليمية فقط)."],
+ assess:["الرنين المغناطيسي بقرار طبي لتأكيد التمزق وتقييم الإصابات المصاحبة. لا يُحدَّد التشخيص بالأعراض أو بصورة واحدة."],
+ interv:["إما تأهيل بدون جراحة أو إعادة بناء جراحية، والقرار فردي حسب الاستقرار والنشاط والإصابات المصاحبة والرياضة.","في الحالتين يُعد التأهيل المنظم جزءًا أساسيًا من العلاج."],
+ phases:[
+  ["1","حماية وتخفيف الأعراض","التحكم في التورم والألم واستعادة بسط الركبة الكامل."],
+  ["2","استعادة الحركة","مدى حركة كامل ونمط مشي طبيعي."],
+  ["3","تقوية","قوة الفخذ الأمامي والخلفي والورك."],
+  ["4","تحكم عصبي عضلي","توازن، تحكم في الركبة، تدريبات هبوط خفيفة."],
+  ["5","وظيفي","جري مسيّر ثم قفز وهبوط حسب الجاهزية."],
+  ["6","خاص بالرياضة","تغيير اتجاه وتمارين الكرة بدون ثم مع التلامس."],
+  ["7","العودة للرياضة","عودة متدرجة للتدريب الجماعي ثم المباراة بقرار الفريق الطبي."]],
+ ex:["quadset","bridge","slbalance","stepdown","landing","hopstab","cutting"],
+ prog:["انتقال المراحل يعتمد على معايير وظيفية وأعراض، ولا يعتمد على مرور وقت فقط.","قياسات قوة وقفز وتوازن ومقارنة بين الجانبين وفق بروتوكول المختص."],
+ rts:["دراسة Delaware-Oslo ربطت بين تحقيق معايير محددة (قوة، قفز، وغيرها) وتأخير العودة وبين انخفاض إعادة الإصابة (Grindem 2016)، لكنها دراسة رصدية.","بيان إجماع Bern يؤكد أن العودة للرياضة عملية متدرجة وليست تاريخًا ثابتًا (Ardern 2016)."],
+ prev:["برامج تحكم عصبي عضلي وتدريب هبوط وقوة تُدرَج ضمن الإحماء (مثل FIFA 11+ لدى فئات محددة)."],
+ refs:["grindem16","ardern16","soligard08","bizzini13"],
+ limits:"لا يُحدد أي موعد ثابت للعودة. الدراسات رصدية في بعض النقاط، ولا تصلح لتحديد قرار فردي دون الفريق الطبي."},
+
+{id:"ankle",ar:"التواء الكاحل",en:"Lateral Ankle Sprain",cat:"ligament",pron:"أنكل سبرين",region:"الكاحل",muscles:["fiblong","fibbrev","tibant","tibpost"],
+ def:"إصابة في الأربطة الخارجية للكاحل تحدث غالبًا بانقلاب القدم للداخل. من أكثر إصابات كرة القدم شيوعًا.",
+ anat:"الأربطة الجانبية الخارجية (أبرزها الرباط الشظوي الكاحلي الأمامي) تثبّت الكاحل. العضلات الشظوية تحميه من الانقلاب.",
+ mech:["نزول على قدم لاعب آخر أو سطح غير مستو.","تغيير اتجاه أو هبوط مع انقلاب القدم للداخل."],
+ risk:["التواء سابق (أقوى عامل خطورة شائع).","ضعف التوازن والتحكم العصبي العضلي.","نوع الحذاء والملعب."],
+ signs:["ألم وتورم وكدم حول الكاحل الخارجي.","صعوبة في تحميل الوزن أو المشي.","شعور بعدم الثبات لاحقًا."],
+ exam:["قواعد سريرية لاستبعاد كسر (مثل Ottawa) يستخدمها المختص.","فحص الأربطة وثبات الكاحل بعد زوال التورم الأولي.","فحص الأصابع والعظام المجاورة."],
+ special:["اختبارات الدرج الأمامي (Anterior drawer) وإمالة الكاحل يجريها المختص فقط."],
+ assess:["أشعة سينية حسب القواعد السريرية. رنين أو موجات عند الشك في إصابات أخرى."],
+ interv:["الحماية القصيرة مع تحميل وحركة مبكرة حسب التحمل بدل الراحة الطويلة (إرشادات الكاحل وإطار PEACE & LOVE).","دعامة أو رباط لفترة وفق قرار المختص."],
+ phases:[["1","حماية وتخفيف الأعراض","التحكم في التورم والألم، تحميل مبكر حسب التحمل."],["2","استعادة الحركة","رفع الكاحل وثنيه الأخمصي والانقلاب دون ألم."],["3","تقوية","عضلات الساق والشظوية."],["4","تحكم عصبي عضلي","توازن على ساق واحدة ثم على سطح غير ثابت."],["5","وظيفي","جري وقفز وهبوط."],["6","خاص بالرياضة","تغيير اتجاه وتمرير وتحكم بالكرة."],["7","العودة للرياضة","عودة تدريجية، مع دعامة أو رباط عند الحاجة."]],
+ ex:["ankleabc","bandeversion","calfraise","slbalance","hopstab","cutting"],
+ prog:["تحسن التورم والألم والمشي الطبيعي.","اتزان جيد على ساق واحدة وأداء وظيفي مقبول."],
+ rts:["معايير فردية تشمل غياب الألم، توازن، قوة، وثقة حركية."],
+ prev:["تمارين التوازن والتحكم العصبي العضلي بعد الالتواء خفضت الالتواءات المتكررة في الإرشادات (Vuurberg 2018).","دعامة أو شريط للوقاية في المعرضين."],
+ refs:["vuurberg18","dubois19","nhs_strains"],
+ limits:"درجة الالتواء وتوصيات الدعامة تحدد فرديًا بحسب المختص."},
+
+{id:"groin",ar:"ألم الأربية المرتبط بالعضلات المقرّبة",en:"Adductor-related Groin Pain",cat:"muscle",pron:"أدكتور ريليتد جروين بين",region:"الأربية",muscles:["addlong","addmag","addbrev","gracilis","pectineus","psoas","rectabd"],
+ def:"ألم في منطقة الأربية. تصنيف Doha المتفق عليه يقسم ألم الأربية لدى الرياضيين إلى فئات سريرية: مرتبط بالمقرّبات، الحرقفية القطنية، الأربية، العانة، وألم الورك. ألم الأربية المرتبط بالمقرّبات هو أكثرها شيوعًا في كرة القدم.",
+ anat:"المقرّبات (الطويلة، القصيرة، الكبرى، الرشيقة والعانية) تنشأ من العظم العاني. تتصل منطقتها بالعضلات البطنية والمفصل العاني.",
+ mech:["ركل قوي، تغيير اتجاه سريع، تباعد الساقين.","زيادة مفاجئة في الحمل أو التدريب بعد انقطاع."],
+ risk:["إصابة أربية سابقة.","ضعف قوة المقرّبات (بحسب دراسات رصدية).","محدودية حركة الورك.","حمل التدريب."],
+ signs:["ألم في الأربية الداخلية يزيد مع الركل والجري وتغيير الاتجاه.","ألم عند الضغط على المقرّبات أو مقاومة التقريب.","قد يصاحبه ألم في أسفل البطن أو الورك."],
+ exam:["التاريخ التفصيلي، الجس، مقاومة التقريب، مدى حركة الورك.","استبعاد مصادر أخرى (فتق، مشاكل الورك، الأعصاب)."],
+ special:["اختبار الضغط على المقرّبات (Squeeze test) وغيره تعليمي، ولا يكفي منفردًا للتشخيص."],
+ assess:["قد يطلب المختص تصويرًا للمساعدة في استبعاد أسباب أخرى."],
+ interv:["إدارة الحمل وتمارين التقوية المتدرجة للمقرّبات والجذع والورك بإشراف المختص."],
+ phases:[["1","حماية وتخفيف الأعراض","تقليل الأنشطة المثيرة للألم."],["2","استعادة الحركة","حركة الورك والعمود القطني."],["3","تقوية","متساوية القياس للمقرّبات ثم متدرجة."],["4","تحكم عصبي عضلي","جذع وحوض."],["5","وظيفي","جري وتغيير اتجاه خفيف."],["6","خاص بالرياضة","ركل وتمرير وتغيير اتجاه سريع."],["7","العودة للرياضة","تدرج في التدريب الجماعي."]],
+ ex:["adsqueeze","copenhagen","deadbug","pallof","cutting"],
+ prog:["غياب الألم في اختبار الضغط على المقرّبات وأثناء الأنشطة.","تحمل تمارين القوة بلا ألم لاحق."],
+ rts:["قوة المقرّبات، حركة الورك، غياب الألم أثناء الركل وتغيير الاتجاه."],
+ prev:["تقوية المقرّبات والجذع كجزء من برامج الوقاية."],
+ refs:["weir15","dubois19"],
+ limits:"أحد أصعب المشكلات تشخيصيًا؛ كثيرًا ما تتداخل أكثر من فئة. تحتاج تقييمًا متخصصًا."},
+
+{id:"quad",ar:"شد أو كدمة العضلة الرباعية",en:"Quadriceps Strain / Contusion",cat:"muscle",pron:"كوادريسيبس ستراين / كونتيوجن",region:"الفخذ الأمامي",muscles:["rectfem","vastlat","vastmed","vastint"],
+ def:"شد أو تمزق في العضلة الرباعية (غالبًا المستقيمة الفخذية أثناء الركل أو الجري)، أو كدمة عضلية نتيجة ضربة مباشرة.",
+ anat:"أربع عضلات تبسط الركبة؛ المستقيمة الفخذية تعبر الورك أيضًا فتتأثر بالركل.",
+ mech:["ركل قوي أو تسارع (شد).","ضربة مباشرة على الفخذ (كدمة)."],
+ risk:["إصابة سابقة، تعب، حمل متزايد، ضعف إحماء."],
+ signs:["ألم في الفخذ الأمامي، ضعف وبسط الركبة مؤلم.","في الكدمة: تورم وألم مع محدودية ثني الركبة."],
+ exam:["جس ومقاومة بسط الركبة وثني الورك، مدى حركة الركبة.","في الكدمة الشديدة: متابعة لمراقبة تشنج الحيز (Compartment) والتكلس العضلي بقرار الطبيب."],
+ special:["اختبارات القوة والمدى يجريها المختص."],
+ assess:["تصوير عند الحاجة."],
+ interv:["حماية وحركة متدرجة، وتجنب التدليك العميق والتسخين الشديد المبكر في كدمة شديدة (حسب القرار الطبي)."],
+ phases:[["1","حماية وتخفيف الأعراض","ثني ركبة بحدود الألم."],["2","استعادة الحركة","استعادة ثني الركبة الكامل."],["3","تقوية","متساوية القياس ثم متدرجة."],["4","تحكم عصبي عضلي","توازن وتحكم."],["5","وظيفي","جري وقفز."],["6","خاص بالرياضة","ركل وتمرير."],["7","العودة للرياضة","بقرار الفريق الطبي."]],
+ ex:["quadset","stepdown","slbalance","landing"],
+ prog:["استعادة مدى الحركة وغياب الألم عند البسط والركل."],
+ rts:["قوة ومدى حركة قريبان من الجانب السليم وغياب الأعراض."],
+ prev:["إحماء، إدارة الحمل، قوة الفخذ والورك."],
+ refs:["dubois19","nhs_strains"],
+ limits:"محتوى هذه الصفحة عام، وتحتاج مراجع إضافية متخصصة بالكدمات العضلية (قيد الإضافة)."},
+
+{id:"patellar",ar:"التهاب/اعتلال الوتر الرضفي",en:"Patellar Tendinopathy",cat:"tendon",pron:"باتيلار تندينوباثي",region:"الركبة",muscles:["rectfem","vastlat","vastmed"],
+ def:"اعتلال وتر في أسفل الرضفة (الصابونة) ناتج عن حمل متكرر، يُعرف شعبيًا بركبة القافز (Jumper's knee). مصطلح Tendinopathy يفضَّل على Tendinitis لأن الالتهاب ليس دائمًا الآلية الرئيسية.",
+ anat:"وتر يربط الرضفة بالظنبوب ويستقبل قوى كبيرة أثناء القفز والهبوط.",
+ mech:["زيادة الحمل أو القفز والهبوط المتكرر بسرعة تفوق قدرة الوتر على التكيف."],
+ risk:["حمل تدريب مرتفع، قفز متكرر، ضعف مرونة أو قوة أو تحكم."],
+ signs:["ألم موضعي تحت الرضفة يزيد مع الحمل (قفز، ركل، سلالم).","قد يتحسن بعد الإحماء ثم يزداد بعد النشاط."],
+ exam:["جس الوتر، اختبارات تحمل الحمل مثل الاسكوات على ساق واحدة (تعليمي).","استبعاد مشاكل المفصل الرضفي الفخذي."],
+ special:["لا يوجد اختبار حاسم وحده؛ القياس يشمل الألم مع الحمل ومقاييس مثل VISA-P (لدى المختص)."],
+ assess:["قد يُستخدم التصوير لاستبعاد حالات أخرى."],
+ interv:["تعديل الحمل بدل الراحة التامة، وبرامج تحميل تدريجية (متساوية القياس ثم بطيئة ثقيلة ثم تخزين الطاقة) تحت إشراف المختص. يشرح نموذج Cook-Purdam استمرارية اعتلال الوتر ويفسر تفاوت الاستجابة."],
+ phases:[["1","حماية وتخفيف الأعراض","تعديل الحمل وتخفيف الألم."],["2","استعادة الحركة","مرونة الفخذ والورك."],["3","تقوية","متساوية القياس ثم بطيئة وثقيلة."],["4","تحكم عصبي عضلي","تحكم الركبة والهبوط."],["5","وظيفي","قفز وهبوط متدرج."],["6","خاص بالرياضة","قفز وتغيير اتجاه."],["7","العودة للرياضة","إدارة تدريجية للحمل."]],
+ ex:["isomknee","stepdown","sldeadlift","landing"],
+ prog:["انخفاض الألم أثناء وبعد الحمل وتحسن تحمل القفز."],
+ rts:["غياب الألم أو ألم مقبول خلال الأنشطة الوظيفية وتحمل حمل التدريب الكامل."],
+ prev:["زيادة الحمل تدريجيًا وتقوية الفخذ والورك."],
+ refs:["cook08","dubois19"],
+ limits:"نموذج Cook-Purdam نظري ولا يزال محل نقاش. تحتاج صفحة الوتر مراجع علاجية أحدث (قيد الإضافة)."},
+
+{id:"achilles",ar:"اعتلال وتر أخيل",en:"Achilles Tendinopathy",cat:"tendon",pron:"أكيليس تندينوباثي",region:"الكعب والساق",muscles:["gastroc","soleus"],
+ def:"اعتلال في وتر أخيل الواصل بين عضلات السمانة وعظم الكعب، ناتج عن حمل متكرر.",
+ anat:"يربط التوأمية والنعلية بعظم العقب، ويتحمل قوى كبيرة أثناء الجري والقفز.",
+ mech:["زيادة حمل الجري والقفز بشكل أسرع مما يتكيف الوتر."],
+ risk:["حمل تدريب مرتفع، تغيير الأحذية أو الأرضية، ضعف السمانة."],
+ signs:["ألم وتيبّس في الوتر صباحًا أو بعد الراحة ويزداد مع الجري.","سماكة أو ألم عند الجس."],
+ exam:["جس الوتر، اختبار تحمل رفع الكعب على ساق واحدة (تعليمي)، استبعاد تمزق الوتر (تحتاج تقييمًا عاجلًا عند ألم مفاجئ مع فرقعة أو عجز عن الوقوف على الأصابع)."],
+ special:["اختبار تومسون (Thompson) لتمزق وتر أخيل يجريه المختص."],
+ assess:["موجات صوتية أو رنين عند الحاجة."],
+ interv:["إدارة الحمل وبرامج التحميل التدريجية بإشراف المختص."],
+ phases:[["1","حماية وتخفيف الأعراض","تعديل الحمل."],["2","استعادة الحركة","حركة الكاحل."],["3","تقوية","رفع الكعب متساوي القياس ثم متدرج."],["4","تحكم عصبي عضلي","توازن."],["5","وظيفي","جري متدرج."],["6","خاص بالرياضة","قفز وتسارع."],["7","العودة للرياضة","تدرج الحمل."]],
+ ex:["calfraise","eccheel","slbalance","landing"],
+ prog:["تحسن الألم والتيبّس الصباحي وقدرة الوتر على الحمل."],
+ rts:["تحمل حمل الجري والقفز دون عودة الأعراض."],
+ prev:["زيادة الحمل تدريجيًا وتقوية السمانة."],
+ refs:["cook08","dubois19"],
+ limits:"المراجع العلاجية المتخصصة في أخيل قيد الإضافة."},
+
+{id:"calf",ar:"شد عضلة الساق (السمانة)",en:"Calf Muscle Strain",cat:"muscle",pron:"كالف ستراين",region:"الساق",muscles:["gastroc","soleus"],
+ def:"شد أو تمزق في عضلة السمانة (التوأمية أو النعلية)، وغالبًا يحدث في الدفع السريع أو الركض.",
+ anat:"التوأمية تعبر الركبة والكاحل، والنعلية تعبر الكاحل فقط.",
+ mech:["دفع مفاجئ أثناء التسارع، قفز، هبوط على مقدمة القدم."],
+ risk:["إصابة سابقة، تعب، زيادة الحمل."],
+ signs:["ألم حاد في الساق الخلفية، صعوبة في الوقوف على الأصابع، تورم أو كدم."],
+ exam:["جس ومقاومة ثني القدم الأخمصي مع الركبة مفرودة ثم مثنية للتفريق بين العضلتين.","التفريق عن جلطة الأوردة العميقة (ألم وتورم الساق يحتاج تقييمًا طبيًا فوريًا)."],
+ special:["لا يوجد اختبار واحد حاسم."],
+ assess:["موجات صوتية أو رنين حسب الحاجة."],
+ interv:["حماية ثم تحميل تدريجي."],
+ phases:[["1","حماية وتخفيف الأعراض","تقليل الحمل."],["2","استعادة الحركة","رفع الكاحل."],["3","تقوية","رفع الكعب مع الركبة مفرودة ومثنية."],["4","تحكم عصبي عضلي","توازن."],["5","وظيفي","جري."],["6","خاص بالرياضة","تسارع وقفز."],["7","العودة للرياضة","تدريجي."]],
+ ex:["calfraise","slbalance","landing"],
+ prog:["تحسن القدرة على رفع الكعب على ساق واحدة بدون ألم."],
+ rts:["قوة وتحمل السمانة وغياب الألم في الجري والقفز."],
+ prev:["تقوية السمانة وإدارة الحمل."],
+ refs:["dubois19","nhs_strains"],
+ limits:"مراجع متخصصة لإصابات السمانة قيد الإضافة."},
+
+{id:"rotator",ar:"اعتلال الكفة المدورة للكتف",en:"Rotator Cuff Tendinopathy",cat:"tendon",pron:"روتيتور كاف تندينوباثي",region:"الكتف",muscles:["supra","infra","teresmin","subscap","deltoid","serratus","trap"],
+ def:"ألم الكتف المرتبط بأوتار عضلات الكفة المدورة (فوق الشوكية وتحت الشوكية والمدورة الصغرى وتحت الكتف) بسبب الحمل المتكرر، وهو شائع لدى الحراس واللاعبين بحركات الرمي.",
+ anat:"أربع عضلات تثبّت رأس العضد في تجويف الكتف، وتعمل مع اللوح (المسننة وشبه المنحرفة).",
+ mech:["حركات فوق الرأس متكررة، رمي، سقوط على الكتف."],
+ risk:["زيادة الحمل، ضعف تحكم اللوح، سن."],
+ signs:["ألم عند رفع الذراع، ألم ليلي، ضعف."],
+ exam:["مدى الحركة وقوة الدوران وفحص اللوح والرقبة (لاستبعاد ألم منقول)."],
+ special:["اختبارات الكتف تعليمية فقط، وكثير منها لا يعطي تشخيصًا حاسمًا منفردًا."],
+ assess:["تصوير حسب الحاجة بقرار طبي."],
+ interv:["تعديل الحمل وتمارين تقوية تدريجية للكفة واللوح."],
+ phases:[["1","حماية وتخفيف الأعراض","تعديل الأنشطة فوق الرأس."],["2","استعادة الحركة","مدى حركة الكتف."],["3","تقوية","كفة مدورة ولوح."],["4","تحكم عصبي عضلي","ثبات الكتف."],["5","وظيفي","حركات فوق الرأس."],["6","خاص بالرياضة","حركات الرمي أو الحراسة."],["7","العودة للرياضة","تدريجي."]],
+ ex:["bandER","wallslide","pallof"],
+ prog:["انخفاض الألم وتحسن القوة وتحمل الحمل فوق الرأس."],
+ rts:["غياب الألم والقوة الكافية لحركات الرياضة."],
+ prev:["قوة الكفة واللوح وإدارة الحمل."],
+ refs:["cook08","openstax"],
+ limits:"الصفحة تعليمية عامة، وتحتاج مراجع متخصصة بالكتف (قيد الإضافة)."},
+
+{id:"lbp",ar:"آلام أسفل الظهر لدى الرياضيين",en:"Low Back Pain in Athletes",cat:"spine",pron:"لو باك بين",region:"أسفل الظهر",muscles:["erector","multifidus","ql","tva","glutmax","glutmed","rectabd","extobl","intobl"],
+ def:"ألم في أسفل الظهر، غالبًا غير نوعي (لا يُعرف مصدر تشريحي محدد)، لكن يجب استبعاد الأسباب الخطيرة أولًا.",
+ anat:"فقرات قطنية وأقراص وأربطة وعضلات عميقة (المتعددة الشقوق، المستعرضة البطنية) وسطحية.",
+ mech:["أحمال متكررة، انثناء ودوران، رفع ثقيل، إصابة مباشرة."],
+ risk:["إصابات ظهر سابقة، ضعف تحمل الجذع، عوامل نمو لدى الناشئين."],
+ signs:["ألم ظهر، تيبّس، وقد ينتشر للألوية.","أعراض تستوجب تقييمًا عاجلًا: تنميل في السرج، ضعف في الساقين، فقدان التحكم بالتبول أو التبرز، ألم بعد صدمة قوية، حمى."],
+ exam:["التاريخ، فحص حركة الظهر والأعصاب والقوة والإحساس."],
+ special:["اختبارات الأعصاب والقوة يجريها المختص."],
+ assess:["التصوير لا يُطلب دائمًا، ويُستخدم عند وجود علامات إنذار أو عدم تحسن."],
+ interv:["البقاء نشيطًا بما يتحمله المصاب وتدريب الجذع تحت إشراف."],
+ phases:[["1","حماية وتخفيف الأعراض","حركة خفيفة بحدود الألم."],["2","استعادة الحركة","حركة الظهر والورك."],["3","تقوية","تحمل الجذع."],["4","تحكم عصبي عضلي","ثبات الحوض."],["5","وظيفي","رفع وجري."],["6","خاص بالرياضة","دوران وركل."],["7","العودة للرياضة","تدريجي."]],
+ ex:["birddog","deadbug","sidebridge","bridge","pallof","hipflexor"],
+ prog:["تحمل الحركات والتمارين بدون ألم متزايد."],
+ rts:["غياب الأعراض وتحمل الجذع."],
+ prev:["قوة وتحمل الجذع والورك، إدارة الحمل."],
+ refs:["openstax","dubois19"],
+ limits:"مراجع إرشادات الظهر السريرية قيد الإضافة؛ المحتوى هنا مبدئي."},
+
+{id:"growth",ar:"إصابات مناطق النمو والأوتار لدى الناشئين",en:"Growth Plate & Apophyseal Injuries (Youth)",cat:"youth",pron:"جروث بليت إنجوريز",region:"الركبة والكعب والحوض",muscles:[],
+ def:"إصابات تخص الغضاريف والمناطق الأقل نضجًا في العظام لدى الأطفال والمراهقين. من أمثلتها آلام نقاط اتصال الأوتار بالعظم كما في أوزجود شلاتر (أسفل الركبة) ومرض سيفر (الكعب).",
+ anat:"العظام الصغيرة تحتوي على صفيحة نمو (Growth Plate) أضعف نسبيًا من الأربطة والأوتار المحيطة.",
+ mech:["حمل تدريبي زائد أثناء فترات النمو السريع، أو سقوط وصدمة."],
+ risk:["طفرة النمو، حجم تدريب كبير، رياضة واحدة مبكرة التخصص."],
+ signs:["ألم موضعي عند الحمل، تورم، ألم ليلي أو بعد الصدمة.","أي ألم مستمر أو إصابة مع صعوبة الوزن عند طفل يحتاج تقييم طبيب."],
+ exam:["فحص طبي، وعادة أشعة سينية عند الشك في كسر في صفيحة النمو."],
+ special:["تُحدد حسب المكان."],
+ assess:["أشعة وفحص من طبيب مختص بالأطفال أو العظام."],
+ interv:["تعديل الحمل وتحت إشراف طبي، وليس بتطبيق برامج البالغين تلقائيًا."],
+ phases:[["1","حماية","تخفيف الحمل."],["2","حركة","مرونة وحركة."],["3","تقوية","قوة تدريجية."],["4","تحكم","توازن وتحكم."],["5","وظيفي","تدرج."],["6","رياضي","تدرج."],["7","العودة","بقرار الطبيب."]],
+ ex:["slbalance","calfraise"],
+ prog:["انخفاض الألم وتحمل النشاط."],
+ rts:["بقرار الطبيب مع مراعاة الجانب النفسي ودعم الأهل والمدرب."],
+ prev:["تنويع الرياضات، فترات راحة، حمل مناسب للعمر (IOC 2015)."],
+ refs:["bergeron15"],
+ limits:"تفاصيل أنواع إصابات النمو تحتاج مراجع طبية للأطفال (قيد الإضافة)."}
+];
+window.INJ_CATS={muscle:"عضلات",ligament:"أربطة",tendon:"أوتار",spine:"العمود الفقري",youth:"ناشئون"};
+</script>
+<script>// Educational exercise descriptions written in Arabic by the app builder. No images/videos yet.
+// src values point to REFS ids where a cited source discusses the exercise; otherwise "general" = general educational description, needs review.
+window.EXERCISES=[
+{id:"quadset",ar:"شد العضلة الرباعية (Quad Set)",en:"Quadriceps Set",type:"Isometric",level:"مبتدئ",muscles:"العضلة الرباعية",goal:"تنشيط الرباعية واستعادة التحكم في بسط الركبة.",start:"جلوس أو استلقاء، الركبة ممدودة.",steps:["اضغط خلف الركبة نحو الأرض بتقلص الفخذ الأمامي.","ثبّت التقلص عدة ثوانٍ دون ألم حاد.","ارتخِ وكرر."],breath:"تنفس طبيعيًا ولا تحبس النفس.",errors:["حبس النفس","ثني الركبة أثناء الشد","الشد مع ألم حاد"],mods:["تقليل قوة الشد","إضافة لفة منشفة تحت الركبة"],equip:"منشفة (اختياري)",phase:"1-2",caution:"يوقف عند ألم حاد أو زيادة التورم ويراجع المختص.",src:"general"},
+{id:"bridge",ar:"جسر الألوية (Glute Bridge)",en:"Glute Bridge",type:"Isotonic / Isometric",level:"مبتدئ",muscles:"الألوية الكبرى، العضلات الخلفية",goal:"تنشيط وتقوية بسط الورك.",start:"استلقاء على الظهر، الركبتان مثنيتان والقدمان على الأرض.",steps:["اضغط بالقدمين وارفع الحوض حتى يستقيم الجذع مع الفخذين.","ثبّت لحظة.","انزل ببطء."],breath:"ازفر أثناء الرفع.",errors:["تقويس أسفل الظهر","الدفع بالأصابع فقط"],mods:["على ساق واحدة","مع ثبات قصير للتحمل"],equip:"لا شيء",phase:"2-4",caution:"لا يُمارَس مع ألم حاد في الظهر أو الفخذ الخلفي.",src:"general"},
+{id:"slbalance",ar:"التوازن على ساق واحدة",en:"Single-Leg Balance",type:"Balance / Proprioception",level:"مبتدئ إلى متوسط",muscles:"عضلات الكاحل والورك والجذع",goal:"تحسين التوازن والتحكم العصبي العضلي.",start:"الوقوف على ساق واحدة بجانب حائط للأمان.",steps:["ارفع الساق الأخرى قليلًا.","حافظ على استقرار الحوض والركبة.","تقدم تدريجيًا بعين مغمضة أو سطح غير ثابت إذا سمح المختص."],breath:"طبيعي.",errors:["انهيار الركبة للداخل","ميلان الحوض"],mods:["مع دعم","عيون مغلقة","سطح غير ثابت"],equip:"حائط أو سطح غير ثابت (اختياري)",phase:"3-6",caution:"تجنب السقوط، وابدأ بالدعم.",src:"vuurberg18"},
+{id:"stepdown",ar:"النزول من الدرجة",en:"Step-Down",type:"Eccentric / Functional",level:"متوسط",muscles:"الرباعية، الألوية",goal:"تحكم لامركزي في الركبة والحوض.",start:"الوقوف على صندوق منخفض بساق واحدة.",steps:["انزل ببطء بالساق الأخرى نحو الأرض.","حافظ على اتجاه الركبة مع الأصابع.","ارجع للأعلى بتحكم."],breath:"ازفر عند الصعود.",errors:["انهيار الركبة للداخل","هبوط سريع"],mods:["صندوق أقل ارتفاعًا","بدعم"],equip:"درجة أو صندوق",phase:"3-5",caution:"يوقف عند ألم الركبة الحاد.",src:"general"},
+{id:"landing",ar:"تدريب الهبوط",en:"Landing Training",type:"Plyometrics / Neuromuscular",level:"متقدم",muscles:"الرباعية، الألوية، السمانة",goal:"هبوط ناعم ومتحكم فيه.",start:"الوقوف قبل صندوق منخفض أو على الأرض.",steps:["اهبط على القدمين مع ثني الورك والركبة.","حافظ على الركبتين فوق القدمين.","ثبّت ثانيتين."],breath:"ازفر مع الهبوط.",errors:["هبوط مستقيم الساقين","انهيار الركبتين للداخل"],mods:["ارتفاع أقل","ساق واحدة لاحقًا"],equip:"صندوق منخفض",phase:"5-6",caution:"لا يُبدأ قبل موافقة المختص بعد إصابات الركبة والكاحل.",src:"soligard08"},
+{id:"hopstab",ar:"قفز وثبات",en:"Hop and Stick",type:"Plyometrics",level:"متقدم",muscles:"عضلات الطرف السفلي",goal:"تحمل الهبوط على ساق واحدة.",start:"الوقوف على ساق واحدة.",steps:["اقفز للأمام قفزة قصيرة.","اهبط على نفس الساق وثبّت.","قيّم جودة الهبوط."],breath:"طبيعي.",errors:["فقدان التوازن","هبوط صلب"],mods:["مسافة أقصر","بدء من الجانبين"],equip:"شريط قياس",phase:"5-6",caution:"بعد موافقة المختص فقط.",src:"ardern16"},
+{id:"cutting",ar:"تغيير الاتجاه",en:"Change of Direction Drills",type:"Sport-specific",level:"متقدم",muscles:"الطرف السفلي والجذع",goal:"أداء مهارة تغيير الاتجاه بأمان.",start:"عدو بسيط بين أقماع.",steps:["ابدأ بسرعة منخفضة.","اخفض مركز الثقل قبل تغيير الاتجاه.","زد السرعة تدريجيًا."],breath:"طبيعي.",errors:["ميلان الجذع","تغيير اتجاه بكعب مستقيم"],mods:["مسارات أبسط","سرعة أقل"],equip:"أقماع",phase:"6-7",caution:"بعد تحمل مراحل الوظيفي.",src:"ardern16"},
+{id:"ankleabc",ar:"حروف الأبجدية بالكاحل",en:"Ankle Alphabet",type:"Range of Motion",level:"مبتدئ",muscles:"عضلات الكاحل",goal:"استعادة حركة الكاحل.",start:"جلوس مع القدم مرفوعة.",steps:["ارسم بالقدم حروف الأبجدية في الهواء."],breath:"طبيعي.",errors:["حركة سريعة"],mods:["بحدود الألم"],equip:"لا شيء",phase:"1-2",caution:"بحدود الألم.",src:"vuurberg18"},
+{id:"bandeversion",ar:"قلب القدم للخارج بمطاطية",en:"Resisted Ankle Eversion",type:"Resistance",level:"مبتدئ إلى متوسط",muscles:"الشظوية",goal:"تقوية عضلات حماية الكاحل.",start:"جلوس، شريط مطاطي حول الجزء الأمامي للقدم.",steps:["اقلب القدم للخارج ببطء.","ارجع ببطء."],breath:"طبيعي.",errors:["تحريك الساق كلها"],mods:["مقاومة أخف"],equip:"شريط مطاطي",phase:"3",caution:"بحدود الألم.",src:"vuurberg18"},
+{id:"calfraise",ar:"رفع الكعب",en:"Calf Raise",type:"Isotonic / Concentric-Eccentric",level:"مبتدئ إلى متقدم",muscles:"التوأمية، النعلية",goal:"قوة وتحمل السمانة.",start:"وقوف مع دعم.",steps:["ارفع الكعبين.","انزل ببطء.","للنعلية: كرر والركبة مثنية."],breath:"ازفر عند الرفع.",errors:["الانحراف للخارج","سرعة زائدة"],mods:["ساق واحدة","حمل إضافي"],equip:"حائط",phase:"3-5",caution:"ألم حاد في الوتر أو الساق يستوجب التوقف.",src:"general"},
+{id:"eccheel",ar:"إنزال الكعب اللامركزي",en:"Eccentric Heel Drop",type:"Eccentric",level:"متوسط",muscles:"السمانة ووتر أخيل",goal:"تحميل وتر أخيل بشكل لامركزي.",start:"الوقوف على حافة درجة.",steps:["ارفع بالقدمين معًا ثم انزل بساق واحدة ببطء."],breath:"طبيعي.",errors:["هبوط سريع"],mods:["ركبة مثنية"],equip:"درجة",phase:"3-4",caution:"يُنفذ ضمن برنامج بإشراف مختص.",src:"general"},
+{id:"adsqueeze",ar:"ضغط المقرّبات",en:"Adductor Squeeze",type:"Isometric",level:"مبتدئ",muscles:"العضلات المقرّبة",goal:"تنشيط المقرّبات بلا حركة.",start:"استلقاء وركبتان مثنيتان مع كرة بين الركبتين.",steps:["اضغط الكرة بالركبتين.","ثبّت بدون ألم.","ارتخِ."],breath:"طبيعي.",errors:["ألم حاد في الأربية"],mods:["ضغط أخف"],equip:"كرة أو وسادة",phase:"1-3",caution:"يوقف عند ألم الأربية الحاد.",src:"weir15"},
+{id:"copenhagen",ar:"تمرين كوبنهاجن",en:"Copenhagen Adduction",type:"Isotonic / Strength",level:"متقدم",muscles:"المقرّبات",goal:"تقوية المقرّبات.",start:"وضع الجانب مع دعم الساق العليا على مقعد.",steps:["ارفع الحوض ثم انزل بتحكم."],breath:"ازفر عند الرفع.",errors:["هبوط الحوض"],mods:["نسخة بركبة"],equip:"مقعد",phase:"4-6",caution:"لا يُبدأ بألم أربية حاد.",src:"general"},
+{id:"deadbug",ar:"الحشرة الميتة",en:"Dead Bug",type:"Neuromuscular / Core",level:"مبتدئ",muscles:"الجذع العميق",goal:"التحكم في الجذع.",start:"استلقاء، الذراعان لأعلى والركبتان مثنيتان.",steps:["مدّ ذراعًا وساقًا معاكسة ببطء.","حافظ على ثبات الظهر."],breath:"ازفر عند التمديد.",errors:["تقويس الظهر"],mods:["حركة أصغر"],equip:"لا شيء",phase:"2-4",caution:"بحدود الألم.",src:"general"},
+{id:"pallof",ar:"ضغط باللوف",en:"Pallof Press",type:"Core / Anti-rotation",level:"متوسط",muscles:"الجذع",goal:"مقاومة الدوران.",start:"وقوف جانبي لشريط مطاطي.",steps:["ادفع الشريط أمام الصدر وثبّت.","ارجع ببطء."],breath:"طبيعي.",errors:["دوران الجذع"],mods:["مقاومة أخف"],equip:"شريط مطاطي",phase:"3-5",caution:"بحدود الألم.",src:"general"},
+{id:"isomknee",ar:"بسط الركبة متساوي القياس",en:"Isometric Knee Extension",type:"Isometric",level:"مبتدئ إلى متوسط",muscles:"الرباعية",goal:"تحميل وتر الرضفة بدون حركة.",start:"جلوس على مقعد أو على جهاز.",steps:["ادفع الساق بزاوية ثابتة وثبّت.","ارتخِ."],breath:"طبيعي.",errors:["ألم حاد"],mods:["قوة أقل"],equip:"مقعد/جهاز",phase:"1-3",caution:"بإشراف المختص.",src:"cook08"},
+{id:"sldeadlift",ar:"رفع ميت بساق واحدة",en:"Single-Leg Romanian Deadlift",type:"Isotonic / Eccentric",level:"متوسط",muscles:"الخلفية، الألوية",goal:"قوة بسط الورك وتحكم الحوض.",start:"الوقوف على ساق واحدة.",steps:["مِل بالجذع للأمام مع رفع الساق الأخرى.","ارجع بتحكم."],breath:"ازفر عند الصعود.",errors:["دوران الحوض"],mods:["بدعم","وزن خفيف"],equip:"لا شيء",phase:"3-5",caution:"ألم خلف الفخذ يستوجب التوقف.",src:"general"},
+{id:"nordic",ar:"نوردك للعضلات الخلفية",en:"Nordic Hamstring Exercise",type:"Eccentric",level:"متقدم",muscles:"العضلات الخلفية",goal:"تقوية لامركزية؛ ضمن برامج الوقاية.",start:"ركوع مع تثبيت الكاحلين.",steps:["مِل للأمام ببطء مع مقاومة السقوط.","استخدم يديك عند فقد السيطرة."],breath:"طبيعي.",errors:["ثني الورك"],mods:["نطاق أصغر"],equip:"شريك أو حاجز",phase:"4-6",caution:"يسبب ألمًا عضليًا؛ يتدرج به المبتدئ.",src:"vandyk19"},
+{id:"hipflexor",ar:"مرونة قابضات الورك",en:"Hip Flexor Mobility",type:"Mobility",level:"مبتدئ",muscles:"الصلبية والحرقفية",goal:"حركة بسط الورك.",start:"ركوع على ركبة واحدة.",steps:["ادفع الحوض للأمام بلطف.","ثبّت."],breath:"طبيعي.",errors:["تقويس الظهر"],mods:["بدعم"],equip:"وسادة",phase:"2-3",caution:"بحدود الألم.",src:"general"},
+{id:"bandER",ar:"الدوران الخارجي بشريط",en:"Banded Shoulder External Rotation",type:"Resistance",level:"مبتدئ",muscles:"تحت الشوكية، المدورة الصغرى",goal:"تقوية الكفة المدورة.",start:"وقوف، الكوع بجانب الجسم بزاوية قائمة.",steps:["دوّر الساعد للخارج ثم ارجع ببطء."],breath:"طبيعي.",errors:["ابتعاد الكوع"],mods:["مقاومة أخف"],equip:"شريط مطاطي",phase:"3-4",caution:"بحدود الألم.",src:"general"},
+{id:"wallslide",ar:"انزلاق الذراعين على الحائط",en:"Wall Slide",type:"Mobility / Scapular control",level:"مبتدئ",muscles:"المسننة الأمامية وشبه المنحرفة",goal:"التحكم في اللوح.",start:"وقوف أمام حائط.",steps:["ارفع الذراعين على الحائط ببطء."],breath:"طبيعي.",errors:["رفع الكتفين"],mods:["مدى أقل"],equip:"حائط",phase:"2-4",caution:"بحدود الألم.",src:"general"},
+{id:"birddog",ar:"الكلب والطائر",en:"Bird-Dog",type:"Neuromuscular / Core",level:"مبتدئ",muscles:"الجذع، الألوية",goal:"ثبات الجذع.",start:"وضع الحبو.",steps:["مد ذراعًا وساقًا معاكسة.","ثبّت."],breath:"طبيعي.",errors:["تقويس الظهر"],mods:["رفع ذراع فقط"],equip:"لا شيء",phase:"2-4",caution:"بحدود الألم.",src:"general"},
+{id:"sidebridge",ar:"الجسر الجانبي",en:"Side Bridge",type:"Isometric / Core",level:"متوسط",muscles:"المربعة القطنية، المائلة",goal:"تحمل الجذع.",start:"استلقاء جانبي على الساعد.",steps:["ارفع الحوض وثبّت."],breath:"طبيعي.",errors:["سقوط الحوض"],mods:["من الركبتين"],equip:"لا شيء",phase:"3-5",caution:"بحدود الألم.",src:"general"}
+];
+</script>
+<script>// Lessons, joints, tests, glossary, quiz. Authored in Arabic by the app builder; every lesson lists its references.
+window.MODULES=[
+{id:"terms",n:1,ar:"المصطلحات الطبية والرياضية",en:"Medical & Sports Terminology"},
+{id:"fanat",n:2,ar:"التشريح الوظيفي",en:"Functional Anatomy"},
+{id:"mus",n:3,ar:"تشريح العضلات",en:"Muscle Anatomy"},
+{id:"joint",n:4,ar:"تشريح المفاصل",en:"Joint Anatomy"},
+{id:"phys",n:5,ar:"فسيولوجيا الرياضة",en:"Exercise Physiology"},
+{id:"bio",n:6,ar:"الميكانيكا الحيوية",en:"Biomechanics"},
+{id:"inj",n:7,ar:"مبادئ الإصابات الرياضية",en:"Principles of Sports Injury"},
+{id:"fa",n:8,ar:"الإسعافات الأولية",en:"Emergency & First Aid"},
+{id:"asm",n:9,ar:"التقييم الوظيفي",en:"Assessment Education"},
+{id:"rehab",n:10,ar:"التأهيل الرياضي",en:"Rehabilitation"},
+{id:"test",n:11,ar:"الاختبارات والقياسات",en:"Tests & Measurements"},
+{id:"prev",n:12,ar:"الوقاية من الإصابات",en:"Injury Prevention"},
+{id:"rts",n:13,ar:"العودة للملاعب",en:"Return to Sport"},
+{id:"nutr",n:14,ar:"التغذية والاستشفاء",en:"Nutrition & Recovery"},
+{id:"youth",n:15,ar:"تأهيل الناشئين",en:"Youth Rehabilitation"}
+];
+// status: "ready" = written and referenced; "outline" = short orientation text only.
+window.LESSONS=[
+{id:"l_terms1",mod:"terms",ar:"مصطلحات الحركة",en:"Movement terms",status:"ready",refs:["openstax"],
+ body:[["h","الحركات الأساسية"],["p","Flexion (فليكشن) = ثني: يقلل الزاوية بين عظمتين. Extension (إكستنشن) = بسط: يزيد الزاوية."],["p","Abduction (أبداكشن) = تبعيد عن خط منتصف الجسم. Adduction (أداكشن) = تقريب نحو الخط."],["p","Internal Rotation = دوران داخلي. External Rotation = دوران خارجي."],["p","Dorsiflexion = رفع القدم نحو الساق. Plantarflexion = خفض القدم لأسفل (الأخمصي)."],["p","Pronation / Supination: في الساعد: كبّ (الكف لأسفل) وبطح (الكف لأعلى). وفي القدم لها معانٍ أوسع تشمل الميل للداخل أو الخارج."],["h","أنواع انقباض العضلة"],["p","Isometric: شد بدون تغير في طول العضلة. Concentric: العضلة تقصر أثناء الانقباض. Eccentric: العضلة تطول وهي تنقبض لتتحكم في الحركة."]]},
+{id:"l_terms2",mod:"terms",ar:"مصطلحات الإصابة",en:"Injury terms",status:"ready",refs:["nhs_strains","weir15","cook08"],
+ body:[["p","Strain: إصابة عضلة أو وتر بالإجهاد (شد). Sprain: إصابة رباط. Tear: تمزق جزئي أو كامل. Contusion: كدمة من ضربة."],["p","Tendinopathy: مصطلح عام لمشكلة في الوتر مع ألم وحمل زائد. يُفضَّل على Tendinitis لأن الالتهاب ليس بالضرورة الآلية الأساسية (Cook 2008)."],["p","Weir 2015 (Doha) وضع مصطلحات متفقًا عليها لألم الأربية لدى الرياضيين حتى لا يختلف المختصون في تسمية الحالة."]]},
+{id:"l_fanat1",mod:"fanat",ar:"أنظمة الجسم المرتبطة بالحركة",en:"Systems of movement",status:"outline",refs:["openstax"],
+ body:[["p","الجهاز العظمي يعطي الهيكل، والمفاصل تسمح بالحركة، والعضلات تنتج القوة، والجهاز العصبي ينسق، والدوري والتنفسي يمدان بالأكسجين."],["p","هذا الدرس مدخل مختصر؛ التفاصيل الكاملة في كتاب OpenStax Anatomy & Physiology 2e (مرجع مفتوح)."],["p","محتوى هذه الوحدة قيد التوسيع في مراحل لاحقة."]]},
+{id:"l_mus1",mod:"mus",ar:"كيف تقرأ بطاقة العضلة",en:"How to read a muscle card",status:"ready",refs:["wikipedia","openstax"],
+ body:[["p","لكل عضلة: Origin (المنشأ): الطرف الثابت غالبًا. Insertion (الارتكاز): الطرف المتحرك غالبًا. Action: الحركة. Innervation: العصب. Artery: الشريان المغذي."],["p","عضلات الفخذ الخلفية مثلًا تنشأ من الحوض وتنتهي في الظنبوب أو الشظية، لذلك تعبر مفصلين (الورك والركبة)، ما يفسر تعرضها للإصابة في الجري السريع."],["p","تنبيه: بيانات العضلات في التطبيق منقولة من موسوعة مفتوحة وتحتاج مطابقة مع كتاب تشريح قبل استخدامها أكاديميًا."]]},
+{id:"l_joint1",mod:"joint",ar:"أنواع المفاصل وثباتها",en:"Joint types and stability",status:"ready",refs:["openstax"],
+ body:[["p","مفاصل زلالية (Synovial joints) مثل الركبة والكتف: محفظة مفصلية وسائل زلالي وغضروف زجاجي يغطي الأسطح."],["p","الثبات: ثبات ساكن (الأربطة والمحفظة والغضاريف) وثبات ديناميكي (العضلات والتحكم العصبي)."],["p","مفصل الكتف حركته واسعة وثباته أقل، والورك أكثر ثباتًا بتجويف عميق. انظر صفحات المفاصل."]]},
+{id:"l_phys1",mod:"phys",ar:"أنظمة الطاقة",en:"Energy systems",status:"ready",refs:["openstax","thomas16"],
+ body:[["p","ATP هو عملة الطاقة المباشرة للعضلة. يتجدد عبر: نظام الفوسفاجين (قصير جدًا وسريع)، نظام لاهوائي جلايكوليتي، ونظام هوائي (أكسجيني) أبطأ لكنه أكثر استدامة."],["p","كرة القدم رياضة متقطعة تعتمد على تداخل الأنظمة؛ وأحمال التدريب تؤثر على التعب والتعافي."],["p","تفاصيل الفسيولوجيا (تكيفات التدريب، التعب) ستضاف في مراحل لاحقة."]]},
+{id:"l_bio1",mod:"bio",ar:"أساسيات الميكانيكا الحيوية",en:"Biomechanics basics",status:"outline",refs:["openstax"],
+ body:[["p","القوة، العزم، الروافع، مركز الثقل، الاتزان: مفاهيم تفسر لماذا تتعرض بعض المفاصل لأحمال أعلى في الهبوط وتغيير الاتجاه."],["p","تنبيه علمي: اختلاف شكل الحركة عن النموذج لا يعني إصابة تلقائيًا؛ الأعراض والتاريخ والتقييم تحدد الصورة."],["p","هذه الوحدة مختصرة جدًا وتحتاج توسيعًا ومراجع متخصصة."]]},
+{id:"l_inj1",mod:"inj",ar:"فئات الإصابات وآلياتها",en:"Injury categories and mechanisms",status:"ready",refs:["dubois19","nhs_strains"],
+ body:[["p","الإصابات الحادة تحدث بحدث محدد (التواء، تمزق)، والإصابات الناتجة عن الحمل الزائد تتطور تدريجيًا (اعتلال الأوتار)."],["p","إطار PEACE & LOVE للأنسجة الرخوة: في الأيام الأولى: Protect, Elevate, Avoid anti-inflammatories, Compress, Educate. بعدها: Load, Optimism, Vascularisation, Exercise (Dubois 2019). هو إطار إرشادي وليس بديلًا عن تقييم المختص."],["p","لا يحدد التطبيق تشخيصًا لأي أعراض؛ المقارنة المعتمدة دائمًا تقييم الطبيب أو الأخصائي."]]},
+{id:"l_fa1",mod:"fa",ar:"الإسعاف الأولي في الملعب",en:"On-field emergency care",status:"ready",refs:["mccrory17","patricios23","casa15","armstrong07","kleiner03","nhs_head"],emergency:true,
+ body:[["h","قاعدة أساسية"],["p","إذا كان اللاعب فاقد الوعي أو لا يتنفس بشكل طبيعي أو في حالة خطر على الحياة: اطلب الإسعاف فورًا (في مصر الإسعاف 123؛ تحقق من الرقم المحلي)، وابدأ الإنعاش القلبي الرئوي إن كنت مدربًا عليه واستخدم جهاز AED إن توفر."],["h","الرأس والارتجاج"],["p","عند الاشتباه بارتجاج: أخرج اللاعب من اللعب فورًا ولا تعده لنفس المباراة أو التدريب. إذا كان هناك شك فالقاعدة المعروفة: عند الشك أبعده عن اللعب (McCrory 2017). التقييم والإدارة من مختص."],["p","علامات تستوجب طوارئ فورية: فقدان وعي، تدهور الوعي، قيء متكرر، تشنج، صداع شديد متزايد، ضعف أو تنميل، ارتباك شديد، ألم في الرقبة."],["h","العمود الفقري"],["p","عند الاشتباه بإصابة عمود فقري أو رقبة: لا تحرك المصاب إلا إذا كان هناك خطر مباشر على حياته. اطلب الإسعاف، وإن لم يكن لديك تدريب فلا تقم بنقل أو إزالة الخوذة أو إجراءات متقدمة (Kleiner 2003)."],["h","النزيف والكسور"],["p","النزيف: ضغط مباشر على الجرح. الكسر المحتمل: ثبّت المنطقة كما هي ولا تحاول إعادة العظم لوضعه، واطلب المساعدة."],["h","الإجهاد الحراري وضربة الشمس"],["p","علامات الخطر: ارتباك، ترنح، فقدان وعي، حرارة مرتفعة جدًا. الضربة الحرارية الجهدية حالة طارئة: خفض الحرارة بسرعة (غمر في ماء بارد حيث يتوفر) ثم النقل (مبدأ: برّد أولًا ثم انقل) بحسب بيان NATA (Casa 2015). اطلب الإسعاف فورًا."],["h","الإغماء والتشنج"],["p","الإغماء: استلقاء مع رفع الساقين إن لم توجد إصابة، وتقييم الوعي والتنفس. التشنج العضلي: توقف ومد لطيف وترطيب، وإذا تكرر أو كان شديدًا فيراجع الطبيب."],["h","ممنوع"],["p","لا تحرك مصابًا بشبهة عمود فقري. لا تعد لاعبًا مصابًا بالرأس للعب دون تقييم. لا تعتمد على هذا التطبيق بدل الإسعاف أو الطبيب."]]},
+{id:"l_asm1",mod:"asm",ar:"التقييم: الذاتي والموضوعي",en:"Subjective vs Objective Assessment",status:"ready",refs:["openstax"],
+ body:[["p","Subjective Assessment: ما يرويه اللاعب (آلية الإصابة، الألم، بدايته، ما يزيده أو يخففه، إصابات سابقة)."],["p","Objective Assessment: ما يقاس ويلاحظ (الملاحظة، مدى الحركة ROM، القوة، التوازن، الاختبارات الوظيفية)."],["p","Clinical Reasoning: ربط المعلومات للوصول لفرضيات. Differential Diagnosis: التفريق بين تشخيصات محتملة. هذه مهام المختص، وهذا القسم تعليمي فقط."],["p","لا تعتبر نتائج أي أداة في التطبيق تشخيصًا طبيًا."]]},
+{id:"l_rehab1",mod:"rehab",ar:"مراحل التأهيل السبع",en:"Seven education phases",status:"ready",refs:["ardern16","dubois19"],
+ body:[["p","المراحل التعليمية: 1 الحماية وتخفيف الأعراض، 2 استعادة الحركة، 3 بناء القوة، 4 التحكم العصبي العضلي، 5 التدريب الوظيفي، 6 التأهيل الخاص بالرياضة، 7 العودة للرياضة."],["p","ليست جدولًا ثابتًا: تختلف حسب الإصابة وشدتها والتقييم السريري ورأي المختص. الانتقال بين المراحل يكون بمعايير وليس بالأيام فقط. لا يمكن ضمان مدة للتعافي."]]},
+{id:"l_test1",mod:"test",ar:"كيف تستخدم الاختبارات الوظيفية",en:"Using functional tests",status:"ready",refs:["ardern16","plisky21"],
+ body:[["p","الاختبارات تعطي معلومة عن الأداء وليست حكمًا نهائيًا. لا توجد درجة نجاح واحدة تناسب كل الأعمار والرياضات والإصابات."],["p","قارن النتائج بالجانب الآخر وبقياسات اللاعب السابقة إن وجدت، وسجل ظروف الاختبار لتكون المقارنة عادلة."]]},
+{id:"l_prev1",mod:"prev",ar:"برامج الإحماء الوقائية (FIFA 11+)",en:"Prevention warm-ups (FIFA 11+)",status:"ready",refs:["soligard08","bizzini13","vandyk19"],
+ body:[["p","FIFA 11+ برنامج إحماء مصمم للوقاية من الإصابات في كرة القدم للهواة. يتكون من ثلاثة أجزاء: جري، ثم تمارين قوة وتوازن وقفز، ثم جري. تجربة Soligard 2008 أُجريت على لاعبات ناشئات، ووجدت انخفاضًا في الإصابات عند تطبيق البرنامج."],["p","تنبيه: لم ننسخ تفاصيل التمارين ولا الأزمنة. الرجوع إلى الدليل الرسمي من FIFA ضروري ولا يجوز تعديل التفاصيل دون ذكر ذلك صراحة. الفئة المستهدفة الأصلية: لاعبو كرة قدم هواة (راجع الدليل)."],["p","Nordic Hamstring ضمن برامج الوقاية خفّض إصابات العضلات الخلفية (van Dyk 2019)."]]},
+{id:"l_rts1",mod:"rts",ar:"مراحل العودة للرياضة",en:"Return to Sport continuum",status:"ready",refs:["ardern16","grindem16"],
+ body:[["p","بيان Bern 2016 يفرق بين ثلاث مراحل: Return to Participation (العودة للمشاركة، مع نشاط معدل)، Return to Sport (العودة للرياضة التي كان يلعبها)، Return to Performance (العودة للمستوى السابق أو الأعلى)."],["p","القرار يشمل: الأعراض، المدى الحركي، القوة، التوازن، الأداء الوظيفي، الثقة النفسية، التحمل، متطلبات الرياضة، ورأي الفريق الطبي. لا يصدر التطبيق موافقة بالعودة."]]},
+{id:"l_massage1",mod:"nutr",ar:"التدليك والتعافي (وحجامة رياضية)",en:"Sports massage, recovery, cupping",status:"ready",refs:["poppendieck16","dupuy18","cao10"],
+ body:[["p","التدليك الرياضي: تحليل تلوي (Poppendieck 2016) وجد تأثيرًا محدودًا على الأداء. وراجع Dupuy 2018 لمقارنة أساليب الاستشفاء عبر مؤشرات الألم العضلي والتعب."],["p","الموانع العامة: جروح مفتوحة، التهاب جلد، جلطة وريدية مشتبه بها، حمى، كدمة حديثة شديدة، أو أي حالة طبية غير مفحوصة: يجب سؤال الطبيب."],["h","الحجامة الرياضية"],["p","الحجامة ممارسة تقليدية قديمة. المراجعة المنهجية (Cao 2010) تشير إلى أدلة محدودة الجودة، ولا تثبت فاعليتها كعلاج لإصابات محددة. المخاطر: كدمات دائرية، حروق جلدية، عدوى عند عدم التعقيم، ولا تُقدَّم كعلاج مثبت لكل الإصابات."],["p","التبريد والإحماء والاستشفاء النشط: مبادئ عامة، والأثر يختلف من لاعب لآخر."]]},
+{id:"l_nutr1",mod:"nutr",ar:"أساسيات التغذية الرياضية",en:"Sports nutrition basics",status:"ready",refs:["thomas16","jager17","armstrong07"],
+ body:[["p","الكربوهيدرات وقود أساسي للتمارين متوسطة وعالية الشدة؛ البروتين يدعم بناء وإصلاح العضلات؛ الدهون مهمة للصحة العامة؛ والترطيب والأملاح مهمة خاصة في الحر."],["p","موقف ISSN: للأصحاء الممارسين للرياضة يتراوح بروتين كثير من الدراسات بين 1.4 و2.0 جم لكل كجم من وزن الجسم يوميًا (Jäger 2017). هذا مدى عام وليس وصفة فردية."],["p","أثناء الإصابة: لا يُنصح بتقليص الطاقة بشدة دون إشراف؛ الاحتياجات تختلف. الخطة الفردية تحتاج اختصاصي تغذية معتمدًا."]]},
+{id:"l_youth1",mod:"youth",ar:"الناشئون: لماذا لا نطبق برامج البالغين",en:"Youth athletes are not small adults",status:"ready",refs:["bergeron15"],
+ body:[["p","الأطفال والمراهقون يمرون بمراحل نمو ونضج مختلفة، وصفائح النمو أضعف نسبيًا. طفرة النمو قد ترفع خطر مشكلات الأوتار والعظام."],["p","IOC 2015: دعم التطور الرياضي طويل المدى، تنويع الرياضات، تجنب التخصص المبكر المفرط، ومراعاة الراحة والحمل المناسب للعمر."],["p","العودة التدريجية والجوانب النفسية (الخوف، الضغط من الأهل والمدرب) جزء من المسار. لا تطبق برامج البالغين تلقائيًا."]]}
+];
+window.JOINTS=[
+{id:"ankle",ar:"مفصل الكاحل",en:"Ankle Joint",bones:"الظنبوب، الشظية، العظم الكاحلي (Talus)",lig:"الأربطة الجانبية الخارجية (منها الرباط الشظوي الكاحلي الأمامي) والداخلية (الدلتويد) والرباط المشترك بين الظنبوب والشظية.",mov:"Dorsiflexion و Plantarflexion بشكل رئيسي؛ الانقلاب للداخل والخارج في مفاصل تحت الكاحل.",stab:"ثبات الأربطة وتوازن العضلات الشظوية والظنبوبية.",dis:"الالتواء الجانبي المتكرر وعدم الثبات المزمن.",ref:["openstax","vuurberg18"]},
+{id:"knee",ar:"مفصل الركبة",en:"Knee Joint",bones:"الفخذ، الظنبوب، الرضفة",lig:"الصليبي الأمامي والخلفي، الجانبي الإنسي والوحشي، والغضروفان الهلاليان.",mov:"Flexion وExtension، وقدر محدود من الدوران عند الثني.",stab:"ثبات ساكن (أربطة) وديناميكي (الرباعية، الخلفية، الألوية).",dis:"إصابات الرباط الصليبي، اعتلال وتر الرضفة.",ref:["openstax","grindem16"]},
+{id:"hip",ar:"مفصل الورك",en:"Hip Joint",bones:"الحوض (الحُق) ورأس الفخذ",lig:"أربطة المحفظة المفصلية (الحرقفي الفخذي، الإسكي الفخذي، العاني الفخذي).",mov:"Flexion, Extension, Abduction, Adduction, Internal/External Rotation.",stab:"تجويف عميق ومحفظة قوية وعضلات الألوية.",dis:"ألم الأربية والورك.",ref:["openstax","weir15"]},
+{id:"shoulder",ar:"مفصل الكتف",en:"Shoulder (Glenohumeral) Joint",bones:"العضد واللوح",lig:"المحفظة والأربطة الغضروف الحقاني (Labrum) والكفة المدورة.",mov:"أوسع مدى حركة في الجسم: Flexion, Extension, Abduction, Rotation.",stab:"ثبات ديناميكي كبير من الكفة المدورة.",dis:"اعتلال الكفة المدورة، خلع الكتف.",ref:["openstax"]},
+{id:"elbow",ar:"مفصل المرفق",en:"Elbow Joint",bones:"العضد، الكعبرة، الزند",lig:"الأربطة الجانبية الإنسية والوحشية.",mov:"Flexion وExtension، وكب وبطح الساعد.",stab:"شكل العظام والأربطة.",dis:"إصابات الرمي المتكررة.",ref:["openstax"]},
+{id:"wrist",ar:"مفصل الرسغ",en:"Wrist Joint",bones:"الكعبرة وعظام الرسغ",lig:"أربطة الرسغ الراحية والظهرية.",mov:"Flexion, Extension, تحرف كعبري وزندي.",stab:"أربطة صغيرة متعددة.",dis:"السقوط على اليد الممدودة.",ref:["openstax"]},
+{id:"spine",ar:"العمود الفقري",en:"Spine",bones:"الفقرات العنقية والصدرية والقطنية والعجز",lig:"الأربطة الأمامية والخلفية، الأقراص بين الفقرات.",mov:"ثني وبسط وانحناء جانبي ودوران حسب المنطقة.",stab:"عضلات عميقة (المتعددة الشقوق، المستعرضة البطنية) وسطحية.",dis:"آلام أسفل الظهر. أي أعراض عصبية أو صدمة تستوجب تقييمًا عاجلًا.",ref:["openstax"]}
+];
+window.TESTS=[
+{id:"rom",ar:"قياس مدى الحركة",en:"Range of Motion (ROM) with Goniometer",goal:"قياس مدى حركة المفصل.",equip:"جونيوميتر.",steps:["حدد وضع البداية للمفصل.","ضع محور الجهاز على مركز المفصل والذراعين على العظام.","حرك المفصل نشطًا ثم سلبيًا بحدود الألم وسجل الزاوية."],measure:"درجات (°) لكل جانب.",record:"سجل الجانبين وظروف القياس.",errors:["تحديد خاطئ لمركز المفصل","اختلاف الوضع بين القياسات"],cond:"نفس الوضع والتقنية في كل مرة.",limit:"لا توجد قيمة واحدة طبيعية لكل الأعمار والرياضات.",refs:["openstax"]},
+{id:"mmt",ar:"تعليم اختبار القوة العضلية اليدوي",en:"Manual Muscle Testing (education)",goal:"فهم مبدأ التدرج في القوة.",equip:"لا شيء.",steps:["هذا القسم تعليمي: يُنفذ المختص الاختبار بتدريب مناسب."],measure:"مقياس تدريجي يحدده البروتوكول المعتمد.",record:"حسب البروتوكول.",errors:["اختلاف المقيّمين"],cond:"مختص مدرب.",limit:"ذاتي نسبيًا ويتأثر بالمقيّم.",refs:["openstax"]},
+{id:"slbal",ar:"التوازن على ساق واحدة",en:"Single Leg Balance",goal:"تقييم التوازن الساكن.",equip:"ساعة إيقاف.",steps:["قف على ساق واحدة.","أبقِ اليدين على الخصر.","سجل الزمن حتى الإخلال بالوضع."],measure:"الثواني، مقارنة الجانبين.",record:"الجانب الأيمن والأيسر.",errors:["أرضية غير ثابتة"],cond:"نفس الحذاء والأرضية.",limit:"لا توجد أرقام نجاح موحدة لكل الأعمار.",refs:["ardern16"]},
+{id:"ybal",ar:"اختبار Y للتوازن",en:"Y Balance Test (Lower Quarter)",goal:"التحكم الديناميكي في الوقوف على ساق واحدة.",equip:"جهاز Y Balance أو أشرطة قياس على الأرض.",steps:["قف على ساق واحدة في مركز الجهاز.","ادفع الساق الأخرى بأقصى مسافة في ثلاثة اتجاهات: أمامي، خلفي إنسي، خلفي وحشي.","قس المسافة لكل محاولة."],measure:"المسافات بالسنتيمتر وغالبًا تُقارن بين الجانبين وتُقسَّم على طول الساق في البروتوكولات الشائعة.",record:"أفضل محاولة في كل اتجاه.",errors:["رفع القدم الثابتة","الاعتماد على الساق المتحركة للدعم"],cond:"احتساب طول الساق والتزام الإجراء.",limit:"المراجعة المنهجية تتناول الثبات والصلاحية، لكن لا يعني الاختبار وحده التنبؤ بإصابة فرد (Plisky 2021).",refs:["plisky21"]},
+{id:"hop1",ar:"اختبار القفز لمسافة (ساق واحدة)",en:"Single Leg Hop for Distance",goal:"قدرة على القفز والهبوط.",equip:"شريط قياس.",steps:["قف على ساق واحدة.","اقفز للأمام لأقصى مسافة.","اهبط على نفس الساق وثبّت."],measure:"المسافة بالسنتيمتر، مقارنة الجانبين.",record:"أفضل محاولة لكل جانب.",errors:["هبوط غير ثابت لا يُحتسب"],cond:"إحماء كافٍ وموافقة المختص.",limit:"لا يُحدد حد واحد ناجحًا للجميع؛ تفسير النتيجة مع معايير أخرى (Ardern 2016).",refs:["ardern16"]},
+{id:"hop3",ar:"اختبار القفز الثلاثي",en:"Triple Hop Test",goal:"قدرة على القفز المتتالي.",equip:"شريط قياس.",steps:["ثلاث قفزات متتالية على ساق واحدة لأقصى مسافة."],measure:"المسافة الكلية.",record:"كل جانب.",errors:["فقدان التوازن"],cond:"موافقة المختص.",limit:"المراجع المتخصصة بالاختبار قيد التحقق؛ المعلومات تعليمية فقط.",refs:["ardern16"]},
+{id:"hopx",ar:"اختبار القفز المتقاطع",en:"Crossover Hop Test",goal:"قدرة على القفز مع عبور خط.",equip:"شريط قياس وخط.",steps:["ثلاث قفزات متتالية مع عبور الخط وسط كل قفزة."],measure:"المسافة الكلية.",record:"كل جانب.",errors:["فقدان التوازن"],cond:"موافقة المختص.",limit:"المراجع المتخصصة قيد التحقق؛ معلومات تعليمية.",refs:["ardern16"]},
+{id:"hopt",ar:"اختبار القفز الموقوت (6 متر)",en:"6-Meter Timed Hop",goal:"سرعة القفز على ساق واحدة.",equip:"ساعة إيقاف ومسافة 6 متر.",steps:["اقفز على ساق واحدة لمسافة 6 أمتار بأسرع ما يمكن."],measure:"الزمن بالثواني.",record:"كل جانب.",errors:["بدء مبكر"],cond:"موافقة المختص.",limit:"المراجع المتخصصة قيد التحقق؛ معلومات تعليمية.",refs:["ardern16"]},
+{id:"str",ar:"اختبار القوة بجهاز قياس",en:"Strength Testing (dynamometry)",goal:"قياس القوة العضلية بموضوعية.",equip:"جهاز قياس قوة يدوي أو ثابت.",steps:["اتبع بروتوكول الجهاز لثبات الوضع.","قم بعدة محاولات وسجل أفضلها."],measure:"نيوتن أو كجم، مقارنة الجانبين.",record:"كل عضلة وجانب.",errors:["اختلاف التثبيت"],cond:"مختص مدرب.",limit:"الأرقام تتأثر بالجهاز والتقنية.",refs:["ardern16"]},
+{id:"land",ar:"تقييم جودة الهبوط",en:"Landing Mechanics Assessment",goal:"ملاحظة جودة الهبوط (تعليمي).",equip:"صندوق منخفض وكاميرا (اختياري).",steps:["اهبط من صندوق منخفض على القدمين.","لاحظ اتجاه الركبتين وثني الورك والركبة وثبات الجذع."],measure:"ملاحظة نوعية حسب قائمة المختص.",record:"ملاحظات وفيديو إن أمكن.",errors:["الحكم على إصابة بسبب شكل حركة وحده"],cond:"مختص مدرب.",limit:"اختلاف شكل الحركة لا يعني إصابة تلقائيًا.",refs:["ardern16"]}
+];
+window.GLOSSARY=[
+["Flexion","فليكشن","الثني"],["Extension","إكستنشن","البسط"],["Abduction","أبداكشن","التبعيد"],["Adduction","أداكشن","التقريب"],["Internal Rotation","إنترنال روتيشن","دوران داخلي"],["External Rotation","إكسترنال روتيشن","دوران خارجي"],["Dorsiflexion","دورسيفليكشن","رفع القدم للأعلى"],["Plantarflexion","بلانتارفليكشن","خفض القدم (الأخمصي)"],["Pronation","برونيشن","كبّ الساعد/ميل القدم للداخل"],["Supination","سوبينيشن","بطح الساعد/ميل القدم للخارج"],
+["Origin","أوريجن","منشأ العضلة"],["Insertion","إنسيرشن","ارتكاز العضلة"],["Innervation","إنرفيشن","التعصيب"],["Agonist","أجونيست","العضلة المحركة الأساسية"],["Antagonist","أنتاجونيست","العضلة المضادة"],["Synergist","سينرجيست","العضلة المساعدة"],
+["Isometric","أيزومتريك","انقباض بدون تغير الطول"],["Concentric","كونسنتريك","انقباض مع التقصير"],["Eccentric","إكسنتريك","انقباض مع الإطالة"],["Isotonic","أيزوتونيك","انقباض بحركة"],["Plyometrics","بلايومتريكس","تمارين القفز السريع"],["Proprioception","بروبريوسبشن","الإحساس بوضع الجسم"],["Neuromuscular Control","نيورومسكيولار كنترول","تحكم عصبي عضلي"],
+["Strain","ستراين","شد عضلي"],["Sprain","سبراين","التواء رباط"],["Tear","تير","تمزق"],["Contusion","كونتيوجن","كدمة"],["Tendinopathy","تندينوباثي","اعتلال الوتر"],["Tendinitis","تندينايتس","التهاب الوتر"],["Ligament","ليجامنت","رباط"],["Tendon","تندون","وتر"],["Cartilage","كارتيليج","غضروف"],["Meniscus","مينيسكس","الغضروف الهلالي"],["Growth Plate","جروث بليت","صفيحة النمو"],["Stress Fracture","ستريس فراكتشر","كسر إجهادي"],["Concussion","كونكاشن","ارتجاج"],
+["ROM","آر أو إم","مدى الحركة"],["LSI (Limb Symmetry Index)","إل إس آي","مؤشر تماثل الطرفين"],["Return to Sport","ريتيرن تو سبورت","العودة للرياضة"],["Return to Participation","ريتيرن تو بارتيسيبيشن","العودة للمشاركة"],["Return to Performance","ريتيرن تو برفورمانس","العودة للأداء"],["Subjective Assessment","سبجكتف أسسمنت","التقييم الذاتي"],["Objective Assessment","أوبجكتف أسسمنت","التقييم الموضوعي"],["Clinical Reasoning","كلينيكال ريزونينج","الاستدلال السريري"],["Differential Diagnosis","ديفرنشال دايجنوسس","التشخيص التفريقي"],
+["Warm-up","وورم أب","الإحماء"],["Load Management","لود مانجمنت","إدارة الحمل"],["Cupping","كابينج","الحجامة"],["Hydration","هايدريشن","الترطيب"],["ATP","إيه تي بي","أدينوسين ثلاثي الفوسفات: عملة الطاقة"]
+];
+window.QUIZ=[
+{q:"ما الحركة التي تسمى Dorsiflexion؟",o:["خفض القدم لأسفل","رفع القدم نحو الساق","دوران الفخذ للخارج","ثني الركبة"],a:1,e:"Dorsiflexion = رفع القدم نحو الساق، عكس Plantarflexion.",mod:"terms",ref:"openstax"},
+{q:"في الانقباض Eccentric تكون العضلة:",o:["ثابتة الطول","تقصر وهي تنقبض","تطول وهي تنقبض","غير منقبضة"],a:2,e:"Eccentric = تتحكم العضلة في الحركة وهي تطول.",mod:"terms",ref:"openstax"},
+{q:"Sprain تعني إصابة:",o:["رباط","عضلة","وتر","عظم"],a:0,e:"Sprain إصابة رباط، وStrain إصابة عضلة أو وتر.",mod:"terms",ref:"nhs_strains"},
+{q:"لماذا يفضّل مصطلح Tendinopathy على Tendinitis؟",o:["لأنه أقصر","لأن الالتهاب ليس بالضرورة الآلية الرئيسية","لأنه يعني تمزقًا","لا فرق"],a:1,e:"يشير النموذج المرجعي لاعتلال الوتر إلى أن الصورة أوسع من الالتهاب.",mod:"terms",ref:"cook08"},
+{q:"ما العضلة التي تبسط الورك وتعد من أقوى عضلات الدفع في الجري؟",o:["الألوية الكبرى","الخياطية","العضلة العانية","الظنبوبية الأمامية"],a:0,e:"Gluteus maximus عضلة رئيسية في بسط الورك.",mod:"mus",ref:"wikipedia"},
+{q:"عضلات الفخذ الخلفية تعبر مفصلي:",o:["الكاحل والركبة","الورك والركبة","الكتف والمرفق","الورك والكاحل"],a:1,e:"تنشأ من الحوض وتنتهي أسفل الركبة، فتؤثر على الورك والركبة.",mod:"mus",ref:"wikipedia"},
+{q:"أي مما يلي يعتبر من عضلات الكفة المدورة؟",o:["الدالية","فوق الشوكية","ذات الرأسين العضدية","الصدرية الكبرى"],a:1,e:"فوق الشوكية وتحت الشوكية والمدورة الصغرى وتحت الكتف.",mod:"mus",ref:"wikipedia"},
+{q:"ما أفضل وصف لمفصل الكتف؟",o:["ثباته أعلى من الورك","حركته واسعة وثباته أقل","لا توجد عضلات حوله","مفصل ثابت"],a:1,e:"الكتف أوسع مفصل حركة ويعتمد كثيرًا على ثبات العضلات.",mod:"joint",ref:"openstax"},
+{q:"في إصابة الرباط الصليبي الأمامي، العودة للرياضة تعتمد على:",o:["مرور عدد معين من الأيام فقط","معايير وظيفية وتقييم الفريق الطبي","رغبة اللاعب فقط","الشكل الخارجي للركبة"],a:1,e:"بيان Bern يؤكد أن العودة عملية متدرجة وليست تاريخًا ثابتًا.",mod:"rts",ref:"ardern16"},
+{q:"ما المراحل الثلاث التي يفرق بينها بيان Bern؟",o:["الألم والتورم والحركة","العودة للمشاركة والعودة للرياضة والعودة للأداء","الإحماء والتدريب والاستشفاء","التشخيص والعلاج والتأهيل"],a:1,e:"Return to participation, Return to sport, Return to performance.",mod:"rts",ref:"ardern16"},
+{q:"عند الاشتباه بإصابة عمود فقري، الصواب أن:",o:["تحرك المصاب بسرعة","لا تحركه إلا عند خطر مباشر على الحياة وتطلب الإسعاف","تجعله يمشي","تقوم بشد الرقبة"],a:1,e:"تحريك مصاب بشبهة عمود فقري قد يضر، والإسعاف المتخصص أولوية.",mod:"fa",ref:"kleiner03"},
+{q:"لاعب تعرض لضربة على الرأس وظهرت عليه علامات ارتجاج. ماذا نفعل؟",o:["نعيده بعد الراحة 5 دقائق","نخرجه من اللعب ويقيمه مختص","نتركه يكمل","نعطيه مسكنًا"],a:1,e:"عند الشك يخرج اللاعب من اللعب ولا يعود لنفس المباراة.",mod:"fa",ref:"mccrory17"},
+{q:"في ضربة الشمس الحرارية الجهدية، المبدأ المعروف هو:",o:["انقل أولًا ثم برّد","برّد أولًا ثم انقل مع طلب الإسعاف","اتركه يشرب فقط","ضعه في ظل فقط"],a:1,e:"بيان NATA يؤكد التبريد السريع قبل النقل.",mod:"fa",ref:"casa15"},
+{q:"أي مما يلي يستوجب طلب مساعدة عاجلة؟",o:["ألم بسيط بعد التدريب","فقدان الوعي أو ارتباك شديد","تعب عادي","جفاف الفم"],a:1,e:"فقدان الوعي والارتباك علامات خطر.",mod:"fa",ref:"casa15"},
+{q:"ما الذي يميز Subjective Assessment؟",o:["القياسات بالجهاز","ما يرويه اللاعب عن الأعراض","نتائج الأشعة","اختبار القوة"],a:1,e:"Subjective = المعلومات التي يرويها اللاعب.",mod:"asm",ref:"openstax"},
+{q:"التقييم الوظيفي في هذا التطبيق:",o:["يشخص الإصابة","تعليمي ولا يغني عن المختص","بديل للطبيب","يصدر موافقة العودة"],a:1,e:"التطبيق تعليمي فقط.",mod:"asm",ref:"ardern16"},
+{q:"مراحل التأهيل السبع:",o:["جدول ثابت مدته معروفة","إطار تعليمي يُكيَّف حسب الإصابة والتقييم","للإصابات العضلية فقط","لا تحتاج لمختص"],a:1,e:"ليست جدولًا ثابتًا ولا تضمن مدة تعافٍ.",mod:"rehab",ref:"ardern16"},
+{q:"Isometric تعني:",o:["انقباض مع تغير الطول","انقباض دون تغير ملحوظ في طول العضلة","استرخاء","قفز"],a:1,e:"Isometric = ثبات الطول.",mod:"rehab",ref:"openstax"},
+{q:"اختبار Y Balance يقيس غالبًا:",o:["قوة العضلة الرباعية فقط","التحكم الديناميكي على ساق واحدة","سرعة الجري","مرونة الظهر"],a:1,e:"يقيس الوصول في اتجاهات متعددة أثناء الوقوف على ساق واحدة.",mod:"test",ref:"plisky21"},
+{q:"هل توجد درجة نجاح واحدة لاختبارات القفز تصلح لكل الأعمار والرياضات؟",o:["نعم","لا، التفسير يعتمد على السياق والفرد","تُحدد تلقائيًا","فقط للأطفال"],a:1,e:"المراجع لا تعتمد رقمًا موحدًا للجميع.",mod:"test",ref:"ardern16"},
+{q:"ماذا وجد التحليل التلوي بشأن تمرين Nordic Hamstring؟",o:["لا يؤثر","خفّض معدل إصابات العضلات الخلفية ضمن برامج الوقاية","يسبب الإصابات","يصلح للكتف"],a:1,e:"van Dyk 2019: خفّض المعدل إلى النصف تقريبًا في الدراسات المشمولة.",mod:"prev",ref:"vandyk19"},
+{q:"FIFA 11+ تتكون من:",o:["ثلاثة أجزاء: جري، تمارين قوة وتوازن وقفز، ثم جري","جزء واحد فقط","تمارين مرونة فقط","لا يوجد برنامج"],a:0,e:"البنية العامة ثلاثة أجزاء (راجع الدليل الرسمي للتفاصيل).",mod:"prev",ref:"bizzini13"},
+{q:"ما موقف الأدلة عن الحجامة كعلاج لإصابات محددة؟",o:["مثبتة تمامًا","أدلة محدودة الجودة ولا تثبت فاعليتها","محظورة","أفضل من التقوية"],a:1,e:"المراجعة المنهجية أشارت إلى أدلة محدودة الجودة.",mod:"nutr",ref:"cao10"},
+{q:"بالنسبة لخطة غذائية فردية لإصابة:",o:["يضعها التطبيق","يضعها اختصاصي تغذية","لا تلزم","يضعها المدرب فقط"],a:1,e:"المعلومات تعليمية، والخطة الفردية للمختص.",mod:"nutr",ref:"thomas16"},
+{q:"عن الناشئين:",o:["هم بالغون صغار تُطبَّق عليهم برامج البالغين","يحتاجون اعتبار النمو والنضج ولا تُطبق برامج البالغين تلقائيًا","لا يصابون","لا يحتاجون راحة"],a:1,e:"توصية IOC.",mod:"youth",ref:"bergeron15"},
+{q:"التواء الكاحل الجانبي يصيب غالبًا:",o:["الأربطة الخارجية","الرباط الصليبي","وتر أخيل","الغضروف الهلالي"],a:0,e:"غالبًا ينقلب القدم للداخل فتتأذى الأربطة الخارجية.",mod:"inj",ref:"vuurberg18"},
+{q:"إطار PEACE & LOVE خاص بـ:",o:["الكسور المفتوحة","إصابات الأنسجة الرخوة","الارتجاج","الحروق"],a:1,e:"Dubois & Esculier 2019 لإصابات الأنسجة الرخوة.",mod:"inj",ref:"dubois19"},
+{q:"في ألم الأربية الذي تناوله اتفاق Doha، الهدف الرئيسي:",o:["وصف دواء","توحيد المصطلحات والتصنيفات","تحديد جراحة","شرح تمرين"],a:1,e:"وضع مصطلحات متفقًا عليها.",mod:"inj",ref:"weir15"}
+];
+</script>
+<script>// Added in v0.2. References verified to exist via Crossref (metadata only; the full texts were not read, so each page is flagged for specialist review).
+Object.assign(REFS,{
+smith14:{t:"Anterior cruciate ligament and medial collateral ligament injuries",a:"Smith C, Bollier M, et al.",y:2014,j:"Journal of Knee Surgery",doi:"10.1055/s-0034-1381961",type:"مراجعة سردية",limit:"مرجع للموضوع؛ لم تُراجع تفاصيل النص كاملًا ضمن التطبيق."},
+jacobson06:{t:"Evaluation and treatment of medial collateral ligament and medial-sided injuries of the knee",a:"Jacobson KE, Chi FS.",y:2006,j:"Sports Medicine and Arthroscopy Review",doi:"10.1097/01.jsa.0000212305.47323.58",type:"مراجعة سردية",limit:"مرجع للموضوع؛ قديم نسبيًا."},
+bergfeld01:{t:"Nonoperative treatment of posterior cruciate ligament injuries",a:"Bergfeld JA, Leyes M, Calabrese GJ.",y:2001,j:"فصل في كتاب: Posterior Cruciate Ligament Injuries",doi:"10.1007/978-0-387-21601-0_9",type:"فصل في كتاب",limit:"قديم نسبيًا ومبني على الخبرة والدراسات المتاحة وقتها."},
+edson01:{t:"Rehabilitation of posterior cruciate ligament injuries",a:"Edson CJ, Feldmann DD.",y:2001,j:"فصل في كتاب: Posterior Cruciate Ligament Injuries",doi:"10.1007/978-0-387-21601-0_18",type:"فصل في كتاب",limit:"قديم نسبيًا."},
+cantu13:{t:"Return to play after cervical spine injury in sports",a:"Cantu RC, Li YM, Abdulhamid M, Chin LS.",y:2013,j:"Current Sports Medicine Reports",doi:"10.1249/jsr.0b013e31827dc1fb",type:"مراجعة سردية",limit:"قرار العودة بعد إصابة الرقبة فردي ويحدده المختص."},
+johnson26:{t:"Bone stress injuries in athletes: current concepts",a:"Johnson (author list per Crossref)",y:2026,j:"Sports & Exercise Medicine Switzerland",doi:"10.34045/sems/2026/8",type:"مراجعة مفاهيم حالية",limit:"لم يُراجع النص كاملًا؛ مرجع للموضوع."}
+});
+(function(){
+var P=function(a){return a};
+INJURIES.push(
+{id:"pcl",ar:"إصابة الرباط الصليبي الخلفي",en:"Posterior Cruciate Ligament (PCL) Injury",cat:"ligament",pron:"بوستيريور كروشييت ليجامنت",region:"الركبة",muscles:["bicepsfem","semiten","vastlat","gastroc"],
+ def:"إصابة في الرباط الصليبي الخلفي الذي يمنع انزلاق الظنبوب للخلف بالنسبة للفخذ. أقل شيوعًا من إصابة الصليبي الأمامي.",
+ anat:"يمتد داخل الركبة من الفخذ إلى الجزء الخلفي من الظنبوب. العضلة الرباعية تساهم في الثبات الديناميكي.",
+ mech:["ضربة مباشرة على مقدمة الظنبوب والركبة مثنية (مثل السقوط على الركبة).","فرط بسط الركبة بقوة."],
+ risk:["رياضات التلامس مثل كرة القدم.","إصابات متعددة بالركبة."],
+ signs:["ألم وتورم في الركبة، خاصة خلفها.","شعور بعدم الثبات عند الهبوط على الدرج أو الجري، وقد تكون الأعراض خفيفة في الإصابات الجزئية."],
+ exam:["الفحص السريري لثبات الركبة وإصابات الأربطة المصاحبة."],
+ special:["اختبارات مثل Posterior drawer وحدوث هبوط الظنبوب للخلف (Posterior sag) يجريها المختص."],
+ assess:["رنين مغناطيسي عند الحاجة لتحديد درجة الإصابة والإصابات المصاحبة."],
+ interv:["كثير من الإصابات المعزولة والجزئية تُدار بتأهيل بدون جراحة، بينما قد تتطلب الإصابات المركبة أو الشديدة قرارًا جراحيًا. القرار فردي (انظر المراجع)."],
+ phases:[["1","حماية وتخفيف الأعراض","حماية الركبة من قوى الخلفية وتخفيف التورم."],["2","استعادة الحركة","مدى حركة تدريجي."],["3","تقوية","التركيز على قوة العضلة الرباعية بحسب إرشاد المختص."],["4","تحكم عصبي عضلي","توازن وتحكم."],["5","وظيفي","جري وقفز تدريجي."],["6","خاص بالرياضة","مهارات اللعبة."],["7","العودة للرياضة","بمعايير وظيفية وقرار فريق طبي."]],
+ ex:["quadset","isomknee","slbalance","stepdown","landing"],
+ prog:["تحسن التورم والمشي والقوة والتحكم دون زيادة عدم الثبات."],
+ rts:["معايير وظيفية وغياب الأعراض وقرار الفريق الطبي (Ardern 2016 للمبدأ العام)."],
+ prev:["قوة الطرف السفلي وتدريب التحكم والهبوط ضمن برامج الإحماء."],
+ refs:["bergfeld01","edson01","ardern16"],
+ limits:"مراجع PCL المتاحة هنا فصول كتب قديمة نسبيًا. الأدلة أضعف من ACL وتحتاج مراجعة بمراجع أحدث."},
+{id:"mcl",ar:"إصابة الرباط الجانبي الإنسي للركبة",en:"Medial Collateral Ligament (MCL) Injury",cat:"ligament",pron:"ميديال كولاتيرال ليجامنت",region:"الركبة",muscles:["vastmed","semimem","sartorius","gracilis"],
+ def:"إصابة الرباط الجانبي الإنسي الذي يمنع انثناء الركبة للداخل (Valgus). من أكثر إصابات الأربطة شيوعًا في الركبة وغالبًا تنتج عن ضربة على الجهة الخارجية للركبة.",
+ anat:"رباط على الجهة الداخلية للركبة بين الفخذ والظنبوب، ويتصل بالغضروف الهلالي الإنسي جزئيًا.",
+ mech:["ضربة مباشرة على الجانب الخارجي للركبة تدفعها للداخل.","التواء الركبة مع قدم ثابتة على الأرض."],
+ risk:["رياضات التلامس وتغيير الاتجاه."],
+ signs:["ألم على الجهة الداخلية للركبة وتورم وحساسية.","شعور بعدم الثبات الجانبي في الدرجات الأشد."],
+ exam:["فحص إجهاد Valgus عند الركبة مثنية قليلًا ومفرودة، واستبعاد إصابات مصاحبة مثل الصليبي والهلالي."],
+ special:["اختبار Valgus stress يجريه المختص."],
+ assess:["رنين مغناطيسي حسب الحاجة."],
+ interv:["كثير من إصابات MCL المعزولة تُدار بدون جراحة بحماية ثم تأهيل متدرج، والإصابات المركبة تقيَّم بشكل منفصل (انظر المراجع)."],
+ phases:[["1","حماية وتخفيف الأعراض","تجنب قوى Valgus وتخفيف الألم والتورم."],["2","استعادة الحركة","مدى حركة كامل."],["3","تقوية","فخذ وورك."],["4","تحكم عصبي عضلي","توازن وتحكم الركبة."],["5","وظيفي","جري ثم تغيير اتجاه."],["6","خاص بالرياضة","مهارات اللعبة."],["7","العودة للرياضة","تدريجيًا بقرار الفريق الطبي."]],
+ ex:["quadset","bridge","slbalance","stepdown","cutting"],
+ prog:["انخفاض الألم عند اختبارات الإجهاد وتحمل التمارين."],
+ rts:["غياب الألم وعدم الثبات، قوة، وأداء وظيفي."],
+ prev:["قوة الطرف السفلي وتدريب الهبوط وتغيير الاتجاه."],
+ refs:["jacobson06","smith14","ardern16"],
+ limits:"مراجع قديمة نسبيًا ومراجعات سردية؛ تحتاج تحديثًا."},
+{id:"stress",ar:"إصابات الإجهاد العظمي (الكسر الإجهادي)",en:"Bone Stress Injuries (Stress Fracture)",cat:"bone",pron:"بون ستريس إنجوريز",region:"الساق والقدم وغيرها",muscles:["tibant","gastroc","soleus"],
+ def:"استجابة العظم لحمل متكرر يفوق قدرته على الإصلاح، وتتراوح من تفاعل إجهادي إلى كسر إجهادي.",
+ anat:"أكثر المواقع شيوعًا في الأطراف السفلية مثل الظنبوب وعظام مشط القدم.",
+ mech:["زيادة سريعة في حجم أو شدة التدريب (خاصة الجري والقفز)."],
+ risk:["زيادة الحمل المفاجئة، ضعف التغذية والطاقة، سابقة إصابات عظمية، اضطراب الدورة الشهرية لدى الإناث (يُناقش مع الطبيب)."],
+ signs:["ألم موضعي يزداد مع الحمل ويخف مع الراحة ثم قد يظهر أثناء الراحة.","حساسية عند الضغط على نقطة محددة من العظم."],
+ exam:["التاريخ التدريبي والتغذوي، جس العظم، وفحوصات الحمل."],
+ special:["لا اختبار سريري واحد حاسم."],
+ assess:["التصوير بقرار الطبيب: الأشعة السينية قد تكون طبيعية مبكرًا، والرنين أكثر حساسية."],
+ interv:["تعديل أو تقليل الحمل بإشراف الطبيب، ومعالجة العوامل المساهمة (الحمل، التغذية، التقنية). بعض المواقع عالية الخطورة تحتاج متابعة متخصصة."],
+ phases:[["1","حماية","تخفيف الحمل على العظم."],["2","حركة","حركة غير مؤلمة."],["3","تقوية","قوة مع حمل تدريجي."],["4","تحكم","تحكم حركي."],["5","وظيفي","عودة تدريجية للجري."],["6","رياضي","مهارات."],["7","العودة","بقرار الفريق الطبي."]],
+ ex:["calfraise","slbalance","bridge"],
+ prog:["غياب الألم أثناء الأنشطة وبعدها وتأكيد الشفاء حسب تقدير الطبيب."],
+ rts:["بقرار الطبيب وعادة تدريجية بحمل متزايد."],
+ prev:["زيادة الحمل تدريجيًا، التغذية الكافية والطاقة الكافية، الراحة."],
+ refs:["johnson26"],
+ limits:"مرجع واحد فقط ولم يُراجع نصه كاملًا؛ الصفحة عامة جدًا وتحتاج مراجع متخصصة."},
+{id:"cervical",ar:"إصابات الرقبة (العمود العنقي)",en:"Cervical Spine Injuries in Sport",cat:"spine",pron:"سيرفيكال سباين إنجوريز",region:"الرقبة",muscles:["trap"],
+ def:"إصابات في فقرات الرقبة أو الأربطة أو الأعصاب المجاورة، قد تكون بسيطة (شد) أو خطيرة جدًا (كسر أو إصابة نخاع).",
+ anat:"سبع فقرات عنقية تحيط بالنخاع الشوكي وتدعمها عضلات وأربطة.",
+ mech:["سقوط أو اصطدام قوي، ضربة على الرأس، حركات رمي أو التصاق قسري."],
+ risk:["رياضات التلامس والسقوط."],
+ signs:["ألم رقبة شديد، تنميل أو ضعف في الذراعين أو الساقين، فقدان الوعي، صعوبة في التنفس."],
+ exam:["تُجرى في الملعب والمستشفى بواسطة فريق مدرب، والأولوية للسلامة."],
+ special:["لا تُجرى اختبارات هنا تعليمية للمصاب."],
+ assess:["تصوير طبي عاجل عند الاشتباه."],
+ interv:["الاشتباه بإصابة عنقية = طوارئ: لا تحريك، اطلب الإسعاف (انظر الإسعاف). العلاج حسب التشخيص."],
+ phases:[["1","طوارئ وتقييم","لا يطبق تأهيل قبل التشخيص."],["2","حركة","بقرار الطبيب."],["3","تقوية","بقرار الطبيب."],["4","تحكم","بقرار الطبيب."],["5","وظيفي","بقرار الطبيب."],["6","رياضي","بقرار الطبيب."],["7","العودة","قرار مختص فقط."]],
+ ex:[],
+ prog:["يحددها الفريق المعالج."],
+ rts:["قرار العودة بعد إصابة الرقبة قرار طبي متخصص (Cantu 2013)."],
+ prev:["تقنيات سلامة وقواعد اللعب."],
+ refs:["cantu13","kleiner03"],
+ limits:"الصفحة تركز على السلامة ولا تقدم تأهيلًا."}
+);
+INJ_CATS.bone="عظام";
+})();
+</script>
+<script>// v0.2 additions: more lessons (physiology, biomechanics, assessment) and case studies.
+LESSONS.push(
+{id:"l_phys2",mod:"phys",ar:"انقباض العضلة وأنواع الألياف",en:"Muscle contraction and fibre types",status:"ready",refs:["openstax"],
+ body:[["h","كيف تنقبض العضلة"],["p","تتكون الليفة العضلية من وحدات تسمى Sarcomeres فيها خيوط Actin وMyosin. عند وصول إشارة عصبية يرتفع الكالسيوم داخل الخلية فتنزلق الخيوط وتقصر الوحدة (نموذج Sliding Filament)."],["p","الطاقة اللازمة تأتي من ATP، ولذلك يرتبط التعب بقدرة العضلة على تجديد ATP وبتغيرات داخل الخلية وفي الجهاز العصبي."],["h","أنواع الألياف"],["p","الألياف البطيئة (Type I) تتحمل المجهود الطويل وتعتمد على الأكسجين. الألياف السريعة (Type II) تنتج قوة وسرعة أكبر لكنها تتعب أسرع. نسبة الأنواع تختلف بين الأشخاص وتتأثر جزئيًا بالتدريب."],["h","ربط بالتأهيل"],["p","اختيار التمرين (متساوي القياس، متحد المركز، لامركزي) يغير الحمل على الوتر والعضلة؛ لذلك يختلف اختيار التمرين بحسب مرحلة التأهيل وتقييم المختص."]]},
+{id:"l_phys3",mod:"phys",ar:"الاستجابة القلبية التنفسية والتعب والاستشفاء",en:"Cardiorespiratory response, fatigue and recovery",status:"ready",refs:["openstax","thomas16","dupuy18"],
+ body:[["p","أثناء التمرين يزداد معدل ضربات القلب وحجم الدفع القلبي ويزيد التنفس لتوصيل الأكسجين وإزالة ثاني أكسيد الكربون. هذه استجابة طبيعية تتناسب مع شدة المجهود."],["p","التعب له عوامل متعددة: عصبية، طاقية، وحرارية. لا يوجد سبب واحد يفسر كل أنواع التعب."],["p","الاستشفاء يشمل النوم والتغذية والترطيب والتدرج في الحمل. راجع Dupuy 2018 لمقارنة أساليب الاستشفاء، والأدلة تتفاوت بحسب الأسلوب والمؤشر المقاس."],["p","التكيف مع التدريب يحدث عندما يتبع الحمل راحة كافية؛ الحمل الزائد دون راحة قد يزيد خطر الإصابة."]]},
+{id:"l_bio2",mod:"bio",ar:"الروافع والعزم في الجسم",en:"Levers and torque",status:"ready",refs:["openstax"],
+ body:[["p","العزم (Torque) = القوة × ذراع القوة. في الجسم، العظم رافعة والمفصل محور والعضلة تعطي القوة."],["p","في أغلب مفاصل الجسم تكون الرافعة من النوع الذي يكبّر السرعة والمدى على حساب القوة، لذلك تحتاج العضلات لإنتاج قوة كبيرة لتحريك أحمال صغيرة نسبيًا."],["p","كلما ابتعد الحمل عن المفصل زاد العزم الذي يجب أن تتغلب عليه العضلة؛ هذا يفسر لماذا يختلف الحمل على الركبة بين وضعيات الثني المختلفة."],["p","تنبيه: هذه المفاهيم أساسية، ولا تغني عن تحليل حركي متخصص."]]},
+{id:"l_bio3",mod:"bio",ar:"الهبوط وتغيير الاتجاه: لماذا يهم؟",en:"Landing and change of direction",status:"ready",refs:["ardern16","soligard08"],
+ body:[["p","الهبوط وتغيير الاتجاه لحظتان تتعرض فيهما الركبة والكاحل لقوى كبيرة، وتُذكر كثيرًا في آليات إصابات الصليبي الأمامي والتواء الكاحل."],["p","تحاول برامج الوقاية تعليم هبوط ناعم: ثني الورك والركبة، وتحكم بوضع الركبة، وثبات الجذع (تجربة Soligard 2008 اشتملت على تمارين قوة وتوازن وقفز ضمن إحماء)."],["p","تنبيه علمي: شكل الهبوط وحده لا يشخص إصابة ولا يتنبأ بها لفرد بعينه."]]},
+{id:"l_asm2",mod:"asm",ar:"التاريخ المرضي والرياضي: أسئلة تُطرح",en:"History taking: questions",status:"ready",refs:["openstax"],
+ body:[["p","أسئلة عن آلية الإصابة: كيف حدثت؟ هل سمع اللاعب فرقعة؟ هل استطاع المتابعة؟"],["p","أسئلة عن الألم: الموضع، النوع، البداية (مفاجئة أم تدريجية)، ما يزيده وما يخففه، الألم ليلًا."],["p","أسئلة عن التاريخ: إصابات سابقة بنفس المنطقة، حمل التدريب الأخير، الأحذية والأرضية، النوم والتغذية."],["p","علامات تستوجب إحالة طبية عاجلة: تنميل أو ضعف مفاجئ، ألم شديد بعد صدمة، عدم القدرة على تحميل الوزن، تشوه، حمى، ألم ليلي مستمر."],["p","هذا درس تعليمي لفهم التفكير السريري، وليس تعليمات لتقييم لاعب فعلي."]]},
+{id:"l_inj2",mod:"inj",ar:"الفرق بين Strain وTear وContusion",en:"Strain, tear and contusion",status:"ready",refs:["nhs_strains","dubois19"],
+ body:[["p","Strain (شد): إصابة عضلة أو وتر بالإجهاد، تتراوح بين خفيفة وشديدة. Tear (تمزق): انقطاع جزئي أو كامل في الألياف، ويُعد في الغالب الدرجة الأشد من الشد. Contusion (كدمة): ضربة مباشرة تُحدث نزيفًا داخل العضلة."],["p","التمييز الدقيق يحتاج فحصًا وربما تصويرًا، ولا يكفي الوصف الشعبي."],["p","في الأنسجة الرخوة، إطار PEACE & LOVE يدعو للحماية القصيرة ثم الحمل التدريجي والتفاؤل والحركة (Dubois 2019)."]]},
+{id:"l_prev2",mod:"prev",ar:"إدارة الحمل وتدرجه",en:"Load management",status:"ready",refs:["bergeron15","dubois19"],
+ body:[["p","الحمل (Load) هو مجموع ضغط التدريب والمباريات على الجسم. زيادته المفاجئة من عوامل الخطورة المعروفة لإصابات الأوتار والعضلات والعظام."],["p","مبادئ عامة: زيادة الحمل تدريجيًا، توزيع الراحة، مراقبة الأعراض، وتنويع الأنشطة خاصة لدى الناشئين (IOC 2015)."],["p","لا توجد نسبة زيادة واحدة صالحة للجميع؛ يحدد المدرب والفريق الطبي ما يناسب اللاعب."]]}
+);
+window.CASES=[
+{id:"c_ham",ar:"ألم مفاجئ في خلف الفخذ أثناء الجري السريع",en:"Sudden posterior thigh pain while sprinting",inj:"hamstring",
+ intro:"لاعب كرة قدم عمره 24 سنة شعر بألم حاد مفاجئ في خلف الفخذ أثناء عدو سريع وتوقف فورًا.",
+ steps:[
+  {q:"ما المعلومات التي تحتاج إلى جمعها أولًا؟",a:"آلية الإصابة (جري سريع أم ركل أم تمدد)، مكان الألم بدقة، هل سمع فرقعة، قدرة المشي، إصابات سابقة بنفس المنطقة، حمل التدريب في الأسابيع الأخيرة، وهل هناك تنميل أو ألم ظهر."},
+  {q:"ما العلامات التي تستوجب الإحالة؟",a:"عدم القدرة على المشي، تشوه أو كتلة واضحة، تنميل أو ضعف في الساق، ألم ظهر مرافق، أو تورم شديد سريع. هذه تحتاج تقييمًا طبيًا."},
+  {q:"ما التراكيب التشريحية المحتملة؟",a:"ذات الرأسين الفخذية (الأكثر شيوعًا)، نصف الوتري، نصف الغشائي، وقد يكون المصدر من الظهر أو العصب الوركي أو الورك. لا تُفترض إصابة عضلة قبل التقييم."},
+  {q:"ما خطوات التقييم التي يجريها المختص؟",a:"تاريخ مفصل، ملاحظة وجس، مدى الحركة والقوة (ثني الركبة وبسط الورك)، واستبعاد مصادر أخرى، مع تصوير عند الحاجة."},
+  {q:"ما المعلومات التي لا تُفترض؟",a:"لا نفترض الدرجة ولا مدة الغياب من الأعراض وحدها، ولا نفترض أن كل ألم خلف الفخذ مصدره العضلة."},
+  {q:"ما أهداف التأهيل العامة ومعايير التقدم والعودة؟",a:"تخفيف الألم وحماية النسيج ثم استعادة الحركة وبناء القوة والتحكم ثم الجري والسرعة. التقدم بمعايير وظيفية وأعراض، والعودة بقرار الفريق الطبي (Zambaldi 2017 كمرجع إجماع)."}],
+ refs:["zambaldi17","vandyk19","dubois19"]},
+{id:"c_ank",ar:"التواء الكاحل بعد الهبوط على قدم لاعب آخر",en:"Ankle inversion after landing on an opponent's foot",inj:"ankle",
+ intro:"لاعبة عمرها 19 سنة هبطت على قدم لاعبة أخرى وانقلب كاحلها للداخل مع ألم وتورم.",
+ steps:[
+  {q:"ما المعلومات التي تحتاج إلى جمعها؟",a:"آلية الانقلاب، القدرة على تحميل الوزن والمشي أربع خطوات، مكان الألم (الكاحل أم عظم القدم أم الشظية)، التواءات سابقة، والتورم والكدم."},
+  {q:"ما العلامات التي تستوجب الإحالة؟",a:"عدم القدرة على تحميل الوزن، ألم على حافة العظام عند الجس، تشوه، تنميل أو ضعف. تُستخدم قواعد سريرية (مثل Ottawa) لقرار التصوير عند المختص."},
+  {q:"ما التراكيب التشريحية المحتملة؟",a:"الرباط الشظوي الكاحلي الأمامي أولًا، وأحيانًا أربطة أخرى، وقد توجد إصابات مصاحبة (عظام، وتر شظوي)."},
+  {q:"ما خطوات التقييم؟",a:"فحص سريري بعد الأيام الأولى لثبات الأربطة، وتقييم الحركة والتوازن، وتصوير عند الاستدلال."},
+  {q:"ما الذي لا يُفترض؟",a:"لا نفترض أن كل التواء بسيط ولا أن الراحة الطويلة هي الأفضل؛ الإرشادات تميل للحماية القصيرة ثم الحركة والتحميل التدريجي."},
+  {q:"أهداف التأهيل ومعايير العودة؟",a:"استعادة الحركة والقوة والتوازن، ثم الجري والقفز وتغيير الاتجاه. العودة بمعايير وظيفية وربما دعامة حسب المختص (Vuurberg 2018)."}],
+ refs:["vuurberg18","dubois19"]},
+{id:"c_acl",ar:"التواء ركبة مع فرقعة وتورم سريع",en:"Knee twist with a pop and rapid swelling",inj:"acl",
+ intro:"لاعب عمره 20 سنة غيّر اتجاهه فجأة وسمع فرقعة في ركبته، ثم تورمت الركبة خلال ساعات.",
+ steps:[
+  {q:"ما المعلومات التي تحتاج إلى جمعها؟",a:"آلية الإصابة (تلامس أم لا)، الفرقعة، سرعة التورم، القدرة على اللعب بعدها، شعور بعدم الثبات أو قفل الركبة، إصابات سابقة."},
+  {q:"ما العلامات التي تستوجب الإحالة؟",a:"تورم سريع، عدم الثبات، قفل الركبة، عدم تحميل الوزن. الإحالة للطبيب بسرعة."},
+  {q:"ما التراكيب المحتملة؟",a:"الرباط الصليبي الأمامي، الغضروف الهلالي، الأربطة الجانبية، وقد توجد أكثر من إصابة معًا."},
+  {q:"ما خطوات التقييم؟",a:"فحص ثبات الركبة بواسطة المختص، ورنين مغناطيسي بقرار طبي."},
+  {q:"ما الذي لا يُفترض؟",a:"لا نفترض التشخيص من الفرقعة وحدها، ولا نفترض جراحة أو عدمها قبل التقييم."},
+  {q:"أهداف التأهيل ومعايير العودة؟",a:"حماية الركبة واستعادة بسط الركبة والقوة والتحكم. العودة بمعايير وظيفية متعددة وقرار فريق طبي، وليست بموعد ثابت (Ardern 2016؛ Grindem 2016)."}],
+ refs:["ardern16","grindem16"]}
+];
+</script>
+<script>(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var app=$("#app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+// ---------- local storage (all data stays on this device) ----------
+var KEY="sirp_v1";
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+S.done=S.done||{};S.bm=S.bm||{};S.notes=S.notes||{};S.quiz=S.quiz||[];S.rts=S.rts||{};S.seen=S.seen||{};S.last=S.last||null;S.ack=S.ack||false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function seen(k){S.seen[k]=1;save()}
+// ---------- helpers ----------
+var byId=function(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i]};
+var DISC='<div class="warn"><b>تنبيه:</b> هذا التطبيق تعليمي وليس بديلًا عن الطبيب أو أخصائي العلاج الطبيعي المرخص. لا يقدم تشخيصًا طبيًا ولا برنامجًا فرديًا لحالة مصابة دون تقييم مهني.</div>';
+var REVIEW='<div class="warn">الحالة: <b>تحتاج مراجعة مختص</b> قبل الاعتماد الأكاديمي. النص كتبه المطوّر استنادًا للمراجع المذكورة.</div>';
+function refsHtml(ids){
+  if(!ids||!ids.length)return "";
+  return '<h2>المراجع</h2>'+ids.map(function(id){var r=REFS[id];if(!r)return "";var l=refLink(id);
+    return '<div class="card"><b>'+esc(r.a)+(r.y?" ("+r.y+")":"")+'</b><div class="en">'+esc(r.t)+'</div><div class="cap">'+esc(r.j)+' · نوع الدليل: '+esc(r.type)+'</div><div class="cap">حدود الاستنتاج: '+esc(r.limit)+'</div>'+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">فتح المصدر</a>':'')+'</div>'}).join("");
+}
+function bmBtn(k){var on=S.bm[k];return '<button class="btn s" data-bm="'+esc(k)+'">'+(on?"★ في المفضلة":"☆ أضف للمفضلة")+'</button>'}
+function noteBox(k){return '<h2>ملاحظاتي</h2><textarea id="note" rows="3" placeholder="ملاحظات خاصة تُحفظ على جهازك فقط">'+esc(S.notes[k]||"")+'</textarea>'}
+function bindCommon(k){
+  var b=app.querySelector("[data-bm]");if(b)b.onclick=function(){if(S.bm[k])delete S.bm[k];else S.bm[k]=1;save();b.textContent=S.bm[k]?"★ في المفضلة":"☆ أضف للمفضلة"};
+  var n=$("#note");if(n)n.oninput=function(){S.notes[k]=n.value;save()};
+}
+function row(t,v){return v?'<tr><th>'+t+'</th><td>'+v+'</td></tr>':""}
+function list(a){return a&&a.length?'<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':""}
+// ---------- views ----------
+var V={};
+V.home=function(){
+  var total=LESSONS.length,done=Object.keys(S.done).length;
+  var last=S.last&&S.last.h?'<a class="card link" href="'+esc(S.last.h)+'"><small class="cap">استكمل آخر ما فتحته</small><br><b>'+esc(S.last.t)+'</b></a>':"";
+  var ack=S.ack?"":'<div class="alert"><b>قبل أن تبدأ:</b> هذا تطبيق تعليمي ولا يشخص ولا يصف علاجًا. في الطوارئ اتصل بالإسعاف (في مصر 123). <button class="btn s" id="ack">فهمت</button></div>';
+  var tiles=[["#/anatomy","مختبر التشريح","Functional Anatomy"],["#/body","الجسم التفاعلي 2D","Interactive Body"],["#/joints","ميكانيكا المفاصل","Joint Mechanics"],["#/injuries","موسوعة الإصابات","Injuries Encyclopedia"],["#/exercises","مكتبة التمارين","Exercise Library"],["#/tests","الاختبارات الوظيفية","Functional Tests"],["#/builder","مصمم البرامج التعليمية","Program Builder"],["#/rts","العودة للرياضة","Return to Sport"],["#/cases","محاكي الحالات","Case Simulator"],["#/quiz","اختبارات المعرفة","Quizzes"],["#/glossary","قاموس المصطلحات","Glossary"],["#/refs","المراجع العلمية","References"],["#/progress","تقدمي","My Progress"]];
+  return '<h1>مرحبًا</h1>'+ack+DISC+last+
+   '<div class="card"><div class="row"><b>تقدمي في الأكاديمية</b><span class="pill g">'+done+' / '+total+' درس</span></div><div class="bar"><i style="width:'+Math.round(done/total*100)+'%"></i></div></div>'+
+   '<div class="grid">'+tiles.map(function(t){return '<a class="tile" href="'+t[0]+'"><b>'+t[1]+'</b><small>'+t[2]+'</small></a>'}).join("")+'</div>'+
+   '<h2>اختصارات</h2><div class="row"><a class="btn" href="#/injuries">ادرس إصابة جديدة</a><a class="btn s" href="#/body">افتح التشريح التفاعلي</a><a class="btn s" href="#/builder">أنشئ برنامجًا تعليميًا</a></div>';
+};
+V.more=function(){
+  var items=[["#/joints","المفاصل"],["#/exercises","مكتبة التمارين"],["#/tests","الاختبارات الوظيفية"],["#/builder","مصمم البرامج"],["#/rts","العودة للرياضة"],["#/cases","محاكي الحالات"],["#/quiz","الاختبارات"],["#/glossary","القاموس"],["#/refs","المراجع"],["#/progress","تقدمي"],["#/bookmarks","المفضلة"],["#/about","عن التطبيق وحدوده"]];
+  return '<h1>المزيد</h1>'+items.map(function(i){return '<a class="card link" href="'+i[0]+'"><b>'+i[1]+'</b></a>'}).join("");
+};
+V.about=function(){
+  return '<h1>عن التطبيق وحدوده</h1>'+DISC+'<div class="card"><h3>ما الموجود الآن</h3><ul><li>'+MUSCLES.length+' عضلة ببيانات المنشأ والارتكاز والتعصيب والحركة.</li><li>'+INJURIES.length+' صفحات إصابات بتسعة أقسام علمية و16 بندًا.</li><li>'+CASES.length+' حالات تعليمية.</li><li>'+EXERCISES.length+' تمرينًا تأهيليًا (نصوص فقط).</li><li>'+TESTS.length+' اختبارات وظيفية.</li><li>'+LESSONS.length+' دروسًا، '+QUIZ.length+' سؤالًا، '+GLOSSARY.length+' مصطلحًا.</li></ul><h3>حدود حالية</h3><ul><li>لا توجد صور أو فيديوهات للتمارين بعد.</li><li>بيانات العضلات من موسوعة مفتوحة وتحتاج مطابقة بكتاب تشريح.</li><li>الأسماء العربية والنطق كتبهما المطوّر وتحتاج مراجعة لغوية/علمية.</li><li>لا يوجد مساعد ذكي بعد.</li></ul><h3>الخصوصية</h3><p>كل ما تسجله (تقدم، ملاحظات، نتائج) يُحفظ على جهازك فقط ولا يُرسل لأي خادم. لا تُدخل بيانات صحية تعريفية لأشخاص آخرين.</p><button class="btn s" id="wipe">مسح كل بياناتي من هذا الجهاز</button></div>';
+};
+// anatomy
+var REG={lower:"الطرف السفلي",upper:"الطرف العلوي",trunk:"الجذع"};
+V.anatomy=function(p){
+  var reg=p.get("r")||"",q=(p.get("q")||"").toLowerCase();
+  var list_=MUSCLES.filter(function(m){return (!reg||m.region===reg)&&(!q||(m.en+" "+m.ar+" "+m.pron).toLowerCase().indexOf(q)>=0)});
+  var ch='<div class="chips"><a class="pill '+(reg?"":"on")+'" href="#/anatomy">الكل</a>'+Object.keys(REG).map(function(k){return '<a class="pill '+(reg===k?"on":"")+'" href="#/anatomy?r='+k+'">'+REG[k]+'</a>'}).join("")+'</div>';
+  return '<h1>مختبر التشريح الوظيفي</h1>'+ch+'<div class="cap">'+list_.length+' عضلة · <a href="#/body">اختر من الجسم</a> · <a href="#/joints">المفاصل</a></div>'+
+   list_.map(function(m){return '<a class="card link" href="#/muscle/'+m.id+'"><b>'+esc(m.ar)+'</b> <span class="en">'+esc(m.en)+'</span><div class="cap">النطق: '+esc(m.pron)+'</div></a>'}).join("");
+};
+V.muscle=function(p,id){
+  var m=byId(MUSCLES,id);if(!m)return nf();seen("m:"+id);S.last={h:"#/muscle/"+id,t:m.ar};save();
+  var inj=m.inj.map(function(i){var x=byId(INJURIES,i);return x?'<a class="pill r" href="#/injury/'+i+'">'+esc(x.ar)+'</a>':""}).join("");
+  var ex=EXERCISES.filter(function(e){return INJURIES.some(function(j){return m.inj.indexOf(j.id)>=0&&j.ex.indexOf(e.id)>=0})}).slice(0,6).map(function(e){return '<a class="pill g" href="#/exercise/'+e.id+'">'+esc(e.ar)+'</a>'}).join("");
+  var img=(m.img&&m.img.src)?'<img class="thumb" loading="lazy" src="'+esc(m.img.src)+'" alt="'+esc(m.en)+'"><div class="cap">الصورة: <a href="'+esc(m.img.page)+'" target="_blank" rel="noopener">Wikimedia Commons</a> · '+esc(m.img.lic)+' · '+esc(m.img.by)+'</div>':'<div class="cap">الصور المرخصة متاحة في تطبيق الأندرويد؛ هذه نسخة المعاينة بدون صور.</div>';
+  return '<h1>'+esc(m.ar)+'</h1><div class="en">'+esc(m.en)+(m.latin?' · '+esc(m.latin):'')+'</div><div class="cap">النطق بالعربية: '+esc(m.pron)+' (تحتاج مراجعة)</div>'+img+
+   '<div class="card"><table>'+row("الوظيفة (ملخص عربي)",esc(m.fn))+row("المنشأ Origin",'<span class="en">'+esc(m.origin)+'</span>')+row("الارتكاز Insertion",'<span class="en">'+esc(m.insertion)+'</span>')+row("الحركة Action",'<span class="en">'+esc(m.action)+'</span>')+row("التعصيب Innervation",'<span class="en">'+esc(m.nerve)+'</span>')+row("التروية الدموية",'<span class="en">'+esc(m.artery)+'</span>')+row("العضلات المضادة",'<span class="en">'+esc(m.antag)+'</span>')+'</table></div>'+
+   (inj?'<h2>الإصابات المرتبطة</h2><div>'+inj+'</div>':"")+(ex?'<h2>تمارين مرتبطة</h2><div>'+ex+'</div>':"")+
+   '<div class="warn">مصدر البيانات التشريحية: <a href="'+esc(m.wp)+'" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA). تحتاج مطابقة بكتاب تشريح. المعلومات المذكورة بالإنجليزية هي كما وردت في المصدر.</div>'+
+   '<div class="row">'+bmBtn("m:"+id)+'</div>'+noteBox("m:"+id);
+};
+// 2D body
+var ZONES=[
+ {id:"neck",t:"الرقبة والكتف",sub:["shoulder"],inj:["rotator"],shape:'<rect x="105" y="62" width="40" height="22" rx="6"/>'},
+ {id:"shoulderL",t:"الكتف",sub:["shoulder"],inj:["rotator"],shape:'<ellipse cx="82" cy="100" rx="22" ry="16"/>'},
+ {id:"shoulderR",t:"الكتف",sub:["shoulder"],inj:["rotator"],shape:'<ellipse cx="168" cy="100" rx="22" ry="16"/>'},
+ {id:"chest",t:"الصدر",sub:["chest"],inj:[],shape:'<rect x="98" y="88" width="54" height="40" rx="8"/>'},
+ {id:"arm",t:"الذراع والساعد",sub:["arm","forearm"],inj:[],shape:'<rect x="55" y="112" width="22" height="90" rx="9"/><rect x="173" y="112" width="22" height="90" rx="9"/>'},
+ {id:"abdomen",t:"البطن",sub:["abdomen"],inj:["lbp","groin"],shape:'<rect x="100" y="130" width="50" height="46" rx="8"/>'},
+ {id:"back",t:"الظهر (يُعرض هنا تجاورًا)",sub:["back"],inj:["lbp"],shape:'<rect x="108" y="86" width="34" height="8" rx="4"/>'},
+ {id:"hip",t:"الورك والألوية",sub:["glutes","pelvis"],inj:["lbp","groin"],shape:'<rect x="92" y="178" width="66" height="30" rx="10"/>'},
+ {id:"adductors",t:"الأربية والمقرّبات",sub:["adductors"],inj:["groin"],shape:'<rect x="116" y="206" width="18" height="52" rx="8"/>'},
+ {id:"thighF",t:"الفخذ الأمامي",sub:["thighfront"],inj:["quad","patellar"],shape:'<rect x="92" y="208" width="26" height="62" rx="10"/>'},
+ {id:"thighB",t:"الفخذ الخلفي",sub:["thighback"],inj:["hamstring"],shape:'<rect x="132" y="208" width="26" height="62" rx="10"/>'},
+ {id:"knee",t:"الركبة",sub:["thighfront","thighback"],inj:["acl","patellar"],shape:'<ellipse cx="105" cy="280" rx="15" ry="12"/><ellipse cx="145" cy="280" rx="15" ry="12"/>'},
+ {id:"calf",t:"الساق (السمانة)",sub:["calf"],inj:["calf","achilles"],shape:'<rect x="132" y="294" width="26" height="62" rx="10"/>'},
+ {id:"shin",t:"الساق الأمامية",sub:["shin"],inj:["ankle"],shape:'<rect x="92" y="294" width="26" height="62" rx="10"/>'},
+ {id:"ankle",t:"الكاحل والقدم",sub:["shin"],inj:["ankle","achilles"],shape:'<ellipse cx="105" cy="370" rx="16" ry="10"/><ellipse cx="145" cy="370" rx="16" ry="10"/>'}
+];
+V.body=function(p){
+  var z=p.get("z");var cur=ZONES.filter(function(a){return a.id===z})[0];
+  var svg='<svg viewBox="0 0 250 395" xmlns="http://www.w3.org/2000/svg"><ellipse cx="125" cy="38" rx="24" ry="28" fill="#13243b" stroke="#24415f"/><rect x="85" y="84" width="80" height="130" rx="30" fill="#0f2037" stroke="#24415f"/><rect x="88" y="206" width="30" height="170" rx="14" fill="#0f2037" stroke="#24415f"/><rect x="132" y="206" width="30" height="170" rx="14" fill="#0f2037" stroke="#24415f"/>'+
+    ZONES.map(function(a){return '<a href="#/body?z='+a.id+'"><g class="zone'+(cur&&cur.id===a.id?' on':'')+'" fill-opacity=".55">'+a.shape+'</g></a>'}).join("")+'</svg>';
+  var out='<h1>الجسم التفاعلي (2D)</h1><div class="cap">رسم تخطيطي ثنائي الأبعاد للتنقل بين المناطق وليس نموذجًا ثلاثي الأبعاد. اضغط على منطقة.</div><div class="body">'+svg+'</div>';
+  if(cur){
+    var ms=MUSCLES.filter(function(m){return cur.sub.indexOf(m.sub)>=0});
+    out+='<h2>'+cur.t+'</h2>'+(ms.length?ms.map(function(m){return '<a class="card link" href="#/muscle/'+m.id+'"><b>'+esc(m.ar)+'</b> <span class="en">'+esc(m.en)+'</span></a>'}).join(""):"")+
+     (cur.inj.length?'<h3>إصابات مرتبطة</h3>'+cur.inj.map(function(i){var x=byId(INJURIES,i);return '<a class="pill r" href="#/injury/'+i+'">'+esc(x.ar)+'</a>'}).join(""):"")+'<div class="cap">ملاحظة: التقسيم بالتقريب لأغراض التعلم.</div>';
+  }
+  out+='<div class="chips" style="margin-top:10px"><a class="pill" href="#/body?z=back">الظهر</a><a class="pill" href="#/body?z=hip">الورك والألوية</a><a class="pill" href="#/anatomy?r=trunk">كل عضلات الجذع</a></div>';
+  return out;
+};
+V.joints=function(){return '<h1>ميكانيكا المفاصل</h1>'+JOINTS.map(function(j){return '<a class="card link" href="#/joint/'+j.id+'"><b>'+esc(j.ar)+'</b> <span class="en">'+esc(j.en)+'</span></a>'}).join("")+'<div class="warn">صفحات المفاصل مختصرة؛ التوسع في المدى الحركي بالدرجات والتفاصيل قيد البناء.</div>'};
+V.joint=function(p,id){var j=byId(JOINTS,id);if(!j)return nf();seen("j:"+id);S.last={h:"#/joint/"+id,t:j.ar};save();
+  var rel=INJURIES.filter(function(i){return (id==="knee"&&(i.id==="acl"||i.id==="patellar"))||(id==="ankle"&&(i.id==="ankle"||i.id==="achilles"))||(id==="hip"&&i.id==="groin")||(id==="shoulder"&&i.id==="rotator")||(id==="spine"&&i.id==="lbp")});
+  return '<h1>'+esc(j.ar)+'</h1><div class="en">'+esc(j.en)+'</div>'+REVIEW+'<div class="card"><table>'+row("العظام",esc(j.bones))+row("الأربطة",esc(j.lig))+row("الحركات",esc(j.mov))+row("الثبات",esc(j.stab))+row("اضطرابات شائعة",esc(j.dis))+'</table></div>'+(rel.length?'<h2>إصابات مرتبطة</h2>'+rel.map(function(i){return '<a class="pill r" href="#/injury/'+i.id+'">'+esc(i.ar)+'</a>'}).join(""):"")+refsHtml(j.ref)+bmBtn("j:"+id)};
+// injuries
+V.injuries=function(p){
+  var c=p.get("c")||"";var l=INJURIES.filter(function(i){return !c||i.cat===c});
+  return '<h1>موسوعة الإصابات الرياضية</h1><div class="chips"><a class="pill '+(c?"":"on")+'" href="#/injuries">الكل</a>'+Object.keys(INJ_CATS).map(function(k){return '<a class="pill '+(c===k?"on":"")+'" href="#/injuries?c='+k+'">'+INJ_CATS[k]+'</a>'}).join("")+'</div>'+
+   l.map(function(i){return '<a class="card link" href="#/injury/'+i.id+'"><b>'+esc(i.ar)+'</b><div class="en">'+esc(i.en)+'</div><span class="pill">'+esc(i.region)+'</span>'+(S.seen["i:"+i.id]?'<span class="pill g">تمت دراستها</span>':'')+'</a>'}).join("")+
+   '<div class="warn">'+INJURIES.length+' إصابات فقط الآن من أصل القائمة الكاملة في الطلب (مثل الكسور الأخرى وإصابات الأقراص والرسغ والإصابات العضلية الأقل شيوعًا). باقي الإصابات لم تُبنَ بعد.</div>';
+};
+function sec(n,t,body){return body?'<h2>'+n+'. '+t+'</h2>'+body:""}
+V.injury=function(p,id){var i=byId(INJURIES,id);if(!i)return nf();seen("i:"+id);S.last={h:"#/injury/"+id,t:i.ar};save();
+  var ph='<table>'+i.phases.map(function(x){return '<tr><th>المرحلة '+x[0]+'</th><td><b>'+esc(x[1])+'</b><br>'+esc(x[2])+'</td></tr>'}).join("")+'</table><div class="cap">هذه المراحل إطار تعليمي وليست جدولًا ثابتًا ولا تضمن مدة تعافٍ.</div>';
+  var ex=i.ex.map(function(e){var x=byId(EXERCISES,e);return x?'<a class="pill g" href="#/exercise/'+e+'">'+esc(x.ar)+'</a>':""}).join("");
+  var mu=i.muscles.map(function(e){var x=byId(MUSCLES,e);return x?'<a class="pill" href="#/muscle/'+e+'">'+esc(x.ar)+'</a>':""}).join("");
+  return '<h1>'+esc(i.ar)+'</h1><div class="en">'+esc(i.en)+'</div><div class="cap">النطق: '+esc(i.pron)+'</div>'+DISC+REVIEW+
+   sec(1,"التعريف",'<p>'+esc(i.def)+'</p>')+sec(2,"التركيب التشريحي المرتبط",'<p>'+esc(i.anat)+'</p>'+(mu?'<div>'+mu+'</div>':""))+sec(3,"آلية حدوث الإصابة",list(i.mech))+sec(4,"عوامل الخطورة",list(i.risk))+sec(5,"الأعراض والعلامات الشائعة",list(i.signs))+sec(6,"الفحوصات التي يجريها المختص",list(i.exam))+sec(7,"الاختبارات الخاصة",list(i.special))+sec(8,"وسائل التقييم الطبي",list(i.assess))+sec(9,"خيارات التدخل العلاجي العامة",list(i.interv))+sec(10,"مراحل التأهيل وأهداف كل مرحلة (11)",ph)+sec(12,"أمثلة التمارين",'<div>'+ex+'</div>')+sec(13,"معايير التقدم",list(i.prog))+sec(14,"معايير العودة للنشاط",list(i.rts))+sec(15,"الوقاية",list(i.prev))+
+   '<div class="alert"><b>لا يوجد تشخيص قطعي من الأعراض.</b> الألم المفاجئ الشديد أو التنميل أو الضعف أو التورم السريع أو العجز عن تحميل الوزن: راجع الطبيب. <a href="#/lesson/l_fa1">الإسعاف</a></div>'+
+   '<div class="card"><b>حدود الدليل:</b> '+esc(i.limits)+'</div>'+
+   '<h2>16. المراجع</h2>'+refsHtml(i.refs).replace('<h2>المراجع</h2>',"")+
+   '<div class="row">'+bmBtn("i:"+id)+'<a class="btn s" href="#/builder?i='+id+'">افتح في مصمم البرامج</a></div>'+noteBox("i:"+id);
+};
+// exercises
+V.exercises=function(p){
+  var t=p.get("t")||"";var types=["Range","Mobility","Isometric","Eccentric","Resistance","Balance","Plyometrics","Neuromuscular","Sport-specific","Core"];
+  var l=EXERCISES.filter(function(e){return !t||e.type.indexOf(t)>=0});
+  return '<h1>مكتبة التمارين التأهيلية</h1><div class="chips"><a class="pill '+(t?"":"on")+'" href="#/exercises">الكل</a>'+types.map(function(k){return '<a class="pill '+(t===k?"on":"")+'" href="#/exercises?t='+k+'">'+k+'</a>'}).join("")+'</div>'+
+   l.map(function(e){return '<a class="card link" href="#/exercise/'+e.id+'"><b>'+esc(e.ar)+'</b><div class="en">'+esc(e.en)+'</div><span class="pill">'+esc(e.type)+'</span><span class="pill y">'+esc(e.level)+'</span></a>'}).join("")+
+   '<div class="warn">'+EXERCISES.length+' تمرينًا؛ نصوص فقط، بلا صور أو فيديو بعد. لا يُفترض أن تمرينًا مناسب لكل إصابة في المنطقة نفسها.</div>';
+};
+V.exercise=function(p,id){var e=byId(EXERCISES,id);if(!e)return nf();seen("e:"+id);S.last={h:"#/exercise/"+id,t:e.ar};save();
+  var src=e.src==="general"?'<div class="warn">المصدر: وصف تعليمي عام كتبه المطوّر؛ <b>يحتاج مراجعة</b>، ولم يُنسب لدراسة محددة.</div>':refsHtml([e.src]);
+  return '<h1>'+esc(e.ar)+'</h1><div class="en">'+esc(e.en)+'</div>'+DISC+'<div class="alert">لا توجد صورة أو فيديو توضيحي لهذا التمرين بعد. لا تنفذ تمرينًا تأهيليًا لإصابة دون إشراف مختص.</div>'+
+   '<div class="card"><table>'+row("النوع",esc(e.type))+row("المستوى",esc(e.level))+row("العضلات المستهدفة",esc(e.muscles))+row("الهدف الوظيفي",esc(e.goal))+row("وضع البداية",esc(e.start))+row("طريقة التنفس",esc(e.breath))+row("الأدوات",esc(e.equip))+row("المرحلة التي قد يُستخدم فيها",esc(e.phase))+'</table></div>'+
+   '<h2>خطوات التنفيذ</h2><ol>'+e.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol><h2>الأخطاء الشائعة</h2>'+list(e.errors)+'<h2>التعديلات</h2>'+list(e.mods)+'<div class="alert"><b>احتياطات السلامة:</b> '+esc(e.caution)+'</div><h2>مصدر المعلومة</h2>'+src+'<div class="row">'+bmBtn("e:"+id)+'</div>';
+};
+// tests
+V.tests=function(){return '<h1>مركز الاختبارات الوظيفية</h1>'+TESTS.map(function(t){return '<a class="card link" href="#/test/'+t.id+'"><b>'+esc(t.ar)+'</b><div class="en">'+esc(t.en)+'</div></a>'}).join("")+'<div class="warn">لا تُحدَّد درجات نجاح موحدة لكل الأعمار والرياضات والإصابات.</div>'};
+V.test=function(p,id){var t=byId(TESTS,id);if(!t)return nf();seen("t:"+id);S.last={h:"#/test/"+id,t:t.ar};save();
+  var rec=S.notes["tres:"+id]||"";
+  return '<h1>'+esc(t.ar)+'</h1><div class="en">'+esc(t.en)+'</div>'+DISC+'<div class="card"><table>'+row("الهدف",esc(t.goal))+row("الأدوات",esc(t.equip))+row("طريقة القياس",esc(t.measure))+row("تسجيل النتيجة",esc(t.record))+row("شروط الاختبار",esc(t.cond))+'</table></div><h2>خطوات التنفيذ</h2><ol>'+t.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol><h2>الأخطاء المحتملة</h2>'+list(t.errors)+'<div class="alert"><b>حدود تفسير النتيجة:</b> '+esc(t.limit)+'</div>'+
+   '<h2>سجل نتائجي (على جهازك فقط)</h2><textarea id="tres" rows="3" placeholder="مثال: الجانب الأيمن / الأيسر / التاريخ">'+esc(rec)+'</textarea>'+refsHtml(t.refs)};
+// academy
+V.academy=function(){
+  return '<h1>الأكاديمية العلمية</h1>'+MODULES.map(function(m){var ls=LESSONS.filter(function(l){return l.mod===m.id});var d=ls.filter(function(l){return S.done[l.id]}).length;
+    var body=ls.length?ls.map(function(l){return '<a class="card link" href="#/lesson/'+l.id+'"><b>'+esc(l.ar)+'</b> '+(S.done[l.id]?'<span class="pill g">تم</span>':'')+(l.status==="outline"?'<span class="pill y">مختصر</span>':'')+'<div class="en">'+esc(l.en)+'</div></a>'}).join(""):'<div class="cap">لا دروس بعد.</div>';
+    return '<h2>'+m.n+'. '+esc(m.ar)+' <span class="en">'+esc(m.en)+'</span></h2><div class="bar"><i style="width:'+(ls.length?Math.round(d/ls.length*100):0)+'%"></i></div>'+body}).join("");
+};
+V.lesson=function(p,id){var l=byId(LESSONS,id);if(!l)return nf();seen("l:"+id);S.last={h:"#/lesson/"+id,t:l.ar};save();
+  var body=l.body.map(function(b){return b[0]==="h"?'<h2>'+esc(b[1])+'</h2>':'<p>'+esc(b[1])+'</p>'}).join("");
+  return '<h1>'+esc(l.ar)+'</h1><div class="en">'+esc(l.en)+'</div>'+(l.emergency?'<div class="alert"><b>في الطوارئ:</b> اطلب الإسعاف فورًا. هذه الصفحة تعليمية وليست بديلًا عن التدريب على الإسعافات الأولية.</div>':DISC)+(l.status==="outline"?'<div class="warn">درس مختصر قيد التوسيع.</div>':REVIEW)+body+refsHtml(l.refs)+
+   '<div class="row"><button class="btn g" id="done">'+(S.done[id]?'✓ تم (إلغاء)':'تعليم كمكتمل')+'</button>'+bmBtn("l:"+id)+'</div>'+noteBox("l:"+id);
+};
+// builder
+V.builder=function(p){
+  var iid=p.get("i")||INJURIES[0].id,ph=parseInt(p.get("p")||"1",10),lv=p.get("l")||"",sp=p.get("s")||"كرة القدم";
+  var inj=byId(INJURIES,iid);var phr=inj.phases[ph-1];
+  var ex=inj.ex.map(function(e){return byId(EXERCISES,e)}).filter(function(e){if(!e)return false;var r=e.phase.split("-");var a=parseInt(r[0],10),b=parseInt(r[r.length-1],10);return ph>=a&&ph<=b});
+  var opt=function(a,v){return a.map(function(x){return '<option value="'+esc(x[0])+'"'+(String(x[0])===String(v)?" selected":"")+'>'+esc(x[1])+'</option>'}).join("")};
+  var GEN={"1":["حماية النسج وتخفيف الأعراض","تجنب ما يثير الألم، حركة لطيفة، إدارة التورم."],"2":["استعادة الحركة","مدى حركة بلا ألم حاد."],"3":["بناء القوة","متساوي القياس ثم متدرج."],"4":["تحكم عصبي عضلي","توازن وتحكم الحوض والركبة."],"5":["تدريب وظيفي","مهام يومية ثم جري وقفز بحسب التقييم."],"6":["تأهيل خاص بالرياضة","مهارات اللعبة بالتدرج."],"7":["العودة للرياضة","بقرار الفريق الطبي ومعايير موضوعية."]};
+  return '<h1>مصمم البرامج التعليمية للتأهيل</h1>'+DISC+'<div class="alert">هذه أداة تعليمية للدراسة تحت إشراف مختص. لا تعطي جرعات (عدد/تكرار) ولا مواعيد تعافٍ، ولا تصلح لتأهيل حالة فعلية دون تقييم.</div>'+
+   '<div class="card"><label>الإصابة</label><select id="bi">'+opt(INJURIES.map(function(i){return [i.id,i.ar]}),iid)+'</select><label>المرحلة</label><select id="bp">'+opt([1,2,3,4,5,6,7].map(function(x){return [x,"المرحلة "+x+": "+GEN[x][0]]}),ph)+'</select><label>المستوى الوظيفي</label><select id="bl">'+opt([["","—"],["بداية","بداية"],["متوسط","متوسط"],["متقدم","متقدم"]],lv)+'</select><label>النشاط الرياضي</label><select id="bs">'+opt([["كرة القدم","كرة القدم"],["رياضات أخرى","رياضات أخرى"]],sp)+'</select></div>'+
+   '<div class="card"><h3>المنطقة: '+esc(inj.region)+'</h3><h3>الهدف العام للمرحلة</h3><p>'+esc(GEN[ph][1])+'</p><h3>الخاص بهذه الإصابة</h3><p><b>'+esc(phr[1])+':</b> '+esc(phr[2])+'</p>'+
+   (ph===7?'<h3>متطلبات العودة</h3>'+list(inj.rts):'<h3>مؤشرات التقدم (عامة للإصابة)</h3>'+list(inj.prog))+
+   '<h3>أمثلة تمارين تُدرس في هذه المرحلة</h3>'+(ex.length?ex.map(function(e){return '<a class="pill g" href="#/exercise/'+e.id+'">'+esc(e.ar)+'</a>'}).join(""):'<div class="cap">لا تمارين مدرجة لهذه المرحلة في هذه الإصابة بعد.</div>')+
+   '<h3>أسباب عدم التقدم (عامة)</h3><ul><li>حمل أعلى من تحمل النسيج</li><li>ألم أو تورم متزايد</li><li>ضعف الالتزام أو عدم كفاية الراحة والنوم</li><li>تقييم أو تشخيص يحتاج مراجعة المختص</li></ul><h3>احتياطات السلامة</h3><ul><li>توقف عند ألم حاد أو تنميل أو ضعف مفاجئ وراجع الطبيب</li><li>لا تنتقل للمرحلة التالية دون تقييم</li></ul></div>'+refsHtml(inj.refs);
+};
+V.cases=function(){return '<h1>محاكي الحالات التعليمية</h1>'+DISC+CASES.map(function(c){return '<a class="card link" href="#/case/'+c.id+'"><b>'+esc(c.ar)+'</b><div class="en">'+esc(c.en)+'</div></a>'}).join("")};
+V.case=function(p,id){var c=byId(CASES,id);if(!c)return nf();seen("c:"+id);
+  return '<h1>'+esc(c.ar)+'</h1>'+DISC+'<div class="card">'+esc(c.intro)+'</div>'+c.steps.map(function(s,i){return '<div class="card"><b>'+(i+1)+'. '+esc(s.q)+'</b><textarea rows="2" placeholder="اكتب إجابتك ثم اكشف التفسير" data-ans="'+i+'"></textarea><button class="btn s" data-rev="'+i+'">اكشف التفسير</button><div class="rev" id="rv'+i+'" style="display:none;margin-top:6px">'+esc(s.a)+'</div></div>'}).join("")+'<div class="warn">حالة تعليمية افتراضية وليست توصية لتشخيص أو علاج لاعب فعلي. <a href="#/injury/'+c.inj+'">صفحة الإصابة</a></div>'+refsHtml(c.refs)};
+// RTS
+var RTS_ITEMS=["الأعراض","المدى الحركي","القوة","التوازن","الأداء الوظيفي","الثقة الحركية","التحمل","متطلبات الرياضة","الاستعداد النفسي","رأي الفريق الطبي"];
+V.rts=function(){
+  var st=S.rts;var cnt={ok:0,no:0,na:0};RTS_ITEMS.forEach(function(k){var v=st[k]||"na";cnt[v]=(cnt[v]||0)+1});
+  var rows=RTS_ITEMS.map(function(k,idx){var v=st[k]||"na";var name="r"+idx;
+    return '<div class="card"><b>'+k+'</b><div class="seg" style="margin-top:6px">'+[["ok","مؤشر متوفر ومحقق"],["no","متوفر وغير محقق"],["na","غير متوفر / لم يُقَس"]].map(function(o){return '<label><input type="radio" name="'+name+'" data-k="'+k+'" value="'+o[0]+'"'+(v===o[0]?" checked":"")+'><span>'+o[1]+'</span></label>'}).join("")+'</div></div>'}).join("");
+  var miss=RTS_ITEMS.filter(function(k){return (st[k]||"na")==="na"});var no=RTS_ITEMS.filter(function(k){return st[k]==="no"});
+  return '<h1>مركز العودة للرياضة</h1>'+DISC+'<div class="card"><h3>ثلاث مراحل</h3><ul><li><b>Return to Participation:</b> المشاركة بنشاط معدل.</li><li><b>Return to Sport:</b> العودة للرياضة نفسها.</li><li><b>Return to Performance:</b> العودة لمستوى الأداء السابق أو أعلى.</li></ul><a href="#/lesson/l_rts1">اقرأ الدرس</a></div>'+
+   '<h2>قائمة التقييم</h2>'+rows+'<div class="card"><h3>تقرير المؤشرات</h3><div class="row"><span class="pill g">محققة: '+cnt.ok+'</span><span class="pill y">غير محققة: '+(cnt.no||0)+'</span><span class="pill r">غير متوفرة: '+(cnt.na||0)+'</span></div>'+(no.length?'<p>غير محققة: '+no.join("، ")+'</p>':"")+(miss.length?'<p>مؤشرات مفقودة: '+miss.join("، ")+'</p>':"")+'<div class="alert"><b>هذا التقرير ليس موافقة طبية بالعودة للملاعب.</b> القرار للفريق الطبي.</div></div>'+refsHtml(["ardern16","grindem16"]);
+};
+// quiz
+var QS=null;
+V.quiz=function(p){
+  var m=p.get("m")||"";
+  if(!QS||QS.mod!==m||p.get("new")){var pool=QUIZ.filter(function(q){return !m||q.mod===m});QS={mod:m,i:0,score:0,pool:pool.slice().sort(function(){return Math.random()-.5}),ans:null}}
+  var chips='<div class="chips"><a class="pill '+(m?"":"on")+'" href="#/quiz?new=1">الكل</a>'+MODULES.filter(function(x){return QUIZ.some(function(q){return q.mod===x.id})}).map(function(x){return '<a class="pill '+(m===x.id?"on":"")+'" href="#/quiz?m='+x.id+'&new=1">'+esc(x.ar)+'</a>'}).join("")+'</div>';
+  if(!QS.pool.length)return '<h1>اختبارات المعرفة</h1>'+chips+'<div class="card">لا أسئلة لهذه الوحدة بعد.</div>';
+  if(QS.i>=QS.pool.length){S.quiz.push({t:Date.now(),m:m,s:QS.score,n:QS.pool.length});save();var sc=QS.score,n=QS.pool.length;QS=null;return '<h1>النتيجة</h1><div class="card"><h2>'+sc+' / '+n+'</h2><div class="bar"><i style="width:'+Math.round(sc/n*100)+'%"></i></div><a class="btn" href="#/quiz?new=1">اختبار جديد</a></div>'}
+  var q=QS.pool[QS.i];
+  return '<h1>اختبارات المعرفة</h1>'+chips+'<div class="cap">سؤال '+(QS.i+1)+' من '+QS.pool.length+' · النتيجة '+QS.score+'</div><div class="card"><b>'+esc(q.q)+'</b>'+q.o.map(function(o,i){return '<button class="opt" data-a="'+i+'">'+esc(o)+'</button>'}).join("")+'<div id="fb"></div></div>';
+};
+V.glossary=function(p){var q=(p.get("q")||"").toLowerCase();var l=GLOSSARY.filter(function(g){return !q||g.join(" ").toLowerCase().indexOf(q)>=0});
+  return '<h1>قاموس المصطلحات</h1><div class="cap">النطق العربي تقريبي ويحتاج مراجعة.</div><div class="card"><table>'+l.map(function(g){return '<tr><th class="en">'+esc(g[0])+'</th><td><b>'+esc(g[2])+'</b><div class="cap">النطق: '+esc(g[1])+'</div></td></tr>'}).join("")+'</table></div>'};
+V.refs=function(){return '<h1>المراجع العلمية</h1><div class="cap">كل مرجع تم التحقق من وجوده عبر Crossref بتاريخ 3 ديسمبر 2026. لا مراجع من السوشيال ميديا.</div>'+refsHtml(Object.keys(REFS)).replace('<h2>المراجع</h2>',"")};
+V.bookmarks=function(){var k=Object.keys(S.bm);var out=k.map(function(x){var t=x.split(":");var m={m:["muscle",MUSCLES],i:["injury",INJURIES],e:["exercise",EXERCISES],l:["lesson",LESSONS],j:["joint",JOINTS]}[t[0]];if(!m)return "";var o=byId(m[1],t[1]);return o?'<a class="card link" href="#/'+m[0]+'/'+t[1]+'"><b>'+esc(o.ar)+'</b></a>':""}).join("");return '<h1>المفضلة</h1>'+(out||'<div class="card">لا عناصر بعد.</div>')};
+V.progress=function(){
+  var rows=MODULES.map(function(m){var ls=LESSONS.filter(function(l){return l.mod===m.id});var d=ls.filter(function(l){return S.done[l.id]}).length;var pct=ls.length?Math.round(d/ls.length*100):0;return '<div class="card"><div class="row"><b>'+esc(m.ar)+'</b><span class="pill">'+d+'/'+ls.length+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'}).join("");
+  var q=S.quiz.slice(-5).reverse().map(function(x){return '<tr><td>'+new Date(x.t).toLocaleDateString("ar-EG")+'</td><td>'+x.s+' / '+x.n+'</td></tr>'}).join("");
+  var c=function(p){return Object.keys(S.seen).filter(function(k){return k.indexOf(p)===0}).length};
+  return '<h1>تقدمي</h1><div class="card"><table>'+row("عضلات تمت دراستها",c("m:")+" / "+MUSCLES.length)+row("إصابات تمت دراستها",c("i:")+" / "+INJURIES.length)+row("تمارين",c("e:")+" / "+EXERCISES.length)+'</table></div><h2>الوحدات</h2>'+rows+'<h2>آخر الاختبارات</h2><div class="card">'+(q?'<table>'+q+'</table>':'لا نتائج بعد.')+'</div><div class="cap">البيانات محفوظة على جهازك فقط.</div>';
+};
+function nf(){return '<h1>غير موجود</h1><a class="btn" href="#/home">الرئيسية</a>'}
+// search
+V.search=function(p){
+  var q=(p.get("q")||"").toLowerCase().trim();if(!q)return '<h1>بحث</h1>';
+  var hit=function(s){return s.toLowerCase().indexOf(q)>=0};var out="";
+  var add=function(t,arr){if(arr.length)out+='<h2>'+t+'</h2>'+arr.join("")};
+  var card=function(h,a,b){return '<a class="card link" href="'+h+'"><b>'+esc(a)+'</b> <span class="en">'+esc(b||"")+'</span></a>'};
+  add("عضلات",MUSCLES.filter(function(m){return hit(m.ar+" "+m.en+" "+m.pron+" "+m.fn)}).map(function(m){return card("#/muscle/"+m.id,m.ar,m.en)}));
+  add("إصابات",INJURIES.filter(function(m){return hit(m.ar+" "+m.en+" "+m.def)}).map(function(m){return card("#/injury/"+m.id,m.ar,m.en)}));
+  add("تمارين",EXERCISES.filter(function(m){return hit(m.ar+" "+m.en+" "+m.muscles)}).map(function(m){return card("#/exercise/"+m.id,m.ar,m.en)}));
+  add("اختبارات",TESTS.filter(function(m){return hit(m.ar+" "+m.en)}).map(function(m){return card("#/test/"+m.id,m.ar,m.en)}));
+  add("دروس",LESSONS.filter(function(m){return hit(m.ar+" "+m.en+" "+JSON.stringify(m.body))}).map(function(m){return card("#/lesson/"+m.id,m.ar,m.en)}));
+  add("مصطلحات",GLOSSARY.filter(function(g){return hit(g.join(" "))}).map(function(g){return '<div class="card"><b class="en">'+esc(g[0])+'</b> — '+esc(g[2])+'</div>'}));
+  return '<h1>نتائج البحث</h1>'+(out||'<div class="card">لا نتائج.</div>');
+};
+// ---------- router ----------
+function route(){
+  var h=location.hash||"#/home";var parts=h.slice(2).split("?");var seg=parts[0].split("/");var p=new URLSearchParams(parts[1]||"");
+  var name=seg[0]||"home";var fn=V[name]||nf;
+  app.innerHTML=typeof fn==="function"?fn(p,seg[1]):nf();
+  window.scrollTo(0,0);
+  [].forEach.call(document.querySelectorAll("#nav a"),function(a){var r=a.getAttribute("data-r");var on=(r===name)||(r==="anatomy"&&(name==="muscle"||name==="body"||name==="joints"||name==="joint"))||(r==="injuries"&&(name==="injury"))||(r==="academy"&&(name==="lesson"))||(r==="more"&&["cases","case","exercises","exercise","tests","test","builder","rts","quiz","glossary","refs","progress","bookmarks","about"].indexOf(name)>=0);a.classList.toggle("on",!!on)});
+  bind(name,seg[1],p);
+}
+function bind(name,id,p){
+  if(["muscle","injury","exercise","joint","lesson"].indexOf(name)>=0){bindCommon({muscle:"m:",injury:"i:",exercise:"e:",joint:"j:",lesson:"l:"}[name]+id)}
+  var a=$("#ack");if(a)a.onclick=function(){S.ack=true;save();route()};
+  var w=$("#wipe");if(w)w.onclick=function(){if(confirm("مسح كل بياناتك المحفوظة على هذا الجهاز؟")){localStorage.removeItem(KEY);S={done:{},bm:{},notes:{},quiz:[],rts:{},seen:{},last:null,ack:false};location.hash="#/home"}};
+  var d=$("#done");if(d)d.onclick=function(){if(S.done[id])delete S.done[id];else S.done[id]=1;save();route()};
+  if(name==="builder"){var go=function(){location.hash="#/builder?i="+$("#bi").value+"&p="+$("#bp").value+"&l="+encodeURIComponent($("#bl").value)+"&s="+encodeURIComponent($("#bs").value)};["bi","bp","bl","bs"].forEach(function(x){$("#"+x).onchange=go})}
+  if(name==="case"){[].forEach.call(app.querySelectorAll("[data-rev]"),function(b){b.onclick=function(){var r=$("#rv"+b.getAttribute("data-rev"));r.style.display=r.style.display==="none"?"block":"none"}})}
+  if(name==="test"){var t=$("#tres");if(t)t.oninput=function(){S.notes["tres:"+id]=t.value;save()}}
+  if(name==="rts"){[].forEach.call(app.querySelectorAll("input[data-k]"),function(r){r.onchange=function(){S.rts[r.getAttribute("data-k")]=r.value;save();var y=window.scrollY;route();window.scrollTo(0,y)}})}
+  if(name==="quiz"&&QS){[].forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){
+    var q=QS.pool[QS.i],a=parseInt(b.getAttribute("data-a"),10);
+    [].forEach.call(app.querySelectorAll(".opt"),function(x,i){x.disabled=true;if(i===q.a)x.classList.add("ok");else if(i===a)x.classList.add("bad")});
+    if(a===q.a)QS.score++;
+    var r=REFS[q.ref];$("#fb").innerHTML='<p>'+esc(q.e)+'</p>'+(r?'<div class="cap">المرجع: '+esc(r.a)+(r.y?" ("+r.y+")":"")+'</div>':"")+'<button class="btn g" id="nx">'+(QS.i+1>=QS.pool.length?"النتيجة":"التالي")+'</button>';
+    $("#nx").onclick=function(){QS.i++;route()}}})}
+}
+$("#sf").onsubmit=function(e){e.preventDefault();var q=$("#q").value.trim();if(q)location.hash="#/search?q="+encodeURIComponent(q)};
+window.addEventListener("hashchange",route);
+route();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}
+})();
+</script>
+</body>
+</html>
