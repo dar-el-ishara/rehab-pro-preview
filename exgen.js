@@ -19,7 +19,9 @@ const L=(a,b,c,w=5)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="
 function limb(root,end,len1,len2,bend,col,K){
   const k=K?cv(K):ik(root,end,len1,len2,bend); return L(root,k,col)+L(k,end,col);
 }
-function fig(o){
+let LAST=null,REC=[];const MARK='<!--FIG-->';const STEPS={};
+function fig(o){LAST=o;return MARK;}
+function figBody(o){
   const P=cv(o.P),S=cv(o.S); let s='';
   const toe=(A,T,dir)=>{ if(T)return L(A,cv(T),OR+'',4); return L(A,add(A,mul(dir||[1,0],10)),OR,4)};
   // far limbs
@@ -42,9 +44,13 @@ const hold=`<g transform="translate(212,22)"><circle r="12" fill="none" stroke="
 const dash=(x1,h1,x2,h2)=>{const a=cv([x1,h1]),b=cv([x2,h2]);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"/>`};
 const ball=(x,h,r=7)=>{const c=cv([x,h]);return `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="${PROP}" stroke="${RED}" stroke-width="2.5"/>`};
 const check=(x,h)=>{const c=cv([x,h]);return `<polyline points="${c[0]-6},${c[1]} ${c[0]-2},${c[1]+5} ${c[0]+7},${c[1]-6}" fill="none" stroke="${OR}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`};
-function wrap(n,inner){return `<svg viewBox="0 0 ${W} ${HH}" width="100%" role="img" aria-label="رسم توضيحي للخطوة ${AR[n]}"><rect width="${W}" height="${HH}" rx="10" fill="${BG}" stroke="#4a1f1f"/><g transform="translate(120 140) scale(.82) translate(-120 -140)">${inner}</g><g><circle cx="20" cy="20" r="13" fill="${RED}"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1a0f14" font-family="sans-serif">${AR[n]}</text></g></svg>`}
+function compose(n,inner){return `<svg viewBox="0 0 ${W} ${HH}" width="100%" role="img" aria-label="رسم توضيحي للخطوة ${AR[n]}"><rect width="${W}" height="${HH}" rx="10" fill="${BG}" stroke="#4a1f1f"/><g transform="translate(120 140) scale(.82) translate(-120 -140)">${inner}</g><g><circle cx="20" cy="20" r="13" fill="${RED}"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1a0f14" font-family="sans-serif">${AR[n]}</text></g></svg>`}
+function palFig(o){const hx=o.hx,hy=o.hy;return `<line x1="98" y1="104" x2="${hx}" y2="${hy}" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><line x1="142" y1="104" x2="${hx}" y2="${hy}" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${RED}"/><line x1="${hx}" y1="${hy}" x2="214" y2="96" stroke="${PS}" stroke-width="3"/>`}
+function berFig(o){const tx=o.tx,ty=o.ty;return `<line x1="142" y1="104" x2="146" y2="84" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><line x1="146" y1="84" x2="${tx}" y2="${ty}" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><circle cx="${tx}" cy="${ty}" r="5" fill="${RED}"/><line x1="${tx}" y1="${ty}" x2="26" y2="84" stroke="${PS}" stroke-width="2" stroke-dasharray="2 4"/>`}
+function realFig(o){if(o.top==='pal')return palFig(o);if(o.top==='ber')return berFig(o);return figBody(o)}
+function wrap(n,inner){REC.push({n:n,pose:LAST,inner:inner});return compose(n,inner.split(MARK).join(realFig(LAST)))}
 const STAND={P:[120,64],S:[120,106],A:[120,0],A2:[120,0],H:[120,66]};
-const E={};
+const E=new Proxy({},{set(t,k,v){t[k]=v;STEPS[k]=REC;REC=[];return true}});
 // ---------- quadset
 const qs={P:[150,8],S:[108,8],H:[148,5],A:[214,8],A2:[214,7],kb:'u',d:[0,1],d2:[0,1]};
 E.quadset=[
@@ -137,17 +143,32 @@ E.sldeadlift=[
 E.nordic=[
  wrap(1,ground+rect(40,0,50,6,3)+rect(56,6,6,6,1)+fig({P:[118,32],S:[142,64],K:[100,5],A:[66,5],kb:'f',H:[174,40],eb:'d'})+arr(150,100,150,70)),
  wrap(2,ground+rect(40,0,50,6,3)+fig({P:[130,22],S:[170,32],K:[100,5],A:[66,5],kb:'f',H:[190,5],E:[188,22]})+arr(120,70,150,50))];
-// ---------- top-down: pallof, bandER, wallslide uses side view
-const top=(inner)=>`<rect width="${W}" height="${HH}" rx="10" fill="${BG}" stroke="#4a1f1f"/>${inner}`;
+// ---------- top-down views (pallof, bandER)
 const body=`<ellipse cx="120" cy="112" rx="10" ry="6" fill="${PROP}" stroke="${OR}" stroke-width="2"/><line x1="98" y1="104" x2="142" y2="104" stroke="${OR}" stroke-width="7" stroke-linecap="round"/><circle cx="120" cy="104" r="9" fill="${BG}" stroke="${OR}" stroke-width="3"/><ellipse cx="108" cy="132" rx="6" ry="9" fill="${PROP}" stroke="${OR}" stroke-width="2"/><ellipse cx="132" cy="132" rx="6" ry="9" fill="${PROP}" stroke="${OR}" stroke-width="2"/>`;
-function badge(n){return `<g><circle cx="20" cy="20" r="13" fill="${RED}"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1a0f14" font-family="sans-serif">${AR[n]}</text></g>`}
 const anch=`<rect x="214" y="82" width="12" height="30" rx="3" fill="${PROP}" stroke="${PS}" stroke-width="2"/>`;
-E.pallof=[
- `<svg viewBox="0 0 ${W} ${HH}" width="100%" role="img" aria-label="رسم من الأعلى للخطوة ١">${top(body+anch+`<line x1="98" y1="104" x2="120" y2="48" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><line x1="142" y1="104" x2="120" y2="48" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="48" r="5" fill="${RED}"/><line x1="120" y1="48" x2="214" y2="96" stroke="${PS}" stroke-width="3"/>`+arr2(120,80,120,58))}${badge(1)}</svg>`,
- `<svg viewBox="0 0 ${W} ${HH}" width="100%" role="img" aria-label="رسم من الأعلى للخطوة ٢">${top(body+anch+`<line x1="98" y1="104" x2="114" y2="86" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><line x1="142" y1="104" x2="126" y2="86" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="86" r="5" fill="${RED}"/><line x1="120" y1="86" x2="214" y2="96" stroke="${PS}" stroke-width="3"/>`+arr2(120,56,120,78))}${badge(2)}</svg>`];
-function arr2(x1,y1,x2,y2){const ang=Math.atan2(y2-y1,x2-x1);const p=(r)=>[x2-9*Math.cos(ang+r),y2-9*Math.sin(ang+r)];const a=p(.5),b=p(-.5);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${RED}" stroke-width="3" stroke-linecap="round"/><polygon points="${x2},${y2} ${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}" fill="${RED}"/>`}
 const anchL=`<rect x="14" y="70" width="12" height="30" rx="3" fill="${PROP}" stroke="${PS}" stroke-width="2"/>`;
-E.bandER=[`<svg viewBox="0 0 ${W} ${HH}" width="100%" role="img" aria-label="رسم من الأعلى للخطوة ١">${top(body+anchL+`<line x1="142" y1="104" x2="146" y2="84" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><line x1="146" y1="84" x2="120" y2="84" stroke="${FAR}" stroke-width="4" stroke-dasharray="4 3"/><line x1="146" y1="84" x2="184" y2="74" stroke="${OR}" stroke-width="5" stroke-linecap="round"/><circle cx="184" cy="74" r="5" fill="${RED}"/><line x1="120" y1="84" x2="26" y2="84" stroke="${PS}" stroke-width="2" stroke-dasharray="2 4"/>`+arr2(150,60,176,64))}${badge(1)}</svg>`];
+E.pallof=[wrap(1,body+anch+fig({top:'pal',hx:120,hy:48})+arr(120,60,120,82)),wrap(2,body+anch+fig({top:'pal',hx:120,hy:86})+arr(120,84,120,62))];
+E.bandER=[wrap(1,body+anchL+fig({top:'ber',tx:184,ty:74})+arr(150,76,176,66))];
 E.wallslide=[wrap(1,ground+`<line x1="176" y1="${G}" x2="176" y2="6" stroke="${PS}" stroke-width="4"/>`+fig({P:[150,64],S:[152,106],A:[150,0],H:[174,128],E:[174,106],kb:'f',H2:[174,124],E2:[174,104]})+arr(190,60,190,120))];
-window.EXIMG=E;
+
+// ---------- keyframes for animation (id -> [[stepIndex, pose], ...]); default is one keyframe per step
+const X={};
+const bp=(id,i)=>STEPS[id][i].pose, ov=(p,o)=>Object.assign({},p,o);
+{const b=bp('eccheel',0);X.eccheel=[[0,b],[0,ov(b,{P:[100,92],S:[100,134],A:[100,36],A2:[96,34]})],[0,b]];}
+{const b=bp('copenhagen',0);X.copenhagen=[[0,ov(b,{P:[120,26],S:[66,30],A:[176,14]})],[0,b],[0,ov(b,{P:[120,26],S:[66,30],A:[176,14]})]];}
+{const b=bp('sidebridge',0);X.sidebridge=[[0,ov(b,{P:[126,6],S:[80,34]})],[0,b],[0,ov(b,{P:[126,6],S:[80,34]})]];}
+{const b=bp('wallslide',0);X.wallslide=[[0,ov(b,{H:[174,84],E:[170,92],H2:[174,80],E2:[170,88]})],[0,b],[0,ov(b,{H:[174,84],E:[170,92],H2:[174,80],E2:[170,88]})]];}
+{const b=bp('bandER',0);X.bandER=[[0,ov(b,{tx:146,ty:56})],[0,b],[0,ov(b,{tx:146,ty:56})]];}
+{const b=bp('ankleabc',0);const a=(x,h)=>ov(b,{A:[x,h],T:[x+8,h+8]});X.ankleabc=[[0,a(176,50)],[0,a(184,42)],[0,a(176,36)],[0,a(168,44)],[0,a(176,50)]];}
+const S0=(id,i)=>STEPS[id][i].pose;
+const START={quadset:()=>S0('quadset',2),bridge:()=>S0('bridge',2),stepdown:()=>S0('stepdown',2),
+ slbalance:()=>ov(S0('slbalance',0),{A2:[112,0]}),landing:()=>ov(S0('landing',1),{P:[104,62],S:[108,104],A:[112,0],A2:[124,0],H:[128,64]}),
+ hopstab:()=>S0('hopstab',2),calfraise:()=>S0('calfraise',1),adsqueeze:()=>S0('adsqueeze',2),
+ deadbug:()=>ov(S0('deadbug',0),{H:[108,52],E:[108,30],A2:[182,40],K2:[150,40],T2:[190,40]}),
+ pallof:()=>S0('pallof',1),nordic:()=>ov(S0('nordic',0),{P:[100,36],S:[100,78],H:[104,40],E:[104,58]}),
+ hipflexor:()=>ov(S0('hipflexor',0),{P:[104,34],S:[104,76]}),
+ birddog:()=>ov(S0('birddog',0),{H:[134,4],E:[132,24],A2:[56,4],K2:[84,4]}),
+ isomknee:()=>S0('isomknee',1),sldeadlift:()=>S0('sldeadlift',1),bandeversion:()=>S0('bandeversion',1)};
+for(const k in STEPS){ if(!X[k]){ X[k]=STEPS[k].map((r,i)=>[i,r.pose]); if(START[k])X[k].unshift([-1,START[k]()]); } }
+window.EXIMG=E;window.EXSTEPS=STEPS;window.EXKEYS=X;window.EXFRAME=function(id,step,pose){var r=STEPS[id][step];return compose(r.n,r.inner.split(MARK).join(realFig(pose)))};
 })();
