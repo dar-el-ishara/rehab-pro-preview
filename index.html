@@ -883,9 +883,26 @@ V.exercises=function(p){
 V.exercise=function(p,id){var e=byId(EXERCISES,id);if(!e)return nf();seen("e:"+id);S.last={h:"#/exercise/"+id,t:e.ar};save();
   var src=e.src==="general"?'<div class="warn">المصدر: وصف تعليمي عام كتبه المطوّر؛ <b>يحتاج مراجعة</b>، ولم يُنسب لدراسة محددة.</div>':refsHtml([e.src]);
   return '<h1>'+esc(e.ar)+'</h1><div class="en">'+esc(e.en)+'</div>'+DISC+'<div class="alert">الرسومات مرسومة داخل التطبيق كشكل تخطيطي لكل خطوة، وليست تصوير مختص. لا يوجد فيديو لهذا التمرين لأنه لم يُتحقق من فيديو مطابق. لا تنفذ تمرينًا تأهيليًا لإصابة دون إشراف مختص.</div>'+
-   '<div class="card"><table>'+row("النوع",esc(e.type))+row("المستوى",esc(e.level))+row("العضلات المستهدفة",esc(e.muscles))+row("الهدف الوظيفي",esc(e.goal))+row("وضع البداية",esc(e.start))+row("طريقة التنفس",esc(e.breath))+row("الأدوات",esc(e.equip))+row("المرحلة التي قد يُستخدم فيها",esc(e.phase))+'</table></div>'+
+   (window.EXKEYS&&EXKEYS[id]?'<h2>الحركة خطوة بخطوة</h2><div class="card" id="exa"><div id="exv"></div><div class="cap" id="exc" style="font-size:14px;color:var(--tx);margin-top:6px"></div><div class="row"><button class="btn s" id="exp" type="button">إيقاف مؤقت</button></div></div>':'')+'<div class="card"><table>'+row("النوع",esc(e.type))+row("المستوى",esc(e.level))+row("العضلات المستهدفة",esc(e.muscles))+row("الهدف الوظيفي",esc(e.goal))+row("وضع البداية",esc(e.start))+row("طريقة التنفس",esc(e.breath))+row("الأدوات",esc(e.equip))+row("المرحلة التي قد يُستخدم فيها",esc(e.phase))+'</table></div>'+
    '<h2>خطوات التنفيذ</h2>'+e.steps.map(function(s,i){var im=(window.EXIMG&&EXIMG[id]&&EXIMG[id][i])||"";return '<div class="card">'+im+'<p><b>'+(i+1)+'.</b> '+esc(s)+'</p></div>'}).join("")+'<h2>الأخطاء الشائعة</h2>'+list(e.errors)+'<h2>التعديلات</h2>'+list(e.mods)+'<div class="alert"><b>احتياطات السلامة:</b> '+esc(e.caution)+'</div><h2>مصدر المعلومة</h2>'+src+'<div class="row">'+bmBtn("e:"+id)+'</div>';
 };
+
+// exercise animation player: interpolates between keyframe poses (no network)
+function exAnim(id){var box=document.getElementById("exv");if(!box||!window.EXKEYS||!EXKEYS[id])return;var K=EXKEYS[id],E0=byId(EXERCISES,id);
+  var cap=document.getElementById("exc"),btn=document.getElementById("exp");
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function mix(a,b,t){var o={},k;for(k in a)o[k]=a[k];for(k in b){var x=a[k],y=b[k];if(x==null){o[k]=y}else if(typeof y==="number"&&typeof x==="number"){o[k]=x+(y-x)*t}else if(Object.prototype.toString.call(y)==="[object Array]"&&typeof y[0]==="number"&&x&&typeof x[0]==="number"){o[k]=[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t]}else{o[k]=t>.5?y:x}}return o}
+  var MOVE=1400,HOLD=900,n=K.length,total=HOLD+(n)*(MOVE+HOLD),playing=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),t0=null,off=0,last=-1,lastStep=-1;
+  function frame(el){var T=el%total,i,pose,step;
+    if(T<HOLD){pose=K[0][1];step=K[0][0]}
+    else{T-=HOLD;i=Math.floor(T/(MOVE+HOLD));var r=T-i*(MOVE+HOLD),from=K[i][1],to=K[(i+1)%n][1];step=K[(i+1)%n][0];
+      if(i===n-1&&n>1){step=K[0][0]}
+      if(r<MOVE){pose=mix(from,to,ease(r/MOVE))}else{pose=to}}
+    if(Math.abs(el-last)>=0 ){box.innerHTML=EXFRAME(id,Math.max(0,step),pose);last=el}
+    if(step!==lastStep){lastStep=step;cap.textContent=step<0?"وضع البداية":(step+1)+". "+E0.steps[step]}}
+  function loop(ts){if(!document.body.contains(box))return;if(playing){if(t0===null)t0=ts-off;off=ts-t0;frame(off)}requestAnimationFrame(loop)}
+  window.__exFrame=frame;frame(0);btn.onclick=function(){playing=!playing;btn.textContent=playing?"إيقاف مؤقت":"تشغيل";if(playing)t0=null};
+  if(!playing)btn.textContent="تشغيل";requestAnimationFrame(loop)}
 // tests
 V.tests=function(){return '<h1>مركز الاختبارات الوظيفية</h1>'+TESTS.map(function(t){return '<a class="card link" href="#/test/'+t.id+'"><b>'+esc(t.ar)+'</b><div class="en">'+esc(t.en)+'</div></a>'}).join("")+'<div class="warn">لا تُحدَّد درجات نجاح موحدة لكل الأعمار والرياضات والإصابات.</div>'};
 V.test=function(p,id){var t=byId(TESTS,id);if(!t)return nf();seen("t:"+id);S.last={h:"#/test/"+id,t:t.ar};save();
@@ -990,6 +1007,7 @@ function bind(name,id,p){
   var d=$("#done");if(d)d.onclick=function(){if(S.done[id])delete S.done[id];else S.done[id]=1;save();route()};
   if(name==="builder"){var go=function(){location.hash="#/builder?i="+$("#bi").value+"&p="+$("#bp").value+"&l="+encodeURIComponent($("#bl").value)+"&s="+encodeURIComponent($("#bs").value)};["bi","bp","bl","bs"].forEach(function(x){$("#"+x).onchange=go})}
   if(name==="case"){[].forEach.call(app.querySelectorAll("[data-rev]"),function(b){b.onclick=function(){var r=$("#rv"+b.getAttribute("data-rev"));r.style.display=r.style.display==="none"?"block":"none"}})}
+  if(name==="exercise")exAnim(id);
   if(name==="test"){var t=$("#tres");if(t)t.oninput=function(){S.notes["tres:"+id]=t.value;save()}}
   if(name==="rts"){[].forEach.call(app.querySelectorAll("input[data-k]"),function(r){r.onchange=function(){S.rts[r.getAttribute("data-k")]=r.value;save();var y=window.scrollY;route();window.scrollTo(0,y)}})}
   if(name==="quiz"&&QS){[].forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){
