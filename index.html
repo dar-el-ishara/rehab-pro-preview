@@ -749,6 +749,7 @@ var NEW=[
 NEW.forEach(function(n){var i=LESSONS.findIndex(function(l){return l.id===n.id});if(i>=0)LESSONS.splice(i,1,n);else LESSONS.push(n)});
 })();
 </script>
+<script src="exgen.js"></script>
 <script>(function(){
 "use strict";
 var $=function(s){return document.querySelector(s)};
@@ -881,9 +882,9 @@ V.exercises=function(p){
 };
 V.exercise=function(p,id){var e=byId(EXERCISES,id);if(!e)return nf();seen("e:"+id);S.last={h:"#/exercise/"+id,t:e.ar};save();
   var src=e.src==="general"?'<div class="warn">المصدر: وصف تعليمي عام كتبه المطوّر؛ <b>يحتاج مراجعة</b>، ولم يُنسب لدراسة محددة.</div>':refsHtml([e.src]);
-  return '<h1>'+esc(e.ar)+'</h1><div class="en">'+esc(e.en)+'</div>'+DISC+'<div class="alert">لا توجد صورة أو فيديو توضيحي لهذا التمرين بعد. لا تنفذ تمرينًا تأهيليًا لإصابة دون إشراف مختص.</div>'+
+  return '<h1>'+esc(e.ar)+'</h1><div class="en">'+esc(e.en)+'</div>'+DISC+'<div class="alert">الرسومات مرسومة داخل التطبيق كشكل تخطيطي لكل خطوة، وليست تصوير مختص. لا يوجد فيديو لهذا التمرين لأنه لم يُتحقق من فيديو مطابق. لا تنفذ تمرينًا تأهيليًا لإصابة دون إشراف مختص.</div>'+
    '<div class="card"><table>'+row("النوع",esc(e.type))+row("المستوى",esc(e.level))+row("العضلات المستهدفة",esc(e.muscles))+row("الهدف الوظيفي",esc(e.goal))+row("وضع البداية",esc(e.start))+row("طريقة التنفس",esc(e.breath))+row("الأدوات",esc(e.equip))+row("المرحلة التي قد يُستخدم فيها",esc(e.phase))+'</table></div>'+
-   '<h2>خطوات التنفيذ</h2><ol>'+e.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol><h2>الأخطاء الشائعة</h2>'+list(e.errors)+'<h2>التعديلات</h2>'+list(e.mods)+'<div class="alert"><b>احتياطات السلامة:</b> '+esc(e.caution)+'</div><h2>مصدر المعلومة</h2>'+src+'<div class="row">'+bmBtn("e:"+id)+'</div>';
+   '<h2>خطوات التنفيذ</h2>'+e.steps.map(function(s,i){var im=(window.EXIMG&&EXIMG[id]&&EXIMG[id][i])||"";return '<div class="card">'+im+'<p><b>'+(i+1)+'.</b> '+esc(s)+'</p></div>'}).join("")+'<h2>الأخطاء الشائعة</h2>'+list(e.errors)+'<h2>التعديلات</h2>'+list(e.mods)+'<div class="alert"><b>احتياطات السلامة:</b> '+esc(e.caution)+'</div><h2>مصدر المعلومة</h2>'+src+'<div class="row">'+bmBtn("e:"+id)+'</div>';
 };
 // tests
 V.tests=function(){return '<h1>مركز الاختبارات الوظيفية</h1>'+TESTS.map(function(t){return '<a class="card link" href="#/test/'+t.id+'"><b>'+esc(t.ar)+'</b><div class="en">'+esc(t.en)+'</div></a>'}).join("")+'<div class="warn">لا تُحدَّد درجات نجاح موحدة لكل الأعمار والرياضات والإصابات.</div>'};
@@ -1005,4 +1006,4 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigato
 })();
 </script>
 </body>
-</html>
+  </html>
