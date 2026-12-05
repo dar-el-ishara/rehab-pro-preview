@@ -50,6 +50,9 @@ select,textarea{width:100%;padding:9px;border-radius:10px;border:1px solid var(-
 .seg{display:flex;gap:6px}.seg label{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:8px;font-size:12px;cursor:pointer;background:var(--card2)}
 .seg input{display:none}.seg input:checked+span{color:var(--green);font-weight:700}
 footer.disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
+
+.ans{background:#12202e;border:1px solid #2b4a63;border-radius:10px;padding:10px;font-size:16px;line-height:1.9}
+.card.qac{margin:8px 0}
 </style>
 </head>
 <body>
@@ -66,6 +69,8 @@ footer.disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
   <a href="#/more" data-r="more">المزيد</a>
 </nav>
 <a id="sos" href="#/lesson/l_fa1">إسعاف طارئ</a>
+
+
 
 
 
@@ -257,7 +262,6 @@ window.EXIMG=E;window.EXSTEPS=STEPS;window.EXKEYS=X;window.EXFRAME=function(id,s
 </script>
 <script src="d1.js"></script>
 <script src="d2.js"></script>
-<script src="d3.js"></script>
 <script>(function(){
 "use strict";
 var $=function(s){return document.querySelector(s)};
@@ -432,6 +436,7 @@ V.lesson=function(p,id){var l=byId(LESSONS,id);if(!l)return nf();seen("l:"+id);S
     if(t==="err")return '<div class="warn"><b>خطأ شائع:</b> '+esc(b[1])+'</div>';
     if(t==="def")return '<div class="card"><b>'+esc(b[1])+'</b>: '+esc(b[2])+'</div>';
     if(t==="svg")return '<div class="card">'+b[1]+'<div class="cap">'+esc(b[2]||"")+'</div></div>';
+    if(t==="qa")return b.slice(1).map(function(pr,ix){var uid=id+"_"+ix;return '<div class="card qac"><b>'+(ix+1)+'. '+esc(pr[0])+'</b><div style="margin-top:6px"><button class="btn s" type="button" data-qa="'+uid+'">أظهر الإجابة</button></div><div class="ans" id="qa_'+uid+'" style="display:none;margin-top:8px">'+esc(pr[1])+'</div></div>'}).join("");
     return '<p>'+esc(b[1])+'</p>'}).join("");
   return '<h1>'+esc(l.ar)+'</h1>'+(l.emergency?'<div class="alert"><b>في الطوارئ:</b> اطلب الإسعاف فورًا. هذه الصفحة تعليمية وليست بديلًا عن التدريب على الإسعافات الأولية.</div>':DISC)+(l.status==="outline"?'<div class="warn">درس مختصر قيد التوسيع.</div>':REVIEW)+body+refsHtml(l.refs)+
    '<div class="row"><button class="btn g" id="done">'+(S.done[id]?'✓ تم (إلغاء)':'تعليم كمكتمل')+'</button>'+bmBtn("l:"+id)+'</div>'+noteBox("l:"+id);
@@ -515,6 +520,7 @@ function bind(name,id,p){
   var d=$("#done");if(d)d.onclick=function(){if(S.done[id])delete S.done[id];else S.done[id]=1;save();route()};
   if(name==="builder"){var go=function(){location.hash="#/builder?i="+$("#bi").value+"&p="+$("#bp").value+"&l="+encodeURIComponent($("#bl").value)+"&s="+encodeURIComponent($("#bs").value)};["bi","bp","bl","bs"].forEach(function(x){$("#"+x).onchange=go})}
   if(name==="case"){[].forEach.call(app.querySelectorAll("[data-rev]"),function(b){b.onclick=function(){var r=$("#rv"+b.getAttribute("data-rev"));r.style.display=r.style.display==="none"?"block":"none"}})}
+  if(name==="lesson"){[].forEach.call(app.querySelectorAll("[data-qa]"),function(b){b.onclick=function(){var r=$("#qa_"+b.getAttribute("data-qa"));if(!r)return;var on=r.style.display==="none";r.style.display=on?"block":"none";b.textContent=on?"إخفاء الإجابة":"أظهر الإجابة"}})}
   if(name==="exercise")exAnim(id);
   if(name==="test"){var t=$("#tres");if(t)t.oninput=function(){S.notes["tres:"+id]=t.value;save()}}
   if(name==="rts"){[].forEach.call(app.querySelectorAll("input[data-k]"),function(r){r.onchange=function(){S.rts[r.getAttribute("data-k")]=r.value;save();var y=window.scrollY;route();window.scrollTo(0,y)}})}
