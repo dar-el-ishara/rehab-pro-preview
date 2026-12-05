@@ -1,4 +1,4 @@
-// v1.9: upgraded lessons, part 1 (12 lessons, loaded after d3.js).
+// v2.0: upgraded lessons, part 1 (12 lessons, loaded after d3.js).
 window.LESSONS=window.LESSONS||[];
 var NEW=[
 {id:"l_asm1",mod:"asm",ar:"التقييم: الذاتي والموضوعي",en:"Subjective and objective assessment",status:"ready",refs:["ioc12k","ioc12b"],
@@ -383,5 +383,3 @@ var NEW=[
 
 ];
 NEW.forEach(function(n){var i=window.LESSONS.findIndex(function(l){return l.id===n.id});if(i>=0)window.LESSONS.splice(i,1,n);else window.LESSONS.push(n)});
-// corrected chapter numbers (checked against the book's table of contents, 2026-12-05)
-if(window.REFS){REFS.ioc12k.t="The IOC Manual of Sports Injuries, Chapter 11: Knee \u2014 Acute Knee Injuries";REFS.ioc11t.t="The IOC Manual of Sports Injuries, Chapter 10: Thigh \u2014 Muscle Injuries";REFS.ioc10p.t="The IOC Manual of Sports Injuries, Chapter 9: Pelvis, Groin and Hip Injuries";}
