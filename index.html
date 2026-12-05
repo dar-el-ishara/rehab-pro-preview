@@ -76,6 +76,9 @@ footer.disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
 
 
 
+
+
+
 <script>(function(){
 // Generates numbered step illustrations (stick figures) for exercises. Coordinates: x, h (height above ground). Colors: dark/red/orange only.
 const G=140, W=240, HH=150;
@@ -315,8 +318,8 @@ V.muscle=function(p,id){
   var inj=m.inj.map(function(i){var x=byId(INJURIES,i);return x?'<a class="pill r" href="#/injury/'+i+'">'+esc(x.ar)+'</a>':""}).join("");
   var ex=EXERCISES.filter(function(e){return INJURIES.some(function(j){return m.inj.indexOf(j.id)>=0&&j.ex.indexOf(e.id)>=0})}).slice(0,6).map(function(e){return '<a class="pill g" href="#/exercise/'+e.id+'">'+esc(e.ar)+'</a>'}).join("");
   var img=(m.img&&m.img.src)?'<img class="thumb" loading="lazy" src="'+esc(m.img.src)+'" alt="'+esc(m.en)+'"><div class="cap">الصورة: <a href="'+esc(m.img.page)+'" target="_blank" rel="noopener">Wikimedia Commons</a> · '+esc(m.img.lic)+' · '+esc(m.img.by)+'</div>':'<div class="cap">الصور المرخصة متاحة في تطبيق الأندرويد؛ هذه نسخة المعاينة بدون صور.</div>';
-  return '<h1>'+esc(m.ar)+'</h1><div class="cap">النطق بالعربية: '+esc(m.pron)+' (تحتاج مراجعة)</div>'+img+
-   '<div class="card"><table>'+row("الوظيفة (ملخص عربي)",esc(m.fn))+row("المنشأ",'<span class="en">'+esc(m.origin)+'</span>')+row("الارتكاز",'<span class="en">'+esc(m.insertion)+'</span>')+row("الحركة",'<span class="en">'+esc(m.action)+'</span>')+row("التعصيب",'<span class="en">'+esc(m.nerve)+'</span>')+row("التروية الدموية",'<span class="en">'+esc(m.artery)+'</span>')+row("العضلات المضادة",'<span class="en">'+esc(m.antag)+'</span>')+'</table></div>'+
+  return '<h1>'+esc(m.ar)+'</h1>'+(m.latin?'<div class="cap">الاسم اللاتيني: <span class="en">'+esc(m.latin)+'</span></div>':'')+'<div class="cap">النطق بالعربية: '+esc(m.pron)+' (تحتاج مراجعة)</div>'+img+
+   '<div class="card"><table>'+row("الوظيفة (ملخص عربي)",esc(m.fn))+row("المنشأ",esc(m.origin))+row("الارتكاز",esc(m.insertion))+row("الحركة",esc(m.action))+row("التعصيب",esc(m.nerve))+row("التروية الدموية",esc(m.artery))+row("العضلات المضادة",esc(m.antag))+'</table></div>'+
    (inj?'<h2>الإصابات المرتبطة</h2><div>'+inj+'</div>':"")+(ex?'<h2>تمارين مرتبطة</h2><div>'+ex+'</div>':"")+
    '<div class="warn">مصدر البيانات التشريحية: <a href="'+esc(m.wp)+'" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA). تحتاج مطابقة بكتاب تشريح. المعلومات المذكورة بالإنجليزية هي كما وردت في المصدر.</div>'+
    '<div class="row">'+bmBtn("m:"+id)+'</div>'+noteBox("m:"+id);
