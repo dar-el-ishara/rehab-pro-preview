@@ -53,6 +53,8 @@ footer.disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
 
 .ans{background:#12202e;border:1px solid #2b4a63;border-radius:10px;padding:10px;font-size:16px;line-height:1.9}
 .card.qac{margin:8px 0}
+
+sup.cite{font-size:.72em;line-height:0;margin:0 1px}sup.cite a{color:#8a4b12;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
@@ -287,6 +289,15 @@ function refsHtml(ids){
   return '<h2>المراجع</h2>'+ids.map(function(id){var r=REFS[id];if(!r)return "";var l=refLink(id);
     return '<div class="card"><b>'+esc(r.a)+(r.y?" ("+r.y+")":"")+'</b><div class="en">'+esc(r.t)+'</div><div class="cap">'+esc(r.j)+' · نوع الدليل: '+esc(r.type)+'</div><div class="cap">حدود الاستنتاج: '+esc(r.limit)+'</div>'+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">فتح المصدر</a>':'')+'</div>'}).join("");
 }
+function citeMark(html,refs){
+  if(!html||html.indexOf("[[r:")<0)return html;
+  return html.replace(/\[\[r:([a-z0-9_]+)\]\]/g,function(_,k){
+    var r=REFS[k];if(!r)return "";
+    var n=refs?refs.indexOf(k):-1;var lab=n>=0?String(n+1):"\u2022";
+    var l=refLink(k);var t=esc(r.a+(r.y?" ("+r.y+")":""));
+    return '<sup class="cite">'+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener" title="'+t+'">['+lab+']</a>':'['+lab+']')+'</sup>';
+  });
+}
 function bmBtn(k){var on=S.bm[k];return '<button class="btn s" data-bm="'+esc(k)+'">'+(on?"★ في المفضلة":"☆ أضف للمفضلة")+'</button>'}
 function noteBox(k){return '<h2>ملاحظاتي</h2><textarea id="note" rows="3" placeholder="ملاحظات خاصة تُحفظ على جهازك فقط">'+esc(S.notes[k]||"")+'</textarea>'}
 function bindCommon(k){
@@ -432,16 +443,16 @@ V.academy=function(){
     return '<h2>'+m.n+'. '+esc(m.ar)+' </h2><div class="bar"><i style="width:'+(ls.length?Math.round(d/ls.length*100):0)+'%"></i></div>'+body}).join("");
 };
 V.lesson=function(p,id){var l=byId(LESSONS,id);if(!l)return nf();seen("l:"+id);S.last={h:"#/lesson/"+id,t:l.ar};save();
-  var body=l.body.map(function(b){var t=b[0];
+  var body=l.body.map(function(b){var t=b[0];var C=function(x){return citeMark(esc(x),l.refs)};
     if(t==="h")return '<h2>'+esc(b[1])+'</h2>';
-    if(t==="ul")return '<ul>'+b.slice(1).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
-    if(t==="ol")return '<ol>'+b.slice(1).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>';
-    if(t==="ex")return '<div class="card"><b>مثال:</b> '+esc(b[1])+'</div>';
-    if(t==="err")return '<div class="warn"><b>خطأ شائع:</b> '+esc(b[1])+'</div>';
-    if(t==="def")return '<div class="card"><b>'+esc(b[1])+'</b>: '+esc(b[2])+'</div>';
+    if(t==="ul")return '<ul>'+b.slice(1).map(function(x){return '<li>'+C(x)+'</li>'}).join("")+'</ul>';
+    if(t==="ol")return '<ol>'+b.slice(1).map(function(x){return '<li>'+C(x)+'</li>'}).join("")+'</ol>';
+    if(t==="ex")return '<div class="card"><b>مثال:</b> '+C(b[1])+'</div>';
+    if(t==="err")return '<div class="warn"><b>خطأ شائع:</b> '+C(b[1])+'</div>';
+    if(t==="def")return '<div class="card"><b>'+esc(b[1])+'</b>: '+C(b[2])+'</div>';
     if(t==="svg")return '<div class="card">'+b[1]+'<div class="cap">'+esc(b[2]||"")+'</div></div>';
-    if(t==="qa")return b.slice(1).map(function(pr,ix){var uid=id+"_"+ix;return '<div class="card qac"><b>'+(ix+1)+'. '+esc(pr[0])+'</b><div style="margin-top:6px"><button class="btn s" type="button" data-qa="'+uid+'">أظهر الإجابة</button></div><div class="ans" id="qa_'+uid+'" style="display:none;margin-top:8px">'+esc(pr[1])+'</div></div>'}).join("");
-    return '<p>'+esc(b[1])+'</p>'}).join("");
+    if(t==="qa")return b.slice(1).map(function(pr,ix){var uid=id+"_"+ix;return '<div class="card qac"><b>'+(ix+1)+'. '+esc(pr[0])+'</b><div style="margin-top:6px"><button class="btn s" type="button" data-qa="'+uid+'">أظهر الإجابة</button></div><div class="ans" id="qa_'+uid+'" style="display:none;margin-top:8px">'+C(pr[1])+'</div></div>'}).join("");
+    return '<p>'+C(b[1])+'</p>'}).join("");
   return '<h1>'+esc(l.ar)+'</h1>'+(l.emergency?'<div class="alert"><b>في الطوارئ:</b> اطلب الإسعاف فورًا. هذه الصفحة تعليمية وليست بديلًا عن التدريب على الإسعافات الأولية.</div>':DISC)+(l.status==="outline"?'<div class="warn">درس مختصر قيد التوسيع.</div>':REVIEW)+body+refsHtml(l.refs)+
    '<div class="row"><button class="btn g" id="done">'+(S.done[id]?'✓ تم (إلغاء)':'تعليم كمكتمل')+'</button>'+bmBtn("l:"+id)+'</div>'+noteBox("l:"+id);
 };
