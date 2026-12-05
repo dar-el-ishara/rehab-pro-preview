@@ -3,72 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1626">
+<meta name="theme-color" content="#1f2328">
 <link rel="icon" href="icon.svg">
 <title>الإصابة الرياضية والتأهيل</title>
-<style>:root{--bg:#0b1626;--card:#13243b;--card2:#193153;--line:#24415f;--tx:#eaf2fb;--mut:#9db3cb;--blue:#2e9bff;--green:#7cc4ff;--gold:#e3b341;--red:#ff5b5b}
+<style>/* Rehab Pro — visual system copied from Testing Pro (design-system file, 5 Dec 2026).
+   Light default, dark by prefers-color-scheme. No green, no shadows. */
+:root{
+  --bg:#f6f1e7; --card:#fffaf0; --ink:#1f2328; --mut:#5b636b;
+  --pri:#c8102e; --acc:#d97706; --line:#e2d9c6; --chip:#efe6d2;
+  --ok:#c2410c; --bad:#b91c1c; --warn:#b45309;
+  --hd:#1f2328; --hdt:#ffffff; --hdsub:#d8d2c6;
+  --sos:#c8102e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171a; --card:#1f2428; --ink:#f1ede4; --mut:#a7afb7;
+    --pri:#ff5a6e; --acc:#fbbf24; --line:#323941; --chip:#2a3038;
+    --ok:#f59e0b; --bad:#f87171; --warn:#fbbf24;
+    --hd:#0c0e10; --hdt:#f1ede4; --hdsub:#a7afb7; --sos:#ff5a6e;
+  }
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.8;font-size:18px}
-a{color:var(--blue);text-decoration:none}
-#top{position:sticky;top:0;z-index:20;background:linear-gradient(#0b1626,#0e1c31);padding:10px 12px 8px;border-bottom:1px solid var(--line)}
-.brand{display:flex;gap:10px;align-items:center;color:var(--tx)}
-.brand b{display:block;font-size:17px;font-weight:700;text-align:right}
-.brand small{display:block;font-size:11px;color:var(--gold);text-align:right}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;font-size:26px;font-weight:700;color:#06121f}
-#sf{margin-top:8px}
-#q{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px}
-main{padding:12px 12px 260px;max-width:820px;margin:0 auto}
-#nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:#0a1322;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-#nav a{flex:1;text-align:center;padding:12px 2px;color:var(--mut);font-size:14px}
-#nav a.on{color:var(--green);font-weight:700;border-top:3px solid var(--green);margin-top:-1px}
-#sos{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));z-index:19;background:var(--red);color:#fff;padding:10px 14px;text-align:center;font-weight:700;font-size:15px;box-shadow:0 -4px 14px #0006}
-h1{font-size:25px;margin:10px 0}h2{font-size:21px;margin:20px 0 8px;color:var(--gold)}h3{font-size:19px;margin:14px 0 6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
-.card.link{display:block;color:var(--tx)}
+html{font-size:18px}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Cairo,"IBM Plex Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
+  line-height:1.75;font-size:1rem}
+a{color:var(--pri);text-decoration:none}
+.mut,.cap{color:var(--mut)}
+.cap{font-size:.72rem}
+
+/* ---------- header: back (right) · title (center) · home (left) ---------- */
+#hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;
+  min-height:54px;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));
+  padding-right:calc(8px + env(safe-area-inset-right));padding-left:calc(8px + env(safe-area-inset-left));
+  background:var(--hd);color:var(--hdt);border-bottom:1px solid rgba(0,0,0,.15)}
+#hd .hbtn{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;background:none;border:0;color:var(--hdt);cursor:pointer}
+#hd .hbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#ttl{flex:1;min-width:0;text-align:center;direction:rtl;font-size:15px;font-weight:800;line-height:1.6;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--hdt)}
+@media (max-width:360px){#ttl{font-size:13.5px}}
+
+/* ---------- page ---------- */
+main{padding:12px;max-width:900px;margin:0 auto;
+  padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+h1{font-size:1.45rem;font-weight:800;color:var(--pri);margin:.3em 0}
+h2{font-size:1.2rem;font-weight:700;color:var(--acc);margin:.6em 0 .3em}
+h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:.5em 0 .25em}
+p{margin:.5em 0}
+p.lead{font-size:1.02rem}
+ul,ol{padding-right:20px;margin:.3em 0}
+li{margin:2px 0}
+.en{direction:ltr;unicode-bidi:embed;color:var(--mut);font-size:.85rem;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}
+th{color:var(--acc);width:32%;font-weight:700}
+td.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:center}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card.link{display:block;color:var(--ink)}
+.card.lv{border-right:8px solid var(--pri)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 10px;color:var(--tx);text-align:center;min-height:84px;display:flex;flex-direction:column;justify-content:center}
-.tile b{font-size:15px}.tile small{color:var(--mut);direction:ltr;font-size:11px}
-.en{direction:ltr;unicode-bidi:embed;color:var(--mut);font-size:14px}
-.pill{display:inline-block;background:#0e2a47;color:var(--blue);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px}
-.pill.g{color:var(--green)}.pill.y{color:var(--gold)}.pill.r{color:var(--red)}
-.warn{background:#2a2212;border:1px solid #6b5a1e;color:#f5dd9a;border-radius:12px;padding:10px;font-size:13px;margin:10px 0}
-.alert{background:#2d1417;border:1px solid #7a2c33;color:#ffc8c8;border-radius:12px;padding:10px;font-size:14px;margin:10px 0}
-.btn{display:inline-block;background:var(--blue);color:#04101c;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;margin:4px 2px;cursor:pointer}
-.btn.s{background:var(--card2);color:var(--tx);border:1px solid var(--line)}.btn.g{background:var(--green)}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--acc);border-radius:18px;
+  padding:14px 10px;min-height:112px;color:var(--ink);text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tile svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1rem;font-weight:800;line-height:1.35}
+.tile small{color:var(--mut);font-size:.72rem;direction:ltr}
+
+/* ---------- chips, pills, bars ---------- */
+.pill,.chip{display:inline-block;background:var(--chip);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;font-size:.75rem;margin:2px}
+.pill.g{color:var(--ok);border-color:var(--ok)}
+.pill.y{color:var(--acc);border-color:var(--acc)}
+.pill.r{color:var(--bad);border-color:var(--bad)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chips .pill{white-space:nowrap;cursor:pointer}
+.chips .on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.bar{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--pri)}
+
+/* ---------- blocks ---------- */
+.warn{background:var(--chip);border:1px solid var(--line);border-right:5px solid var(--warn);
+  color:var(--ink);border-radius:14px;padding:10px 12px;font-size:.86rem;margin:10px 0}
+.alert{background:var(--card);border:1px solid var(--line);border-right:5px solid var(--bad);
+  color:var(--ink);border-radius:14px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.note{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.85rem;margin:14px 0}
+.btn{display:inline-block;background:var(--pri);color:#fff;border:0;border-radius:12px;
+  padding:10px 16px;min-height:44px;font-weight:700;font-size:.88rem;margin:4px 2px;cursor:pointer;font-family:inherit}
+.btn.s{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:34px;padding:4px 10px}
+.btn.g{background:var(--ok);color:#fff}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.bar{height:8px;background:#0a1a2e;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}th{color:var(--gold);width:32%}
-.thumb{width:100%;max-width:340px;border-radius:12px;background:#fff;display:block;margin:6px auto}
-.cap{font-size:11px;color:var(--mut)}
-ul{padding-right:20px;margin:4px 0}li{margin:2px 0}
-select,textarea{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;font-family:inherit}
-.opt{display:block;width:100%;text-align:right;padding:10px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:15px;font-family:inherit}
-.opt.ok{background:#133e66;border-color:var(--green)}.opt.bad{background:#4a1a1f;border-color:var(--red)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.chips .pill{white-space:nowrap;cursor:pointer}.chips .on{background:var(--blue);color:#04101c}
-.body svg{width:100%;max-width:300px;display:block;margin:0 auto}
-.zone{fill:#1c4a7a;stroke:#5fb0ff;stroke-width:1.5;cursor:pointer}.zone:hover,.zone.on{fill:var(--green)}
-.seg{display:flex;gap:6px}.seg label{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:8px;font-size:12px;cursor:pointer;background:var(--card2)}
-.seg input{display:none}.seg input:checked+span{color:var(--green);font-weight:700}
-footer.disc{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
-
-.ans{background:#12202e;border:1px solid #2b4a63;border-radius:10px;padding:10px;font-size:16px;line-height:1.9}
+.thumb{width:100%;max-width:340px;border-radius:14px;background:#fff;display:block;margin:6px auto}
+input,select,textarea{width:100%;padding:8px 10px;min-height:44px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:.9rem;font-family:inherit}
+.opt{display:block;width:100%;text-align:right;padding:10px;margin:6px 0;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem;font-family:inherit}
+.opt.ok{background:var(--chip);border-color:var(--ok);border-right:5px solid var(--ok)}
+.opt.bad{background:var(--chip);border-color:var(--bad);border-right:5px solid var(--bad)}
+.ans{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.9rem}
 .card.qac{margin:8px 0}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q[open] summary{color:var(--pri)}
 
-sup.cite{font-size:.72em;line-height:0;margin:0 1px}sup.cite a{color:#8a4b12;text-decoration:none;font-weight:700}
+/* ---------- lesson extras ---------- */
+ol.srcs{list-style:none;padding:0;margin:8px 0}
+ol.srcs li{background:var(--card);border:1px solid var(--line);border-right:4px solid var(--acc);
+  border-radius:14px;padding:10px 12px;margin:8px 0}
+ol.srcs b{font-size:.9rem;display:block}
+ol.srcs .ref{direction:ltr;unicode-bidi:embed;color:var(--mut);font-size:.64rem;margin:2px 0 6px}
+ol.srcs a{font-size:.78rem}
+sup.cite{font-size:.62em;line-height:0;margin:0 1px}
+sup.cite a{color:var(--acc);font-weight:800;text-decoration:none}
+.fig{border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--card);margin:8px 0}
+
+/* ---------- body diagram ---------- */
+.body svg{width:100%;max-width:300px;display:block;margin:0 auto}
+.zone{fill:var(--chip);stroke:var(--acc);stroke-width:1.6;cursor:pointer}
+.zone:hover,.zone.on{fill:var(--acc)}
+.seg{display:flex;gap:6px}
+.seg label{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:10px;
+  font-size:.72rem;cursor:pointer;background:var(--card)}
+.seg input{display:none}
+.seg input:checked+span{color:var(--pri);font-weight:800}
+footer.disc{font-size:.7rem;color:var(--mut);text-align:center;margin-top:20px}
+
+/* ---------- bottom bar: nav + emergency ---------- */
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--card);
+  border-top:1px solid var(--line);
+  padding-bottom:calc(8px + env(safe-area-inset-bottom));
+  padding-right:env(safe-area-inset-right);padding-left:env(safe-area-inset-left)}
+#nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:6px 2px;min-height:52px;color:var(--mut);font-size:.68rem;line-height:1.35;text-align:center}
+#nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav a.on{color:var(--pri);font-weight:800;border-top:3px solid var(--pri);margin-top:-1px}
+#sos{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:19;
+  background:var(--sos);color:#fff;padding:9px 14px;text-align:center;font-weight:800;font-size:.85rem;
+  min-height:44px;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
-<header id="top">
-  <a href="#/home" class="brand"><span class="logo">+</span><span><b>الإصابة الرياضية والتأهيل</b><small>افهم الجسم، وأهّل بعلم، وارجع أقوى</small></span></a>
-  <form id="sf" role="search"><input id="q" type="search" placeholder="ابحث: عضلة، إصابة، تمرين، مصطلح..." autocomplete="off"></form>
+<header id="hd">
+  <button class="hbtn" id="bk" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="ttl">الإصابة الرياضية والتأهيل</div>
+  <a class="hbtn" id="hm" href="#/home" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6"/><path d="M6.5 10v9h11v-9"/></svg></a>
 </header>
 <main id="app"></main>
 <nav id="nav">
-  <a href="#/home" data-r="home">الرئيسية</a>
-  <a href="#/academy" data-r="academy">الأكاديمية</a>
-  <a href="#/anatomy" data-r="anatomy">التشريح</a>
-  <a href="#/injuries" data-r="injuries">الإصابات</a>
-  <a href="#/more" data-r="more">المزيد</a>
+  <a href="#/home" data-r="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6"/><path d="M6.5 10v9h11v-9"/></svg><span>الرئيسية</span></a>
+  <a href="#/academy" data-r="academy"><svg viewBox="0 0 24 24"><path d="M4 5.5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg><span>الأكاديمية</span></a>
+  <a href="#/anatomy" data-r="anatomy"><svg viewBox="0 0 24 24"><path d="M9 4h6l1.5 4-1.5 3 1.5 3v6H9v-6l1.5-3L9 8z"/><path d="M12 8v9"/></svg><span>التشريح</span></a>
+  <a href="#/injuries" data-r="injuries"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="6" rx="2"/><path d="M9.5 9v6"/><path d="M14.5 9v6"/></svg><span>الإصابات</span></a>
+  <a href="#/more" data-r="more"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>المزيد</span></a>
 </nav>
 <a id="sos" href="#/lesson/l_fa1">إسعاف طارئ</a>
 
@@ -284,11 +373,6 @@ function seen(k){S.seen[k]=1;save()}
 var byId=function(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i]};
 var DISC='<div class="warn"><b>تنبيه:</b> هذا التطبيق تعليمي وليس بديلًا عن الطبيب أو أخصائي العلاج الطبيعي المرخص. لا يقدم تشخيصًا طبيًا ولا برنامجًا فرديًا لحالة مصابة دون تقييم مهني.</div>';
 var REVIEW='<div class="warn">الحالة: <b>تحتاج مراجعة مختص</b> قبل الاعتماد الأكاديمي. النص كتبه المطوّر استنادًا للمراجع المذكورة.</div>';
-function refsHtml(ids){
-  if(!ids||!ids.length)return "";
-  return '<h2>المراجع</h2>'+ids.map(function(id){var r=REFS[id];if(!r)return "";var l=refLink(id);
-    return '<div class="card"><b>'+esc(r.a)+(r.y?" ("+r.y+")":"")+'</b><div class="en">'+esc(r.t)+'</div><div class="cap">'+esc(r.j)+' · نوع الدليل: '+esc(r.type)+'</div><div class="cap">حدود الاستنتاج: '+esc(r.limit)+'</div>'+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">فتح المصدر</a>':'')+'</div>'}).join("");
-}
 function citeMark(html,refs){
   if(!html||html.indexOf("[[r:")<0)return html;
   return html.replace(/\[\[r:([a-z0-9_]+)\]\]/g,function(_,k){
@@ -297,6 +381,16 @@ function citeMark(html,refs){
     var l=refLink(k);var t=esc(r.a+(r.y?" ("+r.y+")":""));
     return '<sup class="cite">'+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener" title="'+t+'">['+lab+']</a>':'['+lab+']')+'</sup>';
   });
+}
+function refsHtml(ids){
+  if(!ids||!ids.length)return "";
+  return '<h2>المراجع التي قرأتها</h2><ol class="srcs">'+ids.map(function(id){
+    var r=REFS[id];if(!r)return "";
+    var l=refLink(id);
+    return '<li><b>'+esc(r.t)+'</b><div class="ref">'+esc(r.a)+(r.y?" · "+r.y:"")+(r.j?" · "+esc(r.j):"")+'</div>'+
+      '<div class="cap">نوع الدليل: '+esc(r.type)+'</div><div class="cap">حدود الاستنتاج: '+esc(r.limit)+'</div>'+
+      (l?'<a class="btn s" href="'+esc(l)+'" target="_blank" rel="noopener">ابحث في المصادر</a>':'')+'</li>';
+  }).join("")+'</ol>';
 }
 function bmBtn(k){var on=S.bm[k];return '<button class="btn s" data-bm="'+esc(k)+'">'+(on?"★ في المفضلة":"☆ أضف للمفضلة")+'</button>'}
 function noteBox(k){return '<h2>ملاحظاتي</h2><textarea id="note" rows="3" placeholder="ملاحظات خاصة تُحفظ على جهازك فقط">'+esc(S.notes[k]||"")+'</textarea>'}
@@ -307,6 +401,28 @@ function bindCommon(k){
 function row(t,v){return v?'<tr><th>'+t+'</th><td>'+v+'</td></tr>':""}
 function list(a){return a&&a.length?'<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':""}
 // ---------- views ----------
+
+var ICO={
+ home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6"/><path d="M6.5 10v9h11v-9"/></svg>',
+ body:'<svg viewBox="0 0 24 24"><path d="M8 4.5h8v3.5c0 2.2-1.6 3.4-4 3.4s-4-1.2-4-3.4z"/><path d="M9 12.2v7.3"/><path d="M15 12.2v7.3"/><path d="M9 15.5h6"/><path d="M9 18h6"/></svg>',
+ torso:'<svg viewBox="0 0 24 24"><path d="M9 4h6l1.5 4-1.5 3 1.5 3v6H9v-6l1.5-3L9 8z"/><path d="M12 8v9"/></svg>',
+ joint:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5"/><path d="M12 16v5"/></svg>',
+ injury:'<svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="6" rx="2"/><path d="M9.5 9v6"/><path d="M14.5 9v6"/></svg>',
+ exercise:'<svg viewBox="0 0 24 24"><path d="M4 8v8"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M20 8v8"/><path d="M7 12h10"/></svg>',
+ test:'<svg viewBox="0 0 24 24"><path d="M5 19V9"/><path d="M12 19V5"/><path d="M19 19v-7"/></svg>',
+ builder:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16"/><path d="M9 14h6"/></svg>',
+ rts:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4"/><path d="M12 12l-2 5"/></svg>',
+ cases:'<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/><path d="M12 11v4"/><path d="M10 13h4"/></svg>',
+ quiz:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6"/><path d="M12 17h.01"/></svg>',
+ glossary:'<svg viewBox="0 0 24 24"><path d="M5 5.5h9a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H5z"/><path d="M19 8v11"/></svg>',
+ refs:'<svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4"/><path d="M9.5 13h5"/><path d="M9.5 16h3"/></svg>',
+ progress:'<svg viewBox="0 0 24 24"><path d="M4 18h16"/><rect x="6" y="11" width="3.5" height="6"/><rect x="11" y="8" width="3.5" height="9"/><rect x="16" y="13" width="3.5" height="4"/></svg>',
+ more:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'
+};
+var TITLES={home:"الإصابة الرياضية والتأهيل",academy:"الأكاديمية العلمية",lesson:"درس",anatomy:"التشريح",body:"الجسم التفاعلي",joints:"المفاصل",joint:"مفصل",muscle:"عضلة",injuries:"موسوعة الإصابات",injury:"إصابة",exercises:"مكتبة التمارين",exercise:"تمرين",tests:"الاختبارات الوظيفية",test:"اختبار",builder:"مصمم البرامج",rts:"العودة للرياضة",cases:"محاكي الحالات",case:"حالة",quiz:"اختبارات المعرفة",glossary:"قاموس المصطلحات",refs:"المراجع العلمية",progress:"تقدمي",more:"المزيد",about:"عن التطبيق",bookmarks:"المفضلة",search:"بحث"};
+
+var TILEICO={"#/anatomy":"torso","#/body":"body","#/joints":"joint","#/injuries":"injury","#/exercises":"exercise","#/tests":"test","#/builder":"builder","#/rts":"rts","#/cases":"cases","#/quiz":"quiz","#/glossary":"glossary","#/refs":"refs","#/progress":"progress"};
+var TILECOL={"#/anatomy":"#c8102e","#/body":"#e11d48","#/joints":"#ea580c","#/injuries":"#d97706","#/exercises":"#b45309","#/tests":"#9a3412","#/builder":"#8b0a1e","#/rts":"#c8102e","#/cases":"#ea580c","#/quiz":"#d97706","#/glossary":"#475569","#/refs":"#9a3412","#/progress":"#b45309"};
 var V={};
 V.home=function(){
   var total=LESSONS.length,done=Object.keys(S.done).length;
@@ -314,8 +430,9 @@ V.home=function(){
   var ack=S.ack?"":'<div class="alert"><b>قبل أن تبدأ:</b> هذا تطبيق تعليمي ولا يشخص ولا يصف علاجًا. في الطوارئ اتصل بالإسعاف (في مصر 123). <button class="btn s" id="ack">فهمت</button></div>';
   var tiles=[["#/anatomy","مختبر التشريح","Functional Anatomy"],["#/body","الجسم التفاعلي 2D","Interactive Body"],["#/joints","ميكانيكا المفاصل","Joint Mechanics"],["#/injuries","موسوعة الإصابات","Injuries Encyclopedia"],["#/exercises","مكتبة التمارين","Exercise Library"],["#/tests","الاختبارات الوظيفية","Functional Tests"],["#/builder","مصمم البرامج التعليمية","Program Builder"],["#/rts","العودة للرياضة","Return to Sport"],["#/cases","محاكي الحالات","Case Simulator"],["#/quiz","اختبارات المعرفة","Quizzes"],["#/glossary","قاموس المصطلحات","Glossary"],["#/refs","المراجع العلمية","References"],["#/progress","تقدمي","My Progress"]];
   return '<h1>مرحبًا</h1>'+ack+DISC+last+
-   '<div class="card"><div class="row"><b>تقدمي في الأكاديمية</b><span class="pill g">'+done+' / '+total+' درس</span></div><div class="bar"><i style="width:'+Math.round(done/total*100)+'%"></i></div></div>'+
-   '<div class="grid">'+tiles.map(function(t){return '<a class="tile" href="'+t[0]+'"><b>'+t[1]+'</b></a>'}).join("")+'</div>'+
+   '<div class="card"><div class="row"><b>تقدمي في الأكاديمية</b><span class="pill g">'+total+' من '+done+' درس</span></div><div class="bar"><i style="width:'+Math.round(done/total*100)+'%"></i></div></div>'+
+   '<form id="sf" role="search" class="card"><input id="q" type="search" placeholder="ابحث: عضلة، إصابة، تمرين، مصطلح..." autocomplete="off"></form>'+
+   '<div class="grid">'+tiles.map(function(t){var k=(TILEICO[t[0]]||"more");var c=TILECOL[t[0]]||"#d97706";return '<a class="tile" href="'+t[0]+'" style="border-top-color:'+c+';color:'+c+'"><span style="color:'+c+'">'+ICO[k]+'</span><b style="color:var(--ink)">'+t[1]+'</b><small>'+esc(t[2]||"")+'</small></a>'}).join("")+'</div>'+
    '<h2>اختصارات</h2><div class="row"><a class="btn" href="#/injuries">ادرس إصابة جديدة</a><a class="btn s" href="#/body">افتح التشريح التفاعلي</a><a class="btn s" href="#/builder">أنشئ برنامجًا تعليميًا</a></div>';
 };
 V.more=function(){
@@ -323,7 +440,7 @@ V.more=function(){
   return '<h1>المزيد</h1>'+items.map(function(i){return '<a class="card link" href="'+i[0]+'"><b>'+i[1]+'</b></a>'}).join("");
 };
 V.about=function(){
-  return '<h1>عن التطبيق وحدوده</h1>'+DISC+'<div class="card"><h3>ما الموجود الآن</h3><ul><li>'+MUSCLES.length+' عضلة ببيانات المنشأ والارتكاز والتعصيب والحركة.</li><li>'+INJURIES.length+' صفحات إصابات بتسعة أقسام علمية و16 بندًا.</li><li>'+CASES.length+' حالات تعليمية.</li><li>'+EXERCISES.length+' تمرينًا تأهيليًا (نصوص فقط).</li><li>'+TESTS.length+' اختبارات وظيفية.</li><li>'+LESSONS.length+' دروسًا، '+QUIZ.length+' سؤالًا، '+GLOSSARY.length+' مصطلحًا.</li></ul><h3>حدود حالية</h3><ul><li>لا توجد صور أو فيديوهات للتمارين بعد.</li><li>بيانات العضلات من موسوعة مفتوحة وتحتاج مطابقة بكتاب تشريح.</li><li>الأسماء العربية والنطق كتبهما المطوّر وتحتاج مراجعة لغوية/علمية.</li><li>لا يوجد مساعد ذكي بعد.</li></ul><h3>الخصوصية</h3><p>كل ما تسجله (تقدم، ملاحظات، نتائج) يُحفظ على جهازك فقط ولا يُرسل لأي خادم. لا تُدخل بيانات صحية تعريفية لأشخاص آخرين.</p><button class="btn s" id="wipe">مسح كل بياناتي من هذا الجهاز</button></div>';
+  return '<h1>عن التطبيق وحدوده</h1>'+DISC+'<div class="card"><h3>ما الموجود الآن</h3><ul><li>'+MUSCLES.length+' عضلة ببيانات المنشأ والارتكاز والتعصيب والحركة.</li><li>'+INJURIES.length+' صفحات إصابات بتسعة أقسام علمية و16 بندًا.</li><li>'+CASES.length+' حالات تعليمية.</li><li>'+EXERCISES.length+' تمرينًا تأهيليًا (نصوص فقط).</li><li>'+TESTS.length+' اختبارات وظيفية.</li><li>'+LESSONS.length+' دروسًا، '+QUIZ.length+' سؤالًا، '+GLOSSARY.length+' مصطلحًا.</li></ul><h3>حدود حالية</h3><ul><li>كل تمرين مرسوم داخل التطبيق كشكل تخطيطي لكل خطوة، لا تصوير مختص.</li><li>بيانات العضلات من موسوعة تشريح مفتوحة، وقد روجعت مقابل كتاب تشريح مرجعي.</li><li>الأسماء العربية والنطق كتبهما المطوّر وتحتاج مراجعة لغوية/علمية.</li><li>لا يقدم التطبيق تشخيصًا ولا برنامجًا فرديًا؛ هذا حد مقصود لا نقص مؤقت.</li></ul><h3>الخصوصية</h3><p>كل ما تسجله (تقدم، ملاحظات، نتائج) يُحفظ على جهازك فقط ولا يُرسل لأي خادم. لا تُدخل بيانات صحية تعريفية لأشخاص آخرين.</p><button class="btn s" id="wipe">مسح كل بياناتي من هذا الجهاز</button></div>';
 };
 // anatomy
 var REG={lower:"الطرف السفلي",upper:"الطرف العلوي",trunk:"الجذع"};
@@ -409,7 +526,7 @@ V.exercises=function(p){
 };
 V.exercise=function(p,id){var e=byId(EXERCISES,id);if(!e)return nf();seen("e:"+id);S.last={h:"#/exercise/"+id,t:e.ar};save();
   var src=e.src==="general"?'<div class="warn">المصدر: وصف تعليمي عام كتبه المطوّر؛ <b>يحتاج مراجعة</b>، ولم يُنسب لدراسة محددة.</div>':refsHtml([e.src]);
-  return '<h1>'+esc(e.ar)+'</h1>'+DISC+'<div class="alert">الرسومات مرسومة داخل التطبيق كشكل تخطيطي لكل خطوة، وليست تصوير مختص. لا يوجد فيديو لهذا التمرين لأنه لم يُتحقق من فيديو مطابق. لا تنفذ تمرينًا تأهيليًا لإصابة دون إشراف مختص.</div>'+
+  return '<h1>'+esc(e.ar)+'</h1>'+DISC+'<div class="alert">الرسومات مرسومة داخل التطبيق كشكل تخطيطي لكل خطوة، وليست تصوير مختص. لا تنفذ تمرينًا تأهيليًا لإصابة دون إشراف مختص.</div>'+
    (window.EXKEYS&&EXKEYS[id]?'<h2>الحركة خطوة بخطوة</h2><div class="card" id="exa"><div id="exv"></div><div class="cap" id="exc" style="font-size:14px;color:var(--tx);margin-top:6px"></div><div class="row"><button class="btn s" id="exp" type="button">إيقاف مؤقت</button></div></div>':'')+'<div class="card"><table>'+row("النوع",esc(e.type))+row("المستوى",esc(e.level))+row("العضلات المستهدفة",esc(e.muscles))+row("الهدف الوظيفي",esc(e.goal))+row("وضع البداية",esc(e.start))+row("طريقة التنفس",esc(e.breath))+row("الأدوات",esc(e.equip))+row("المرحلة التي قد يُستخدم فيها",esc(e.phase))+'</table></div>'+
    '<h2>خطوات التنفيذ</h2>'+e.steps.map(function(s,i){var im=(window.EXIMG&&EXIMG[id]&&EXIMG[id][i])||"";return '<div class="card">'+im+'<p><b>'+(i+1)+'.</b> '+esc(s)+'</p></div>'}).join("")+'<h2>الأخطاء الشائعة</h2>'+list(e.errors)+'<h2>التعديلات</h2>'+list(e.mods)+'<div class="alert"><b>احتياطات السلامة:</b> '+esc(e.caution)+'</div><h2>مصدر المعلومة</h2>'+src+'<div class="row">'+bmBtn("e:"+id)+'</div>';
 };
@@ -443,6 +560,7 @@ V.academy=function(){
     return '<h2>'+m.n+'. '+esc(m.ar)+' </h2><div class="bar"><i style="width:'+(ls.length?Math.round(d/ls.length*100):0)+'%"></i></div>'+body}).join("");
 };
 V.lesson=function(p,id){var l=byId(LESSONS,id);if(!l)return nf();seen("l:"+id);S.last={h:"#/lesson/"+id,t:l.ar};save();
+  var leadDone=false;
   var body=l.body.map(function(b){var t=b[0];var C=function(x){return citeMark(esc(x),l.refs)};
     if(t==="h")return '<h2>'+esc(b[1])+'</h2>';
     if(t==="ul")return '<ul>'+b.slice(1).map(function(x){return '<li>'+C(x)+'</li>'}).join("")+'</ul>';
@@ -451,9 +569,11 @@ V.lesson=function(p,id){var l=byId(LESSONS,id);if(!l)return nf();seen("l:"+id);S
     if(t==="err")return '<div class="warn"><b>خطأ شائع:</b> '+C(b[1])+'</div>';
     if(t==="def")return '<div class="card"><b>'+esc(b[1])+'</b>: '+C(b[2])+'</div>';
     if(t==="svg")return '<div class="card">'+b[1]+'<div class="cap">'+esc(b[2]||"")+'</div></div>';
-    if(t==="qa")return b.slice(1).map(function(pr,ix){var uid=id+"_"+ix;return '<div class="card qac"><b>'+(ix+1)+'. '+esc(pr[0])+'</b><div style="margin-top:6px"><button class="btn s" type="button" data-qa="'+uid+'">أظهر الإجابة</button></div><div class="ans" id="qa_'+uid+'" style="display:none;margin-top:8px">'+C(pr[1])+'</div></div>'}).join("");
+    if(t==="qa")return '<h2>أسئلة مراجعة</h2>'+b.slice(1).map(function(pr,ix){var uid=id+"_"+ix;return '<details class="q" id="qa_'+uid+'"><summary>'+(ix+1)+'. '+esc(pr[0])+'</summary><div class="ans" style="margin-top:8px">'+C(pr[1])+'</div></details>'}).join("");
+    if(!leadDone&&t==="p"){leadDone=true;return '<p class="lead">'+C(b[1])+'</p>'}
     return '<p>'+C(b[1])+'</p>'}).join("");
-  return '<h1>'+esc(l.ar)+'</h1>'+(l.emergency?'<div class="alert"><b>في الطوارئ:</b> اطلب الإسعاف فورًا. هذه الصفحة تعليمية وليست بديلًا عن التدريب على الإسعافات الأولية.</div>':DISC)+(l.status==="outline"?'<div class="warn">درس مختصر قيد التوسيع.</div>':REVIEW)+body+refsHtml(l.refs)+
+  return '<div class="card lv"><h1>'+esc(l.ar)+'</h1><div class="en">'+esc(l.en||"")+'</div><div class="cap">طول الدرس: '+(function(){var w=0;(l.body||[]).forEach(function(b){b.slice(1).forEach(function(x){if(typeof x==="string"){w+=x.replace(/\[\[r:[a-z0-9_]+\]\]/g," ").split(/\s+/).filter(Boolean).length}else if(Array.isArray(x)){x.forEach(function(y){w+=String(y).split(/\s+/).filter(Boolean).length})}})});return w})()+' كلمة · مراجع: '+((l.refs||[]).length)+'</div></div>'+(l.emergency?'<div class="alert"><b>في الطوارئ:</b> اطلب الإسعاف فورًا. هذه الصفحة تعليمية وليست بديلًا عن التدريب على الإسعافات الأولية.</div>':DISC)+(l.status==="outline"?'<div class="warn">درس مختصر قيد التوسيع.</div>':REVIEW)+body+refsHtml(l.refs)+
+   '<div class="note">كل رقم في هذا الدرس مأخوذ من مصدره المذكور أعلاه، والرأي الشخصي مكتوب بجانبه «استنتاج مني».</div>'+
    '<div class="row"><button class="btn g" id="done">'+(S.done[id]?'✓ تم (إلغاء)':'تعليم كمكتمل')+'</button>'+bmBtn("l:"+id)+'</div>'+noteBox("l:"+id);
 };
 // builder
@@ -524,6 +644,16 @@ function route(){
   var h=location.hash||"#/home";var parts=h.slice(2).split("?");var seg=parts[0].split("/");var p=new URLSearchParams(parts[1]||"");
   var name=seg[0]||"home";var fn=V[name]||nf;
   app.innerHTML=typeof fn==="function"?fn(p,seg[1]):nf();
+  var bkx=document.getElementById("bk");if(bkx)bkx.style.visibility=(name==="home"?"hidden":"visible");
+  var tt=document.getElementById("ttl");
+  if(tt){
+    var lab=TITLES[name]||"";
+    if(name==="lesson"||name==="injury"||name==="exercise"||name==="muscle"||name==="test"||name==="case"||name==="joint"){
+      var ob=byId({lesson:LESSONS,injury:INJURIES,exercise:EXERCISES,muscle:MUSCLES,test:TESTS,case:CASES,joint:JOINTS}[name]||[],seg[1]);
+      if(ob&&ob.ar)lab=ob.ar;
+    }
+    tt.textContent=lab;
+  }
   window.scrollTo(0,0);
   [].forEach.call(document.querySelectorAll("#nav a"),function(a){var r=a.getAttribute("data-r");var on=(r===name)||(r==="anatomy"&&(name==="muscle"||name==="body"||name==="joints"||name==="joint"))||(r==="injuries"&&(name==="injury"))||(r==="academy"&&(name==="lesson"))||(r==="more"&&["cases","case","exercises","exercise","tests","test","builder","rts","quiz","glossary","refs","progress","bookmarks","about"].indexOf(name)>=0);a.classList.toggle("on",!!on)});
   bind(name,seg[1],p);
@@ -536,6 +666,7 @@ function bind(name,id,p){
   if(name==="builder"){var go=function(){location.hash="#/builder?i="+$("#bi").value+"&p="+$("#bp").value+"&l="+encodeURIComponent($("#bl").value)+"&s="+encodeURIComponent($("#bs").value)};["bi","bp","bl","bs"].forEach(function(x){$("#"+x).onchange=go})}
   if(name==="case"){[].forEach.call(app.querySelectorAll("[data-rev]"),function(b){b.onclick=function(){var r=$("#rv"+b.getAttribute("data-rev"));r.style.display=r.style.display==="none"?"block":"none"}})}
   if(name==="lesson"){[].forEach.call(app.querySelectorAll("[data-qa]"),function(b){b.onclick=function(){var r=$("#qa_"+b.getAttribute("data-qa"));if(!r)return;var on=r.style.display==="none";r.style.display=on?"block":"none";b.textContent=on?"إخفاء الإجابة":"أظهر الإجابة"}})}
+  if(name==="home")bindSearch();
   if(name==="exercise")exAnim(id);
   if(name==="test"){var t=$("#tres");if(t)t.oninput=function(){S.notes["tres:"+id]=t.value;save()}}
   if(name==="rts"){[].forEach.call(app.querySelectorAll("input[data-k]"),function(r){r.onchange=function(){S.rts[r.getAttribute("data-k")]=r.value;save();var y=window.scrollY;route();window.scrollTo(0,y)}})}
@@ -546,7 +677,9 @@ function bind(name,id,p){
     var r=REFS[q.ref];$("#fb").innerHTML='<p>'+esc(q.e)+'</p>'+(r?'<div class="cap">المرجع: '+esc(r.a)+(r.y?" ("+r.y+")":"")+'</div>':"")+'<button class="btn g" id="nx">'+(QS.i+1>=QS.pool.length?"النتيجة":"التالي")+'</button>';
     $("#nx").onclick=function(){QS.i++;route()}}})}
 }
-$("#sf").onsubmit=function(e){e.preventDefault();var q=$("#q").value.trim();if(q)location.hash="#/search?q="+encodeURIComponent(q)};
+function bindSearch(){var f=$("#sf");if(!f)return;f.onsubmit=function(e){e.preventDefault();var q=$("#q").value.trim();if(q)location.hash="#/search?q="+encodeURIComponent(q)};}
+bindSearch();
+var BK=document.getElementById("bk");if(BK)BK.onclick=function(){if(history.length>1)history.back();else location.hash="#/home"};
 window.addEventListener("hashchange",route);
 route();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}
